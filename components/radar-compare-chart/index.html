@@ -1,0 +1,275 @@
+<!--
+slug: radar-compare-chart
+category: charts-diagrams
+tier: pro
+series: charts-diagrams
+source: original — in-house implementation per COMPONENTS-CHARTS-SPEC (editorial chart style; no third-party code)
+license: GPL-3.0
+--uiw-accent | Series 1 color | color | hex | default theme
+--uiw-accent-2 | Series 2 color | color | hex | default theme
+--uiw-radius | Vertex dot radius | range | 2..6 step 1 (px) | default 3px
+--uiw-duration | Entrance duration | select | .2s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>radar-compare-chart · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+:root { --uiw-radius: 3px; --uiw-duration: .35s; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); }
+button { font: inherit; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: 9px 12px; min-height: 42px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 14px; background: var(--uiw-bg); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: 12px; }
+.toolbar button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+.toolbar label { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 8px; font-size: 12px; }
+main { width: min(100% - 28px, 980px); margin: 46px auto; }
+.eyebrow { margin: 0; color: var(--uiw-text-muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+h1 { margin: 10px 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; }
+.intro { color: var(--uiw-text-muted); line-height: 1.55; }
+.chart-figure { margin: 28px 0 0; padding: 14px; overflow: hidden; background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); box-shadow: var(--uiw-shadow); }
+.chart-visual { position: relative; display: block; width: min(100%, 620px); margin: auto; aspect-ratio: 1; }
+.radar-svg, .radar-targets { position: absolute; inset: 0; width: 100%; height: 100%; }
+.radar-svg { pointer-events: none; }
+.radar-targets { pointer-events: auto; overflow: visible; }
+.grid-ring, .axis-line { fill: none; stroke: var(--uiw-border); stroke-width: 1; }
+.axis-label { fill: var(--uiw-text-muted); font-size: 12px; }
+.series-polygon { stroke-width: 2; stroke-linejoin: round; }
+.series-layer { transform-box: view-box; transform-origin: 310px 248px; animation: radar-enter var(--uiw-duration) var(--uiw-easing) both; }
+@keyframes radar-enter { from { opacity: .1; transform: scale(.05); } to { opacity: 1; transform: scale(1); } }
+.vertex { fill: var(--series-color); stroke: var(--uiw-surface); stroke-width: 2; r: clamp(2px, var(--uiw-radius), 6px); }
+.target { fill: transparent; stroke: transparent; stroke-width: 2; cursor: pointer; }
+.target:focus-visible, .target.is-hovered { stroke: var(--uiw-accent-2); }
+.empty-state { position: absolute; inset: 0; display: grid; place-items: center; color: var(--uiw-text-muted); font-size: 14px; }
+.empty-state[hidden] { display: none; pointer-events: none; }
+.readout { min-height: 24px; margin: 10px 0 4px; color: var(--uiw-text); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 8px 0 0; color: var(--uiw-text-muted); font-size: 12px; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 50%; background: var(--series-color); }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+.live-region { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .series-layer { animation: none; } * { transition-duration: 0s !important; } }
+</style></head><body>
+<nav class="toolbar" aria-label="Demo controls">
+  <button class="theme-button" data-theme-choice="native-auto" aria-pressed="true">Auto</button><button class="theme-button" data-theme-choice="glass-tinted" aria-pressed="false">Glass</button><button class="theme-button" data-theme-choice="monochrome-pro" aria-pressed="false">Mono</button><button class="theme-button" data-theme-choice="catppuccin" aria-pressed="false">Catppuccin</button><button class="theme-button" data-theme-choice="nord" aria-pressed="false">Nord</button><button class="theme-button" data-theme-choice="gruvbox" aria-pressed="false">Gruvbox</button><button class="theme-button" data-theme-choice="dracula" aria-pressed="false">Dracula</button>
+  <label><input id="contrast" type="checkbox"> High contrast</label>
+</nav>
+<main><p class="eyebrow">Charts · Pro</p><h1>Radar compare</h1><p class="intro">Compare up to three series across a compact set of axes.</p>
+  <section class="chart-figure" id="chart" data-uiw-chart>
+    <div class="chart-visual" role="img" aria-label="Radar, 6 axes, 2 series: Apex, Voyager"><svg class="radar-svg" viewBox="0 0 620 500" aria-hidden="true"></svg><svg class="radar-targets" viewBox="0 0 620 500" role="group" aria-label="Radar data points"></svg><div class="empty-state" hidden>No data</div></div>
+    <p class="readout" id="readout">Focus or hover a vertex for its value.</p><div class="legend" aria-label="Series legend"></div>
+    <table class="uiw-data-table visually-hidden"><caption>Radar comparison data</caption><thead></thead><tbody></tbody></table>
+  </section>
+  <script type="application/json" id="uiw-data">{
+  "axes": ["Speed", "Power", "Range", "Cost", "Comfort", "Cargo"],
+  "series": [
+    { "name": "Apex", "values": [84, 72, 61, 90, 76, 68] },
+    { "name": "Voyager", "values": [70, 88, 74, 65, 82, 79] }
+  ],
+  "max": 100
+}</script>
+  <div class="live-region" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script type="application/json" id="uiw-params">[
+  {"var":"--uiw-accent","label":"Series 1 color","type":"color","default":"theme"},
+  {"var":"--uiw-accent-2","label":"Series 2 color","type":"color","default":"theme"},
+  {"var":"--uiw-radius","label":"Vertex dot radius","type":"range","min":2,"max":6,"step":1,"default":"3px"},
+  {"var":"--uiw-duration","label":"Entrance duration","type":"select","options":[".2s",".35s",".6s"],"default":".35s"}
+]</script>
+<script>
+const CAPS = { minAxes: 3, maxAxes: 8, maxSeries: 3, svgBudget: 180 };
+const chart = document.querySelector('#chart');
+const visual = chart.querySelector('.radar-svg');
+const targets = chart.querySelector('.radar-targets');
+const visualWrap = chart.querySelector('.chart-visual');
+const emptyState = chart.querySelector('.empty-state');
+const readout = chart.querySelector('.readout');
+const legend = chart.querySelector('.legend');
+const table = chart.querySelector('.uiw-data-table');
+const tableHead = table.querySelector('thead');
+const tableBody = table.querySelector('tbody');
+const live = document.querySelector('#live');
+const dataBlock = document.querySelector('#uiw-data');
+const contrast = document.querySelector('#contrast');
+const colors = ['var(--uiw-accent)', 'var(--uiw-accent-2)', 'var(--uiw-success)'];
+const plot = { cx: 310, cy: 248, radius: 172 };
+let currentData = null;
+let stateVersion = 0;
+let announcementTimer = 0;
+
+function normalizeData(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input) || !Array.isArray(input.axes) || !Array.isArray(input.series)) return null;
+  if (input.axes.length > CAPS.maxAxes || input.series.length > CAPS.maxSeries) return null;
+  if (!input.axes.every(axis => typeof axis === 'string') || !input.series.every(item => item && typeof item.name === 'string' && Array.isArray(item.values))) return null;
+  if (!input.series.every(item => item.values.length === input.axes.length && item.values.every(value => typeof value === 'number' && Number.isFinite(value)))) return null;
+  const max = typeof input.max === 'number' && Number.isFinite(input.max) && input.max > 0 ? input.max : 100;
+  const axes = input.axes.slice();
+  const series = input.series.map(item => ({ name: item.name, values: item.values.map(value => Math.max(0, Math.min(max, value))) }));
+  return { axes, series, max };
+}
+
+function pointAt(index, value, count) {
+  const angle = -Math.PI / 2 + index * Math.PI * 2 / count;
+  const distance = plot.radius * value;
+  return { x: plot.cx + Math.cos(angle) * distance, y: plot.cy + Math.sin(angle) * distance };
+}
+function ringPoints(value, count) { return Array.from({ length: count }, (_, index) => pointAt(index, value, count)).map(point => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(' '); }
+function node(svg, tag, attrs = {}, text = '') {
+  const item = document.createElementNS(visual.namespaceURI, tag);
+  Object.entries(attrs).forEach(([key, value]) => item.setAttribute(key, String(value)));
+  if (text) item.textContent = text;
+  svg.append(item);
+  return item;
+}
+function summary(data) { return data.axes.length < CAPS.minAxes || data.series.length < 1 ? 'Radar, no data' : `Radar, ${data.axes.length} axes, ${data.series.length} series: ${data.series.map(item => item.name).join(', ')}`; }
+function valueText(series, axis, value, max) { return `${axis} \u2014 ${series}: ${value}`; }
+function clear(element) { while (element.firstChild) element.removeChild(element.firstChild); }
+function radiusValue() {
+  const value = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiw-radius'));
+  return Number.isFinite(value) ? Math.max(2, Math.min(6, value)) : 3;
+}
+function announce(text) {
+  const version = ++stateVersion;
+  clearTimeout(announcementTimer);
+  announceAfterSettle(text, version);
+}
+function announceAfterSettle(text, version) {
+  if (version !== stateVersion) return;
+  const animations = typeof visual.getAnimations === 'function' ? visual.getAnimations({ subtree: true }) : [];
+  if (animations.some(animation => animation.playState === 'running')) {
+    announcementTimer = setTimeout(() => announceAfterSettle(text, version), 16);
+    return;
+  }
+  requestAnimationFrame(() => { if (version === stateVersion) live.textContent = text; });
+}
+function showReadout(series, axis, value, max) {
+  const text = valueText(series, axis, value, max);
+  readout.textContent = text;
+  announce(text);
+}
+function drawTable(data) {
+  clear(tableHead); clear(tableBody);
+  const row = document.createElement('tr');
+  const first = document.createElement('th'); first.scope = 'col'; first.textContent = 'Axis'; row.append(first);
+  data.series.forEach(item => { const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = item.name; row.append(cell); });
+  tableHead.append(row);
+  data.axes.forEach((axis, axisIndex) => {
+    const bodyRow = document.createElement('tr'); const axisCell = document.createElement('th'); axisCell.scope = 'row'; axisCell.textContent = axis; bodyRow.append(axisCell);
+    data.series.forEach(item => { const cell = document.createElement('td'); cell.textContent = `${item.values[axisIndex]}/${data.max}`; bodyRow.append(cell); });
+    tableBody.append(bodyRow);
+  });
+}
+function drawLegend(data) {
+  clear(legend);
+  data.series.forEach((item, index) => { const entry = document.createElement('span'); entry.className = 'legend-item'; const swatch = document.createElement('span'); swatch.className = 'legend-swatch'; swatch.style.setProperty('--series-color', colors[index]); entry.append(swatch); const name = document.createElement('span'); name.textContent = item.name; entry.append(name); legend.append(entry); });
+}
+function draw(data) {
+  clear(visual); clear(targets);
+  const count = data.axes.length;
+  if (count < CAPS.minAxes || data.series.length < 1) { emptyState.hidden = false; return; }
+  emptyState.hidden = true;
+  for (let level = 1; level <= 5; level++) node(visual, 'polygon', { points: ringPoints(level / 5, count), class: 'grid-ring' });
+  data.axes.forEach((axis, index) => {
+    const endpoint = pointAt(index, 1, count); const label = pointAt(index, 1.16, count);
+    node(visual, 'line', { x1: plot.cx, y1: plot.cy, x2: endpoint.x, y2: endpoint.y, class: 'axis-line' });
+    node(visual, 'text', { x: label.x, y: label.y, class: 'axis-label', 'text-anchor': label.x < plot.cx - 5 ? 'end' : label.x > plot.cx + 5 ? 'start' : 'middle', 'dominant-baseline': label.y < plot.cy ? 'auto' : 'hanging' }, axis);
+  });
+  const allPoints = data.series.flatMap(series => series.values.map((value, index) => pointAt(index, value / data.max, count)));
+  data.series.forEach((series, seriesIndex) => {
+    const color = colors[seriesIndex]; const points = series.values.map((value, index) => pointAt(index, value / data.max, count)); const group = document.createElementNS(visual.namespaceURI, 'g'); group.setAttribute('class', 'series-layer');
+    node(group, 'polygon', { points: points.map(point => `${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(' '), class: 'series-polygon', fill: `color-mix(in srgb, ${color} 12%, transparent)`, stroke: color });
+    points.forEach(point => node(group, 'circle', { cx: point.x, cy: point.y, r: radiusValue(), class: 'vertex', fill: color, style: `--series-color:${color}` }));
+    visual.append(group);
+    series.values.forEach((value, axisIndex) => {
+      const point = points[axisIndex]; let nearest = Infinity; allPoints.forEach(other => { if (other.x !== point.x || other.y !== point.y) nearest = Math.min(nearest, Math.hypot(other.x - point.x, other.y - point.y)); }); const hitRadius = Math.max(3, Math.min(12, nearest / 2)); const target = node(targets, 'circle', { cx: point.x, cy: point.y, r: hitRadius, class: 'target', tabindex: 0, 'data-point': `${seriesIndex}-${axisIndex}`, 'aria-label': valueText(series.name, data.axes[axisIndex], value, data.max) });
+      const enter = () => { target.classList.add('is-hovered'); showReadout(series.name, data.axes[axisIndex], value, data.max); };
+      const leave = () => target.classList.remove('is-hovered');
+      target.addEventListener('mouseenter', enter); target.addEventListener('mouseleave', leave); target.addEventListener('focus', enter); target.addEventListener('blur', leave);
+    });
+  });
+}
+function applyData(input) {
+  try {
+    const data = normalizeData(input);
+    if (!data) return false;
+    currentData = data; draw(data); drawLegend(data); drawTable(data); visualWrap.setAttribute('aria-label', summary(data)); announce(summary(data)); return true;
+  } catch { return false; }
+}
+chart.__uiwChart = { setData: applyData };
+document.querySelectorAll('.theme-button').forEach(button => button.addEventListener('click', () => {
+  document.documentElement.dataset.theme = button.dataset.themeChoice;
+  document.querySelectorAll('.theme-button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}));
+contrast.addEventListener('change', () => { if (contrast.checked) document.documentElement.dataset.contrast = 'high'; else document.documentElement.removeAttribute('data-contrast'); });
+window.addEventListener('message', event => {
+  const message = event.data || {};
+  if (message.type === 'uiw-theme' && typeof message.theme === 'string') document.documentElement.dataset.theme = message.theme;
+  if (message.type === 'uiw-contrast') { if (message.value === 'high' || message.value === true) { document.documentElement.dataset.contrast = 'high'; contrast.checked = true; } else { document.documentElement.removeAttribute('data-contrast'); contrast.checked = false; } }
+  if (message.type === 'uiw-vars' && message.vars && typeof message.vars === 'object') Object.entries(message.vars).forEach(([key, value]) => { if (/^--uiw-[a-z0-9-]+$/.test(key) && (typeof value === 'string' || typeof value === 'number')) document.documentElement.style.setProperty(key, String(value)); });
+  if (message.type === 'uiw-data') applyData(message.data);
+});
+let initialData = null;
+try { initialData = JSON.parse(dataBlock.textContent); } catch {}
+applyData(initialData);
+</script></body></html>

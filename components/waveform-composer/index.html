@@ -1,0 +1,113 @@
+<!--
+slug: waveform-composer
+category: agent-interface
+tier: pro
+series: special-shapes
+shape: N2
+source: original — waveform form is an in-house design (BoardUI Composer is a category-level reference only; whether it has a waveform form is unverified)
+license: GPL-3.0
+Parameters: Var | Label | Type | Range/Options | Default
+--uiw-accent | Bars and send color | color | CSS color | default #0b5fff
+--uiw-accent-2 | Mic active color | color | CSS color | default #7c3aed
+--uiw-radius | Composer rounding | range | 8–28px step 1 (px) | default 12px
+--uiw-duration | State speed | select | .2s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html><html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>waveform-composer · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.5 var(--uiw-font)}button,input{font:inherit}button{color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.6rem .85rem;cursor:pointer}button:hover{background:var(--uiw-surface-2);border-color:var(--uiw-accent)}button:active{box-shadow:inset 0 0 0 2px var(--uiw-accent)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem;background:var(--uiw-surface);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:.72rem;padding:.35rem .55rem}.toolbar [aria-pressed=true]{border-color:var(--uiw-accent);box-shadow:inset 0 -3px var(--uiw-accent)}main{min-width:0;min-height:calc(100vh - 64px);display:grid;place-items:center;padding:2rem 1rem}.card{width:min(100%,900px);min-width:0;padding:clamp(1rem,4vw,2.5rem);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);background:var(--uiw-surface);box-shadow:var(--uiw-shadow)}h1,h2,p{margin-top:0}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.08}.muted{color:var(--uiw-text-muted)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.composer{width:min(100%,760px);max-width:760px;min-width:0}.bar{min-width:0;display:flex;align-items:center;gap:.5rem;padding:.45rem;background:var(--uiw-surface-2);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);min-height:4.3rem}html{scroll-padding-block-start:calc(var(--uiw-toolbar-height,0px) + 16px)}#command{scroll-margin-block-start:calc(var(--uiw-toolbar-height,0px) + 16px)}@media(max-width:600px){main{padding-block-end:0}.card{padding-block-end:4px}}.bar input{min-width:0;flex:1;color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:calc(var(--uiw-radius) - 3px);padding:.75rem}.bar input::placeholder{color:var(--uiw-text);opacity:1}.wave-zone{flex:0 0 150px;height:48px;display:grid;place-items:center;border-radius:calc(var(--uiw-radius) - 4px);background:var(--uiw-surface);overflow:hidden}.wave-zone canvas{display:block;width:100%;height:100%;pointer-events:none}.bar #mic[aria-pressed=true]{color:var(--uiw-text);border-color:var(--uiw-accent-2);box-shadow:inset 0 0 0 2px var(--uiw-accent-2)}.state{min-height:1.5rem;margin:.8rem 0 0;color:var(--uiw-text-muted)}.sent{color:var(--uiw-success);font-weight:700}.composer form{margin-top:1.5rem}@media(max-width:600px){.bar{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}.bar input,.wave-zone,.bar button{grid-column:1;width:100%;min-width:0}.bar input{order:1}.wave-zone{order:2;flex:none}.bar #mic{order:3}.bar #send{order:4}}@media(prefers-reduced-transparency:reduce){.wave-zone{background:var(--uiw-surface)}}</style></head><body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-choice="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-choice="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-choice="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-choice="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-choice="nord" aria-pressed="false">nord</button><button type="button" data-theme-choice="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-choice="dracula" aria-pressed="false">dracula</button><button type="button" id="contrast" aria-pressed="false">High contrast</button></nav><main><section class="card composer" aria-labelledby="title"><p class="eyebrow">VOICE / COMMAND CHANNEL</p><h1 id="title">Shape the next instruction</h1><p class="muted">The voice preview is simulated; no microphone is accessed.</p><form id="form"><label class="sr" for="command">Agent command</label><div class="bar"><input id="command" autocomplete="off" placeholder="Ask the release agents…"><div class="wave-zone"><canvas id="wave" width="240" height="64" aria-hidden="true"></canvas></div><button id="mic" type="button" aria-label="Use simulated voice input" aria-pressed="false">Mic</button><button id="send" type="submit">Send</button></div></form><p class="state" id="state">Text mode</p><p class="sent" id="sent" hidden>Sent</p></section></main><p id="live" class="sr" aria-live="polite" aria-atomic="true"></p><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Bars and send color",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Mic active color",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Composer rounding",
+    "type": "range",
+    "min": 8,
+    "max": 28,
+    "step": 1,
+    "unit": "px",
+    "default": "12px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "State speed",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]
+</script><script>const root=document.documentElement,form=document.querySelector('#form'),input=document.querySelector('#command'),mic=document.querySelector('#mic'),send=document.querySelector('#send'),zone=document.querySelector('.wave-zone'),canvas=document.querySelector('#wave'),ctx=canvas.getContext('2d'),stateEl=document.querySelector('#state'),sent=document.querySelector('#sent'),live=document.querySelector('#live'),rm=matchMedia('(prefers-reduced-motion: reduce)');let state='text',frame=0,timer=0,typingTimer=0,phase=0,version=0,typing=0,settled=false,hidden=document.hidden,visible=false,sendStarted=0;const transcript="Summarize today's agent runs";function duration(){return parseFloat(getComputedStyle(root).getPropertyValue('--uiw-duration'))||.35}function setState(s){settled=false;state=s;stateEl.textContent=s==='voice'?'Listening (simulated)…':s==='sending'?'Sending…':'Text mode';mic.setAttribute('aria-pressed',String(s==='voice'));input.readOnly=s==='voice';sent.hidden=true;zone.dataset.state=s;version++;return version}function draw(ts=0){ctx.clearRect(0,0,240,64);ctx.fillStyle=getComputedStyle(root).getPropertyValue('--uiw-accent').trim();if(settled){ctx.fillRect(0,31,240,2);return}if(state==='sending'){ctx.fillRect(0,31,240,2);const progress=Math.min(1,Math.max(0,(ts-sendStarted)/(Math.max(.2,duration())*1000*1.5)));if(progress<1){ctx.fillRect(progress*212,29,28,6)}return}for(let i=0;i<32;i++){const settled=state==='voice'&&typing>0&&i<Math.floor(typing/transcript.length*32);const a=settled?5:8+Math.abs(Math.sin(i*.62+phase))*28;ctx.fillRect(5+i*7,32-a/2,4,a)}}function stop(){cancelAnimationFrame(frame);frame=0}function loop(ts){frame=0;if(hidden||!visible||rm.matches||state==='text')return;phase+=.12*.35/duration();draw(ts);frame=requestAnimationFrame(loop)}function gate(){stop();if(rm.matches){draw(performance.now());return}if(!hidden&&visible&&state!=='text')frame=requestAnimationFrame(loop)}async function announce(text,v){await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);if(v===version)live.textContent=text}function landTranscript(){if(state!=='voice')return;window.clearTimeout(timer);window.clearTimeout(typingTimer);typing=transcript.length;input.value=transcript;setState('text');const q=version;draw(performance.now());announce('Voice transcript ready: '+transcript,q)}function finishVoice(v){if(v!==version||state!=='voice')return;if(rm.matches){landTranscript();return}typing=0;const type=()=>{if(v!==version||state!=='voice')return;if(typing<transcript.length){input.value=transcript.slice(0,++typing);typingTimer=window.setTimeout(type,Math.max(12,duration()*100))}else{input.readOnly=true;setState('text');const q=version;announce('Voice transcript ready: '+transcript,q)}};type()}function cancelVoice(){window.clearTimeout(timer);window.clearTimeout(typingTimer);typing=0;setState('text');gate()}function toggleVoice(){if(state==='voice'){cancelVoice();return}if(state!=='text')return;const v=setState('voice');gate();window.clearTimeout(timer);timer=window.setTimeout(()=>finishVoice(v),Math.max(800,duration()*1000*6.86));const q=version;requestAnimationFrame(()=>{if(q===version)announce('Listening (simulated)',q)})}function submit(){if(state!=='text'||!input.value.trim())return;const v=setState('sending');sendStarted=performance.now();gate();const q=version;requestAnimationFrame(()=>{if(q===version)announce('Sending command',q)});timer=window.setTimeout(()=>{if(v!==version)return;input.value='';setState('text');sent.hidden=false;settled=true;draw(performance.now());const r=version;announce('Command sent',r)},Math.max(260,duration()*1000*1.5))}mic.addEventListener('click',toggleVoice);form.addEventListener('submit',e=>{e.preventDefault();submit()});const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];function theme(t){if(!themes.includes(t))return;root.dataset.theme=t;document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===t)));draw()}function contrast(v){if(v===true||v==='high')root.dataset.contrast='high';else delete root.dataset.contrast;document.querySelector('#contrast').setAttribute('aria-pressed',String(root.dataset.contrast==='high'));draw()}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>theme(b.textContent)));document.querySelector('#contrast').addEventListener('click',()=>contrast(root.dataset.contrast!=='high'));window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')contrast(d.value);if(d.type==='uiw-vars'&&d.vars)for(const[k,v]of Object.entries(d.vars))if(/^--uiw-[a-z0-9-]+$/.test(k)&&['string','number'].includes(typeof v))root.style.setProperty(k,String(v));draw()});rm.addEventListener('change',()=>{if(rm.matches&&state==='voice')landTranscript();gate()});document.addEventListener('visibilitychange',()=>{hidden=document.hidden;gate()});new IntersectionObserver(es=>{visible=es.at(-1)?.isIntersecting||false;gate()}).observe(zone);draw();
+const toolbarEl=document.querySelector('.toolbar');function fitToolbar(){if(toolbarEl)root.style.setProperty('--uiw-toolbar-height',toolbarEl.offsetHeight+'px')}fitToolbar();addEventListener('resize',fitToolbar);if(toolbarEl&&typeof ResizeObserver==='function')new ResizeObserver(fitToolbar).observe(toolbarEl);</script></body></html>

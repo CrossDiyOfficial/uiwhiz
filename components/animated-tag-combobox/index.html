@@ -1,0 +1,143 @@
+<!--
+slug: animated-tag-combobox
+category: inputs-feedback
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; an ARIA combobox with native chip controls and decorative label/ghost animations.
+Parameters:
+  --uiw-accent: color CSS color, default #0b5fff — Accent
+  --uiw-radius: range 4..24 step 1 (px), default 12px — Corner radius
+  --uiw-duration: select .2s / .35s / .6s, default .35s — Motion preset
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>animated-tag-combobox · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.55 var(--uiw-font)}button,input,a{font:inherit}button,a,input{color:var(--uiw-text)}button{cursor:pointer;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:8px;padding:9px 13px}button:hover{background:var(--uiw-surface-2)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}button[aria-pressed="true"]{box-shadow:inset 0 -3px var(--uiw-accent)}.themes{position:sticky;top:0;z-index:100;display:flex;gap:6px;flex-wrap:wrap;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.themes button{font-size:12px;padding:5px 8px}main{max-width:1100px;margin:auto;padding:48px 24px;min-height:80vh;display:grid;align-content:center;gap:24px}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:0}p{margin:0}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--uiw-text-muted)}.hint{color:var(--uiw-text-muted);font-size:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}[hidden]{display:none!important}svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}.glass-backdrop{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 24px,color-mix(in srgb,var(--uiw-accent) 24%,transparent) 25px 28px),radial-gradient(ellipse at 20% 30%,color-mix(in srgb,var(--uiw-accent-2) 45%,transparent),transparent 65%);border-radius:24px}.glass{background:color-mix(in srgb,var(--uiw-surface) 52%,transparent);backdrop-filter:blur(var(--uiw-blur));border:1px solid var(--uiw-border)}@media(prefers-reduced-transparency:reduce){.glass{background:var(--uiw-surface);backdrop-filter:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:600px){main{padding:28px 16px}.themes{gap:4px}}
+.combo{max-width:650px;width:100%;margin:auto;position:relative}.field{position:relative;z-index:2;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);min-height:68px}.field::before{content:"";position:absolute;inset:0;z-index:0;background:var(--uiw-surface);border-radius:inherit;pointer-events:none}.field>.chip-tag,.field>input{position:relative;z-index:2}.field{transition:border-color var(--uiw-duration)}.field:focus-within{border-color:var(--uiw-accent)}.chip-tag{display:inline-flex;position:relative;align-items:center;gap:6px;border-radius:var(--uiw-radius);padding:4px 4px 4px 10px;background:var(--uiw-surface-2)}.chip-tag button{border:0;padding:4px 8px;background:var(--uiw-surface);min-width:32px;min-height:32px}.chip-label{display:inline-block;pointer-events:none}.field input{flex:1;min-width:130px;width:130px;border:0;background:var(--uiw-surface);padding:10px}.listbox{position:absolute;top:calc(100% + 8px);left:0;right:0;padding:8px;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);z-index:4;box-shadow:var(--uiw-shadow);max-height:300px;overflow-y:auto}.option{padding:9px 12px;border-radius:6px;cursor:pointer}.option[aria-selected="true"]{background:var(--uiw-surface-2);box-shadow:inset 3px 0 var(--uiw-accent)}.combo-wrap{min-height:420px}.combo-label{display:block;font-weight:650;margin-bottom:10px}.count{font-size:13px;color:var(--uiw-text-muted);margin-top:10px}.field.flash{outline:3px solid var(--uiw-accent);outline-offset:3px}.tag-ghost{position:relative;flex:none;pointer-events:none;z-index:1;background:var(--uiw-surface-2);padding:7px 12px;border-radius:var(--uiw-radius);color:var(--uiw-text)}
+</style></head><body><div class="themes" aria-label="Demo appearance"></div><main><p class="eyebrow">UIWhiz / inputs feedback</p><h1>Build your own constellation.</h1><div class="combo-wrap"><div class="combo"><label class="combo-label" for="tag-input">Your toolkit</label><div class="field"><input id="tag-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" aria-activedescendant="" autocomplete="off" placeholder="Add a framework…"></div><div id="suggestions" class="listbox" role="listbox" aria-label="Framework suggestions" hidden></div><p class="count" id="count">0 of 6 tags · Enter or comma to add</p></div></div></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "unit": "px",
+    "default": "12px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion preset",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script><script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+const duration=()=>{const s=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return parseFloat(s)*(s.endsWith('ms')?1:1000)||350};
+let stateVersion=0;
+function invalidate(){return ++stateVersion}
+async function announce(message,version=invalidate()){
+ await frame();
+ while(version===stateVersion){const running=$('main').getAnimations({subtree:true}).filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect.getTiming().iterations!==Infinity);if(!running.length)break;await frame()}
+ await frame();
+ if(version===stateVersion&&$('#live'))$('#live').textContent=typeof message==='function'?message():message;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+for(const theme of themes){const b=document.createElement('button');b.textContent=theme;b.onclick=()=>{document.documentElement.dataset.theme=theme};$('.themes').append(b)}
+const contrast=document.createElement('button');contrast.textContent='High contrast';contrast.setAttribute('aria-pressed','false');$('.themes').append(contrast);
+function setContrast(v){if(v===true||v==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;contrast.setAttribute('aria-pressed',String(document.documentElement.dataset.contrast==='high'))}
+contrast.onclick=()=>setContrast(document.documentElement.dataset.contrast!=='high');
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme'&&themes.includes(d.theme))document.documentElement.dataset.theme=d.theme;if(d.type==='uiw-contrast')setContrast(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object')for(const [k,v]of Object.entries(d.vars)){if(!/^--uiw-[a-z0-9-]+$/.test(k)||typeof v!=='string')continue;const value=k==='--uiw-shadow'&&CSS.supports('color',v)?`0 18px 40px color-mix(in srgb, ${v} 18%, transparent)`:v;document.documentElement.style.setProperty(k,value)}});
+
+const options=['React','Vue','Svelte','Angular','Solid','Preact','Next.js','Nuxt','Astro','Lit','Alpine.js','Qwik'];const input=$('#tag-input'),list=$('#suggestions'),field=$('.field');let tags=[],active=-1,filtered=[],listDown=false;
+function closeList(){list.hidden=true;input.setAttribute('aria-expanded','false');input.setAttribute('aria-activedescendant','');active=-1}
+function refresh(){filtered=options.filter(n=>n.toLowerCase().includes(input.value.toLowerCase())&&!tags.some(tag=>tag.toLowerCase()===n.toLowerCase()));active=Math.min(active,filtered.length-1);list.replaceChildren();filtered.forEach((n,i)=>{const o=document.createElement('div');o.id='option-'+i;o.className='option';o.setAttribute('role','option');o.setAttribute('aria-selected',String(i===active));o.textContent=n;o.onclick=()=>addTag(n);list.append(o)});list.hidden=!filtered.length;input.setAttribute('aria-expanded',String(!list.hidden));input.setAttribute('aria-activedescendant',active>=0?'option-'+active:'')}
+function markActive(){[...list.children].forEach((o,i)=>o.setAttribute('aria-selected',String(i===active)));input.setAttribute('aria-activedescendant',active>=0?'option-'+active:'');list.children[active]?.scrollIntoView({block:'nearest'})}
+function updateCount(){$('#count').textContent=tags.length+' of 6 tags · Enter or comma to add'}
+function reject(message){if(reduced.matches){field.classList.add('flash');setTimeout(()=>field.classList.remove('flash'),duration())}else{for(const label of $$('.chip-label'))label.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:duration()})}announce(message)}
+function addTag(raw){const name=raw.trim();if(!name)return;if(tags.some(n=>n.toLowerCase()===name.toLowerCase())){reject('Already added');return}if(tags.length>=6){reject('Tag limit reached');return}invalidate();tags.push(name);const chip=document.createElement('span');chip.className='chip-tag';const label=document.createElement('span');label.className='chip-label';label.textContent=name;const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+name);chip.append(label,remove);field.insertBefore(chip,input);remove.onclick=()=>removeTag(name,chip);if(!reduced.matches)label.animate([{transform:'scale(.65)',opacity:0},{transform:'scale(1.1)',opacity:1},{transform:'scale(1)'}],{duration:duration(),easing:'ease-out'});input.value='';closeList();updateCount();input.focus({preventScroll:true});closeList();announce('Tag added: '+name)}
+function removeTag(name,chip){invalidate();const r=chip.getBoundingClientRect();tags=tags.filter(n=>n!==name);if(!reduced.matches){const ghost=document.createElement('span');ghost.className='tag-ghost';ghost.setAttribute('aria-hidden','true');ghost.textContent=name;ghost.style.width=r.width+'px';ghost.style.height=r.height+'px';field.insertBefore(ghost,chip);const animation=ghost.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:duration(),fill:'forwards'});animation.finished.then(()=>ghost.remove(),()=>ghost.remove())}chip.remove();updateCount();input.focus({preventScroll:true});closeList();announce('Tag removed: '+name)}
+input.oninput=()=>{invalidate();active=-1;refresh()};input.onfocus=()=>refresh();input.onclick=()=>{if(list.hidden)refresh()};
+input.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Escape'){e.preventDefault();closeList()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)refresh();if(!filtered.length)return;active=active<0?(e.key==='ArrowDown'?0:filtered.length-1):(active+(e.key==='ArrowDown'?1:-1)+filtered.length)%filtered.length;markActive()}else if(e.key==='Enter'||e.key===','){e.preventDefault();addTag(active>=0&&!list.hidden?filtered[active]:input.value)}else if(e.key==='Backspace'&&!input.value&&tags.length){e.preventDefault();removeTag(tags[tags.length-1],[...field.querySelectorAll('.chip-tag')].at(-1))}};
+list.onpointerdown=()=>{listDown=true};
+function checkComboDeparture(){setTimeout(()=>{if(!listDown&&!$('.combo').contains(document.activeElement))closeList()},0)}
+$('.combo').addEventListener('focusout',checkComboDeparture);
+document.addEventListener('pointerdown',e=>{if(!$('.combo').contains(e.target))closeList()});
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>setTimeout(()=>{listDown=false;checkComboDeparture()},0));
+
+</script></body></html>

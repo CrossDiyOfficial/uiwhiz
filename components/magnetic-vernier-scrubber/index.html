@@ -1,0 +1,145 @@
+<!--
+slug: magnetic-vernier-scrubber
+category: inputs-feedback
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; a linear ruler with magnetic drag, release inertia and synchronous discrete input.
+Parameters:
+  --uiw-accent: color CSS color, default #0b5fff — Accent
+  --uiw-radius: range 4..24 step 1 (px), default 12px — Corner radius
+  --uiw-duration: select .2s / .35s / .6s, default .35s — Motion preset
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>magnetic-vernier-scrubber · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.55 var(--uiw-font)}button,input,a{font:inherit}button,a,input{color:var(--uiw-text)}button{cursor:pointer;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:8px;padding:9px 13px}button:hover{background:var(--uiw-surface-2)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}button[aria-pressed="true"]{box-shadow:inset 0 -3px var(--uiw-accent)}.themes{position:sticky;top:0;z-index:100;display:flex;gap:6px;flex-wrap:wrap;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.themes button{font-size:12px;padding:5px 8px}main{max-width:1100px;margin:auto;padding:48px 24px;min-height:80vh;display:grid;align-content:center;gap:24px}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:0}p{margin:0}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--uiw-text-muted)}.hint{color:var(--uiw-text-muted);font-size:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}[hidden]{display:none!important}svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}.glass-backdrop{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 24px,color-mix(in srgb,var(--uiw-accent) 24%,transparent) 25px 28px),radial-gradient(ellipse at 20% 30%,color-mix(in srgb,var(--uiw-accent-2) 45%,transparent),transparent 65%);border-radius:24px}.glass{background:color-mix(in srgb,var(--uiw-surface) 52%,transparent);backdrop-filter:blur(var(--uiw-blur));border:1px solid var(--uiw-border)}@media(prefers-reduced-transparency:reduce){.glass{background:var(--uiw-surface);backdrop-filter:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:600px){main{padding:28px 16px}.themes{gap:4px}}
+.instrument{max-width:620px;width:100%;margin:auto;padding:30px 24px;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius)}.readout{display:flex;justify-content:space-between;align-items:center;padding:18px;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);margin-bottom:48px}.readout #reading{font-size:40px;font-variant-numeric:tabular-nums}.track{position:relative;height:110px;margin:0 16px 25px;touch-action:none;cursor:ew-resize;border-bottom:2px solid var(--uiw-border)}.ticks{position:absolute;inset:0;pointer-events:none}.tick{position:absolute;bottom:0;width:1px;height:18px;background:var(--uiw-border)}.tick.major{height:38px;background:var(--uiw-text-muted)}.tick span{position:absolute;top:45px;left:0;transform:translateX(-50%);font-size:10px;color:var(--uiw-text-muted)}.thumb{position:absolute;left:40%;top:0;transform:translateX(-50%);width:54px;height:110px;border:2px solid var(--uiw-accent);border-radius:var(--uiw-radius);background:color-mix(in srgb,var(--uiw-surface) 72%,transparent);touch-action:none;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;cursor:ew-resize;transition:box-shadow var(--uiw-duration)}.thumb::after{content:'';position:absolute;left:50%;bottom:0;width:2px;height:45px;background:var(--uiw-accent)}.thumb:hover{box-shadow:0 0 0 5px color-mix(in srgb,var(--uiw-accent) 15%,transparent)}.vernier{font-size:12px;font-variant-numeric:tabular-nums;background:var(--uiw-surface);padding:3px;border-radius:4px}@media(max-width:450px){.instrument{padding:18px 8px}.track{margin-left:25px;margin-right:25px}}
+</style></head><body><div class="themes" aria-label="Demo appearance"></div><main><p class="eyebrow">UIWhiz / inputs feedback</p><h1>Find the finer point.</h1><section class="instrument"><div class="readout"><div><p class="eyebrow">Precision / 0—100</p><p>Position</p></div><div id="reading" aria-hidden="true">40.0</div></div><div class="track"><div class="ticks" aria-hidden="true"></div><div class="thumb" tabindex="0" role="slider" aria-label="Precision position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40.0 units"><span class="vernier" aria-hidden="true">40.0</span></div></div></section><p class="hint">Drag to feel the pull. Arrow or wheel: 1 unit · Page keys: 10 · Home / End.</p></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "unit": "px",
+    "default": "12px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion preset",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script><script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+const duration=()=>{const s=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return parseFloat(s)*(s.endsWith('ms')?1:1000)||350};
+let stateVersion=0;
+function invalidate(){return ++stateVersion}
+async function announce(message,version=invalidate()){
+ await frame();
+ while(version===stateVersion){const running=$('main').getAnimations({subtree:true}).filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect.getTiming().iterations!==Infinity);if(!running.length)break;await frame()}
+ await frame();
+ if(version===stateVersion&&$('#live'))$('#live').textContent=typeof message==='function'?message():message;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+for(const theme of themes){const b=document.createElement('button');b.textContent=theme;b.onclick=()=>{document.documentElement.dataset.theme=theme};$('.themes').append(b)}
+const contrast=document.createElement('button');contrast.textContent='High contrast';contrast.setAttribute('aria-pressed','false');$('.themes').append(contrast);
+function setContrast(v){if(v===true||v==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;contrast.setAttribute('aria-pressed',String(document.documentElement.dataset.contrast==='high'))}
+contrast.onclick=()=>setContrast(document.documentElement.dataset.contrast!=='high');
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme'&&themes.includes(d.theme))document.documentElement.dataset.theme=d.theme;if(d.type==='uiw-contrast')setContrast(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object')for(const [k,v]of Object.entries(d.vars)){if(!/^--uiw-[a-z0-9-]+$/.test(k)||typeof v!=='string')continue;const value=k==='--uiw-shadow'&&CSS.supports('color',v)?`0 18px 40px color-mix(in srgb, ${v} 18%, transparent)`:v;document.documentElement.style.setProperty(k,value)}});
+
+const track=$('.track'),thumb=$('.thumb');let value=40,raf=0,drag=null,velocity=0,lastTime=0,lastRaw=40,keyTimer;
+for(let i=0;i<=100;i++){const t=document.createElement('span');t.className='tick'+(i%10===0?' major':'');t.style.left=i+'%';if(i%10===0)t.innerHTML='<span>'+i+'</span>';$('.ticks').append(t)}
+const clamp=n=>Math.max(0,Math.min(100,n));
+function render(v){value=clamp(v);thumb.style.left=value+'%';$('#reading').textContent=value.toFixed(1);$('.vernier').textContent=value.toFixed(1);thumb.setAttribute('aria-valuenow',String(+value.toFixed(2)));thumb.setAttribute('aria-valuetext',value.toFixed(1)+' units')}
+function stop(){cancelAnimationFrame(raf);raf=0;clearTimeout(keyTimer);invalidate()}
+function position(e){const r=track.getBoundingClientRect();return clamp((e.clientX-r.left)/r.width*100)}
+function settled(){announce(()=>value.toFixed(1)+' units')}
+function magnet(target){cancelAnimationFrame(raf);const tick=Math.round(target);const start=value,t0=performance.now(),ms=duration();function move(t){if(!drag)return;const p=Math.min(1,(t-t0)/ms);render(start+(tick-start)*(1-Math.pow(1-p,3)));if(p<1)raf=requestAnimationFrame(move)}raf=requestAnimationFrame(move)}
+track.onpointerdown=e=>{if(e.button!==0||drag)return;e.preventDefault();stop();thumb.focus({preventScroll:true});const raw=position(e);drag={pointerId:e.pointerId,x:e.clientX,start:value,raw,onThumb:thumb.contains(e.target),moved:false};velocity=0;lastRaw=raw;lastTime=performance.now();track.setPointerCapture(e.pointerId)};
+track.onpointermove=e=>{if(!drag||e.pointerId!==drag.pointerId)return;const raw=position(e),now=performance.now();if(Math.abs(e.clientX-drag.x)>3)drag.moved=true;if(!drag.moved)return;invalidate();const target=drag.onThumb?clamp(drag.start+raw-drag.raw):raw;velocity=(raw-lastRaw)/Math.max(8,now-lastTime);lastRaw=raw;lastTime=now;if(reduced.matches){cancelAnimationFrame(raf);render(target)}else{render(target);magnet(target)}};
+function release(e){if(!drag||e.pointerId!==drag.pointerId)return;const d=drag;drag=null;cancelAnimationFrame(raf);if(!d.moved){if(!d.onThumb)render(Math.round(position(e)));settled();return}if(reduced.matches||performance.now()-lastTime>100||Math.abs(velocity)<.01){render(Math.round(value));settled();return}const initial=value,v=velocity,t0=performance.now(),ms=Math.max(200,duration()*2);function glide(t){const p=Math.min(1,(t-t0)/ms);render(initial+v*ms*(p-p*p/2));if(p<1&&value>0&&value<100)raf=requestAnimationFrame(glide);else{render(Math.round(value));settled()}}raf=requestAnimationFrame(glide)}
+track.onpointerup=release;track.onpointercancel=e=>{if(!drag||e.pointerId!==drag.pointerId)return;drag=null;stop();render(Math.round(value));settled()};
+function discrete(target){stop();drag=null;render(target);const version=stateVersion;keyTimer=setTimeout(()=>announce(()=>value.toFixed(1)+' units',version),160)}
+function nextDetent(step){const size=Math.abs(step),current=value/size;return (step>0?Math.floor(current)+1:Math.ceil(current)-1)*size}
+thumb.onkeydown=e=>{let target;if(e.key==='ArrowRight')target=nextDetent(1);else if(e.key==='ArrowLeft')target=nextDetent(-1);else if(e.key==='PageUp')target=nextDetent(10);else if(e.key==='PageDown')target=nextDetent(-10);else if(e.key==='Home')target=0;else if(e.key==='End')target=100;else return;e.preventDefault();discrete(target)};
+track.addEventListener('wheel',e=>{e.preventDefault();if(e.deltaY)discrete(nextDetent(e.deltaY<0?1:-1))},{passive:false});
+reduced.addEventListener('change',()=>{stop();drag=null;render(Math.round(value))});
+
+</script></body></html>

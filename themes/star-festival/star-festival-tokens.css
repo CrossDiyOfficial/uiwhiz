@@ -1,0 +1,17 @@
+/* UIWhiz Star Festival (Qixi / Tanabata) skin — theme tokens (Pro asset of the Star Festival (Qixi / Tanabata) pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="star-festival" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0d1233): --uiw-text #f2f0ff ~= 16.2:1,
+   --uiw-text-muted #c2bfe0 ~= 10.3:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-starfestival-altair: #8ab6ff;
+  --uiw-starfestival-vega: #ffb3d9;
+  --uiw-starfestival-gold: #f2c14e;
+}
+:root[data-theme="star-festival"] {
+  --uiw-bg: #0d1233; --uiw-surface: #161d47; --uiw-surface-2: #20295e;
+  --uiw-text: #f2f0ff; --uiw-text-muted: #c2bfe0; --uiw-border: #333d78;
+  --uiw-accent: #8ab6ff; --uiw-accent-2: #ffb3d9;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

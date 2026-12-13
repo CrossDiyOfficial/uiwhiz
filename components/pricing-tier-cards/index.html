@@ -1,0 +1,145 @@
+<!--
+slug: pricing-tier-cards
+category: cards-containers
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; demo use: UIWhiz preview.
+Parameters:
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-radius-lg: range 8..32 step 1 (px), default 20px — Card corners
+  --uiw-duration: select .18s, .35s, .6s, default .35s — Motion duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pricing-tier-cards · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font-family:var(--uiw-font);line-height:1.5}button,input,a{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:10px 16px;min-height:44px}button{transition:background-color var(--uiw-duration) var(--uiw-easing)}button:hover{background:var(--uiw-surface-2)}button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--uiw-accent)}a{color:var(--uiw-text);text-underline-offset:4px}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:11px;padding:6px 9px;min-height:36px}.demo{min-height:calc(100svh - 110px);display:grid;place-items:center;padding:48px 24px}.wrap{width:min(100%,960px)}.eyebrow{color:var(--uiw-text-muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:14px 0}h2{line-height:1.2}p{max-width:58ch}.hint{color:var(--uiw-text-muted);font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}.decor{pointer-events:none;position:absolute}svg.icon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.billing{margin:28px 0 40px;display:flex;gap:8px}.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tier{position:relative;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);background:var(--uiw-surface);padding:2px;isolation:isolate}.tier-body{position:relative;border-radius:var(--uiw-radius-lg);background:var(--uiw-surface);padding:26px 22px;height:100%}.specular{inset:0;border-radius:var(--uiw-radius-lg);overflow:hidden;z-index:-1}.specular::before{content:"";position:absolute;inset:-100%;background:conic-gradient(transparent,var(--uiw-accent),transparent 45%,var(--uiw-accent),transparent);animation:specular-turn calc(var(--uiw-duration) * 12) linear infinite}@keyframes specular-turn{to{transform:rotate(360deg)}}.recommended{border-color:var(--uiw-accent)}.tier h2{margin:16px 0}.price-row{height:70px;display:flex;align-items:baseline;gap:6px}.price{font-size:48px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.billing-note{margin:0}.tier ul{padding:0;list-style:none;display:grid;gap:15px;margin:32px 0}.tier li{display:flex;align-items:center;gap:8px;font-size:14px}.tier li svg{color:var(--uiw-accent)}.choose{width:100%}.recommended .choose{border:2px solid var(--uiw-accent)}#choice{min-height:24px;margin-top:28px}@media(min-width:760px){.recommended{transform:scale(1.025)}}@media(max-width:759px){.tiers{grid-template-columns:1fr}.tier{max-width:440px;width:100%;margin:auto}}:root[data-contrast="high"] .specular{display:none}
+</style></head><body><div class="toolbar" aria-label="Theme controls"><button data-set-theme="native-auto" aria-pressed="true">native-auto</button><button data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button data-set-theme="nord" aria-pressed="false">nord</button><button data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button data-set-theme="dracula" aria-pressed="false">dracula</button><button id="contrast" aria-pressed="false">High contrast</button></div><main class="demo"><div class="wrap"><div class="eyebrow">Build something worth sharing</div><h1>A plan for your next chapter.</h1><div class="billing" role="group" aria-label="Billing period"><button data-billing="monthly" aria-pressed="true">Monthly</button><button data-billing="yearly" aria-pressed="false">Yearly · save two months</button></div><div class="tiers"><article class="tier "><div class="tier-body"><span class="eyebrow">Made for exploring</span><h2>Starter</h2><div class="price-row"><strong class="price" data-monthly="9">$9</strong><span class="period">/mo</span></div><p class="billing-note hint">billed monthly</p><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>One workspace</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Three projects</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Core components</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Theme presets</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Community support</span></li></ul><button class="choose" data-tier="Starter">Choose Starter</button></div></article><article class="tier recommended"><div class="decor specular" aria-hidden="true"></div><div class="tier-body"><span class="eyebrow">Recommended</span><h2>Pro</h2><div class="price-row"><strong class="price" data-monthly="19">$19</strong><span class="period">/mo</span></div><p class="billing-note hint">billed monthly</p><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Unlimited projects</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>All Pro components</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>AI Rebuild Packs</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Advanced motion</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Priority support</span></li></ul><button class="choose" data-tier="Pro">Choose Pro</button></div></article><article class="tier "><div class="tier-body"><span class="eyebrow">Made for collaboration</span><h2>Team</h2><div class="price-row"><strong class="price" data-monthly="49">$49</strong><span class="period">/mo</span></div><p class="billing-note hint">billed monthly</p><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Five team seats</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Shared workspaces</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Design review tools</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Team permissions</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><span>Dedicated support</span></li></ul><button class="choose" data-tier="Team">Choose Team</button></div></article></div><p id="choice" class="hint">Choose the space you need to create.</p></div></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Card corners",
+    "type": "range",
+    "default": "20px",
+    "min": 8,
+    "max": 32,
+    "step": 1,
+    "unit": "px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion duration",
+    "type": "select",
+    "default": ".35s",
+    "options": [
+      ".18s",
+      ".35s",
+      ".6s"
+    ]
+  }
+]</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+const duration=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return reduced.matches?0:(parseFloat(v)||.35)*(v.endsWith('ms')?1:1000)};
+function animate(el,frames,options={}){return el.animate(frames,{duration:duration(),easing:'cubic-bezier(.22,1,.36,1)',...options});}
+let announcement=0;
+function invalidate(){return ++announcement;}
+async function announce(text,ticket=invalidate()){
+  // First frame flushes style changes. Ignore intentionally infinite decoration.
+  await frame();
+  while(ticket===announcement){
+    const running=document.getAnimations().filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect?.getTiming().iterations!==Infinity);
+    if(!running.length)break;
+    await Promise.allSettled(running.map(a=>a.finished));
+    await frame();
+  }
+  // Two boundaries ensure a rendered final frame precedes the live-region write.
+  await frame();await frame();
+  if(ticket===announcement)$('#live').textContent=text;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+function theme(value){if(themes.includes(value)){document.documentElement.dataset.theme=value;$$('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setTheme===value));}}
+function contrast(value){if(value===true||value==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;$('#contrast').setAttribute('aria-pressed',document.documentElement.dataset.contrast==='high');}
+$$('[data-set-theme]').forEach(b=>b.onclick=()=>theme(b.dataset.setTheme));$('#contrast').onclick=()=>contrast(!document.documentElement.dataset.contrast);
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')contrast(d.value);if(d.type==='uiw-vars'&&d.vars)Object.entries(d.vars).forEach(([key,value])=>{if(/^--uiw-[a-z0-9-]+$/.test(key))document.documentElement.style.setProperty(key,String(value));});});
+reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>{if(a.effect?.getTiming().iterations!==Infinity)a.finish();});});
+
+let billing='monthly',revision=0;
+async function setBilling(next){if(next===billing)return;billing=next;const rev=++revision,ticket=invalidate();$$('[data-billing]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.billing===next));const prices=$$('.price');prices.forEach(p=>p.getAnimations().forEach(a=>a.cancel()));await Promise.allSettled(prices.map(p=>animate(p,[{opacity:1},{opacity:0}],{duration:duration()/2}).finished));if(rev!==revision)return;
+ prices.forEach(p=>{p.textContent='$'+Number(p.dataset.monthly)*(next==='yearly'?10:1);animate(p,[{opacity:0},{opacity:1}],{duration:duration()/2});});$$('.period').forEach(p=>p.textContent=next==='yearly'?'/yr':'/mo');$$('.billing-note').forEach(p=>p.textContent='billed '+next);announce(next==='yearly'?'Yearly billing, Pro $190 per year':'Monthly billing, Pro $19 per month',ticket);
+}
+$$('[data-billing]').forEach(b=>b.onclick=()=>setBilling(b.dataset.billing));$$('.choose').forEach(b=>b.onclick=()=>{$('#choice').textContent=b.dataset.tier+' selected · '+billing+' billing';announce($('#choice').textContent);});
+</script></body></html>

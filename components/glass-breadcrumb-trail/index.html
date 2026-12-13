@@ -1,0 +1,164 @@
+<!--
+slug: glass-breadcrumb-trail
+category: navigation-menus
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; CSS glass degradation with inline SVG where applicable.
+Parameters:
+  --uiw-blur: range 0..32 step 1 (px), default 16px — Glass blur
+  --uiw-radius: range 4..24 step 1 (px), default 12px — Corner radius
+  --uiw-accent: color CSS color, default #0b5fff — Accent
+  --uiw-duration: select .2s / .35s / .6s, default .35s — Motion preset
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>glass-breadcrumb-trail · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+@media(prefers-reduced-transparency:reduce){.chip.glass,.chip.glass:hover,.chip.glass[aria-current],.popover-skin{background:var(--uiw-surface);backdrop-filter:none}}
+</style><style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.55 var(--uiw-font)}button,input,a{font:inherit}button,a,input{color:var(--uiw-text)}button{cursor:pointer;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:8px;padding:9px 13px}button:hover{background:var(--uiw-surface-2)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}button[aria-pressed="true"]{box-shadow:inset 0 -3px var(--uiw-accent)}.themes{position:sticky;top:0;z-index:100;display:flex;gap:6px;flex-wrap:wrap;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.themes button{font-size:12px;padding:5px 8px}main{max-width:1100px;margin:auto;padding:48px 24px;min-height:80vh;display:grid;align-content:center;gap:24px}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:0}p{margin:0}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--uiw-text-muted)}.hint{color:var(--uiw-text-muted);font-size:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}[hidden]{display:none!important}svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}.glass-backdrop{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 24px,color-mix(in srgb,var(--uiw-accent) 24%,transparent) 25px 28px),radial-gradient(ellipse at 20% 30%,color-mix(in srgb,var(--uiw-accent-2) 45%,transparent),transparent 65%);border-radius:24px}.glass{background:color-mix(in srgb,var(--uiw-surface) 52%,transparent);backdrop-filter:blur(var(--uiw-blur));border:1px solid var(--uiw-border)}@media(prefers-reduced-transparency:reduce){.glass{background:var(--uiw-surface);backdrop-filter:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:600px){main{padding:28px 16px}.themes{gap:4px}}
+.trail-demo{position:relative;min-height:290px;padding:28px 18px;border-radius:24px;border:1px solid var(--uiw-border)}.crumbs{position:relative}.crumbs ol{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;padding:0}.crumbs li{position:relative;display:flex;align-items:center;gap:8px}.chip{display:inline-flex;align-items:center;padding:9px 12px;border-radius:var(--uiw-radius);text-decoration:none;white-space:nowrap}.chip span,.chip a{background:var(--uiw-surface)}.chip[aria-current]{border-color:var(--uiw-accent);color:var(--uiw-accent)}.chip.glass:hover{background:color-mix(in srgb,var(--uiw-surface) 65%,transparent)}.crumbs .icon{width:12px}.popover{position:absolute;top:calc(100% + 12px);left:0;width:200px;z-index:4;padding:10px;border-radius:var(--uiw-radius);box-shadow:var(--uiw-shadow)}.popover-skin{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}.popover a{display:block;padding:9px;border-radius:6px;background:var(--uiw-surface);text-decoration:none;margin:3px 0}.popover a{transition:background var(--uiw-duration)}.popover a:hover{background:var(--uiw-surface-2)}.demo-controls{display:flex;gap:12px;align-items:center}.trail-note{position:relative;margin-top:32px;background:var(--uiw-surface);padding:16px;border-radius:var(--uiw-radius)}
+@media(prefers-reduced-transparency:reduce){.chip.glass,.chip.glass:hover,.chip.glass[aria-current],.popover-skin{background:var(--uiw-surface);backdrop-filter:none}}
+</style></head><body><div class="themes" aria-label="Demo appearance"></div><main><p class="eyebrow">UIWhiz / navigation menus</p><h1>Every path has a place.</h1><div class="demo-controls"><button id="compact" aria-pressed="false">Collapse path</button><span class="hint">Try the hidden stops along the way.</span></div><section class="trail-demo"><div class="glass-backdrop" aria-hidden="true"></div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a class="chip glass" href="#destination">Home</a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></li><li class="middle"><a class="chip glass" href="#destination">Products</a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></li><li class="middle"><a class="chip glass" href="#destination">Components</a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></li><li class="middle"><a class="chip glass" href="#destination">Liquid Glass</a><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg></li><li id="overflow" hidden><button id="ellipsis" class="chip glass" aria-label="Show hidden path" aria-expanded="false" aria-haspopup="true" aria-controls="path-list">…</button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 8-8 8"/></svg><div id="path-list" class="popover" hidden><div class="popover-skin glass" aria-hidden="true"></div><a href="#destination">Products</a><a href="#destination">Components</a><a href="#destination">Liquid Glass</a></div></li><li><span class="chip glass" aria-current="page">Floating Toolbar</span></li></ol></nav><p id="destination" class="trail-note">Floating Toolbar · Component details</p></section></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-blur",
+    "label": "Glass blur",
+    "type": "range",
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": "16px"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "unit": "px",
+    "default": "12px"
+  },
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion preset",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script><script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+const duration=()=>{const s=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return parseFloat(s)*(s.endsWith('ms')?1:1000)||350};
+let stateVersion=0;
+function invalidate(){return ++stateVersion}
+async function announce(message,version=invalidate()){
+ await frame();
+ while(version===stateVersion){const running=$('main').getAnimations({subtree:true}).filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect.getTiming().iterations!==Infinity);if(!running.length)break;await frame()}
+ await frame();
+ if(version===stateVersion&&$('#live'))$('#live').textContent=typeof message==='function'?message():message;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+for(const theme of themes){const b=document.createElement('button');b.textContent=theme;b.onclick=()=>{document.documentElement.dataset.theme=theme};$('.themes').append(b)}
+const contrast=document.createElement('button');contrast.textContent='High contrast';contrast.setAttribute('aria-pressed','false');$('.themes').append(contrast);
+function setContrast(v){if(v===true||v==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;contrast.setAttribute('aria-pressed',String(document.documentElement.dataset.contrast==='high'))}
+contrast.onclick=()=>setContrast(document.documentElement.dataset.contrast!=='high');
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme'&&themes.includes(d.theme))document.documentElement.dataset.theme=d.theme;if(d.type==='uiw-contrast')setContrast(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object')for(const [k,v]of Object.entries(d.vars)){if(!/^--uiw-[a-z0-9-]+$/.test(k)||typeof v!=='string')continue;const value=k==='--uiw-shadow'&&CSS.supports('color',v)?`0 18px 40px color-mix(in srgb, ${v} 18%, transparent)`:v;document.documentElement.style.setProperty(k,value)}});
+
+const ellipsis=$('#ellipsis'),pop=$('#path-list'),overflow=$('#overflow'),skin=$('.popover-skin'),reducedTransparency=matchMedia('(prefers-reduced-transparency: reduce)');let compact=matchMedia('(max-width:650px)').matches,pinned=false,down=false,previewTimer;
+let entranceFrame=0;
+function settleEntrance(){cancelAnimationFrame(entranceFrame);entranceFrame=0;skin.getAnimations().forEach(a=>a.cancel());skin.style.opacity='1'}
+function guardEntrance(){
+  entranceFrame=0;
+  // Read the current preference before paint; its change event can arrive a frame later.
+  if(reducedTransparency.matches){settleEntrance();return}
+  if(skin.getAnimations().some(a=>a.playState==='running'||a.playState==='pending'))entranceFrame=requestAnimationFrame(guardEntrance);
+}
+reducedTransparency.addEventListener('change',e=>{if(e.matches)settleEntrance()});
+function show(v){pop.hidden=!v;ellipsis.setAttribute('aria-expanded',String(v));settleEntrance();if(v&&!reduced.matches&&!reducedTransparency.matches){skin.animate([{opacity:.35},{opacity:1}],{duration:duration()});entranceFrame=requestAnimationFrame(guardEntrance)}}
+function collapsePath(v){compact=v;$$('.middle').forEach(x=>x.hidden=v);overflow.hidden=!v;const compactBtn=$('#compact');if(compactBtn){compactBtn.setAttribute('aria-pressed',String(v));compactBtn.textContent=v?'Expand path':'Collapse path'}pinned=false;show(false)}
+collapsePath(compact);const compactToggle=$('#compact');if(compactToggle)compactToggle.onclick=()=>collapsePath(!compact);
+ellipsis.onclick=()=>{clearTimeout(previewTimer);if(pinned){pinned=false;show(false)}else{pinned=true;show(true)}};
+overflow.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(previewTimer);show(true)}};
+overflow.onpointerleave=e=>{if(e.pointerType==='mouse'&&!pinned&&!down)previewTimer=setTimeout(()=>{if(!pinned&&!down&&!overflow.contains(document.activeElement))show(false)},180)};
+overflow.addEventListener('pointerdown',()=>{down=true});for(const type of ['pointerup','pointercancel'])addEventListener(type,()=>setTimeout(()=>{down=false;checkFocusDeparture()},0));
+ellipsis.onfocus=()=>show(true);
+function checkFocusDeparture(){setTimeout(()=>{if(!down&&!overflow.contains(document.activeElement)&&!overflow.matches(':hover')){pinned=false;show(false)}},0)}
+overflow.addEventListener('focusout',()=>setTimeout(()=>{if(!down&&!overflow.contains(document.activeElement)){pinned=false;show(false)}},0));
+document.addEventListener('pointerdown',e=>{if(!overflow.contains(e.target)){pinned=false;show(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){e.preventDefault();pinned=false;ellipsis.focus();show(false)}});
+$$('#path-list a').forEach(a=>a.addEventListener('click',()=>{pinned=false;show(false)}));
+
+</script></body></html>

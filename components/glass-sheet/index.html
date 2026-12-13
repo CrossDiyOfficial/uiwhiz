@@ -1,0 +1,264 @@
+<!--
+slug: glass-sheet
+category: liquid-glass
+tier: pro
+source: original — in-house implementation per BRIEF-GLASS; no third-party code
+license: GPL-3.0
+Parameters: see uiw-params JSON below.
+  --uiw-accent: color, default #0b5fff — Accent
+  --uiw-blur: range 0..32 step 1 (px), default 16px — Backdrop blur
+  --uiw-radius: range 0..20 step 1 (px), default 12 — Corner radius
+  --uiw-radius-lg: range 8..36 step 1 (px), default 20px — Large corner radius
+  --uiw-duration: select 0.15s | 0.35s | 0.6s, default 0.35s — Duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loading Spinner · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--uiw-bg); color: var(--uiw-text); font: 16px/1.6 var(--uiw-font); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--uiw-border); }
+button, input { font: inherit; }
+button { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: .5rem .8rem; }
+button:hover { border-color: var(--uiw-accent); }
+button[aria-pressed="true"] { background: var(--uiw-accent); color: var(--uiw-bg); box-shadow: inset 0 0 0 2px var(--uiw-accent-2); }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+main { padding: 2rem 1rem 3rem; display: grid; place-items: center; }
+.demo { width: min(100%, 680px); }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.2; }
+h2 { font-size: 1.05rem; margin: 2rem 0 .6rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.glass-backdrop { position: absolute; inset: -2.5rem; z-index: -1; pointer-events: none; overflow: hidden; }
+.glass-backdrop span { position: absolute; width: 10rem; height: 10rem; border-radius: 50%; filter: blur(36px); opacity: .5; }
+.glass-backdrop .blob-a { top: 0; left: 0; background: var(--uiw-accent); }
+.glass-backdrop .blob-b { right: 0; bottom: 0; background: var(--uiw-accent-2); }
+.demo { position: relative; }
+
+.sheet-overlay { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, .35); opacity: 0; visibility: hidden; transition: opacity var(--uiw-duration) var(--uiw-easing), visibility var(--uiw-duration); }
+.sheet-overlay.open { opacity: 1; visibility: visible; }
+.sheet { position: fixed; z-index: 71; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow: auto; padding: 0 1.25rem 1.5rem; border-radius: var(--uiw-radius-lg) var(--uiw-radius-lg) 0 0; border: 1px solid var(--uiw-border); border-bottom: none; background: color-mix(in srgb, var(--uiw-surface) 72%, transparent); backdrop-filter: blur(var(--uiw-blur)); box-shadow: var(--uiw-shadow); transform: translateY(102%); transition: transform var(--uiw-duration) var(--uiw-easing); }
+.sheet.open { transform: translateY(0); }
+.sheet .drag { width: 44px; height: 5px; margin: .7rem auto .4rem; border-radius: 99px; background: var(--uiw-border); cursor: grab; touch-action: none; }
+.sheet h2 { margin: .4rem 0 .5rem; font-size: 1.15rem; }
+.sheet .sheet-actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+.sheet .sheet-actions .primary { background: var(--uiw-accent); color: var(--uiw-bg); border-color: transparent; }
+@media (min-width: 640px) {
+  .sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: min(92vw, 460px); border-radius: var(--uiw-radius-lg); border-bottom: 1px solid var(--uiw-border); transform: translate(-50%, calc(-50% + 24px)); opacity: 0; visibility: hidden; }
+  .sheet.open { transform: translate(-50%, -50%); opacity: 1; visibility: visible; }
+  .sheet .drag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet-overlay { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .sheet { background: var(--uiw-surface); backdrop-filter: none; } }
+
+</style></head>
+<nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" data-theme-button="christmas" aria-pressed="false">christmas</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo"><div class="glass-backdrop" aria-hidden="true"><span class="blob-a"></span><span class="blob-b"></span></div><span class="eyebrow">Liquid Glass · 83 · Pro</span><h1>Slide up, in glass.</h1><p>A bottom sheet in frosted glass — drag-to-dismiss on narrow screens, centred card on wide ones.</p>
+<p><button type="button" id="sheet-open">Open sheet</button></p>
+<div class="sheet-overlay" id="sheet-overlay" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="drag" id="sheet-drag" aria-hidden="true"></div>
+  <h2 id="sheet-title">Share this component</h2>
+  <p>Copy the single file, paste it into your project, and the glass sheet works — no runtime, no build step.</p>
+  <div class="sheet-actions">
+    <button type="button" class="primary" id="sheet-copy">Copy link</button>
+    <button type="button" id="sheet-close">Close</button>
+  </div>
+  <p role="status" id="sheet-status"></p>
+</section>
+<p>On narrow screens the sheet slides up from the bottom and can be dragged down to dismiss; on wide screens it is a centred card. Esc and overlay click close it either way.</p>
+</div></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-blur",
+    "label": "Backdrop blur",
+    "type": "range",
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": 16
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "unit": "px",
+    "default": 12
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Large corner radius",
+    "type": "range",
+    "min": 8,
+    "max": 36,
+    "step": 1,
+    "unit": "px",
+    "default": 20
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      "0.15s",
+      "0.35s",
+      "0.6s"
+    ],
+    "default": "0.35s"
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const themes = ['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula','christmas'];
+function setTheme(theme) {
+  if (!themes.includes(theme)) return;
+  root.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-button]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeButton === theme)));
+}
+function setContrast(value) {
+  const high = value === true || value === 'high';
+  if (high) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.getElementById('contrast').setAttribute('aria-pressed', String(high));
+}
+document.querySelectorAll('[data-theme-button]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click', () => setContrast(root.dataset.contrast !== 'high'));
+window.addEventListener('message', ({data}) => {
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'uiw-theme') setTheme(data.theme);
+  if (data.type === 'uiw-contrast') setContrast(data.value);
+  if (data.type === 'uiw-vars' && data.vars && typeof data.vars === 'object') {
+    Object.entries(data.vars).forEach(([name, value]) => {
+      if (/^--uiw-[a-z0-9-]+$/.test(name) && (typeof value === 'string' || typeof value === 'number')) root.style.setProperty(name, String(value));
+    });
+  }
+  if (data.type === 'uiw-data' && typeof window.__uiwApplyData === 'function') window.__uiwApplyData(data.data);
+});
+</script>
+<script>
+
+(function () {
+  const sheet = document.getElementById('sheet');
+  const overlay = document.getElementById('sheet-overlay');
+  const opener = document.getElementById('sheet-open');
+  const closeBtn = document.getElementById('sheet-close');
+  const copyBtn = document.getElementById('sheet-copy');
+  const drag = document.getElementById('sheet-drag');
+  const status = document.getElementById('sheet-status');
+  let open = false, lastFocus = null, dragY = 0, dragging = false, startY = 0;
+  function setOpen(v) {
+    open = v;
+    if (v) {
+      lastFocus = document.activeElement;
+      sheet.hidden = false; overlay.hidden = false;
+      requestAnimationFrame(() => { sheet.classList.add('open'); overlay.classList.add('open'); });
+      closeBtn.focus();
+    } else {
+      sheet.classList.remove('open'); overlay.classList.remove('open');
+      setTimeout(() => { sheet.hidden = true; overlay.hidden = true; sheet.style.transform = ''; }, 400);
+      if (lastFocus && lastFocus !== document.body && lastFocus.focus) lastFocus.focus();
+      else opener.focus();
+    }
+  }
+  opener.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  overlay.addEventListener('click', () => setOpen(false));
+  copyBtn.addEventListener('click', () => { if (status) status.textContent = 'Link copied (demo — nothing left the page).'; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
+  drag.addEventListener('pointerdown', (e) => { dragging = true; startY = e.clientY; drag.setPointerCapture(e.pointerId); });
+  drag.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dragY = Math.max(0, e.clientY - startY);
+    sheet.style.transform = 'translateY(' + dragY + 'px)';
+  });
+  drag.addEventListener('pointerup', () => {
+    dragging = false;
+    if (dragY > 120) setOpen(false);
+    else sheet.style.transform = '';
+    dragY = 0;
+  });
+  window.__uiwSheet = { open: () => setOpen(true), close: () => setOpen(false) };
+})();
+
+</script></body></html>

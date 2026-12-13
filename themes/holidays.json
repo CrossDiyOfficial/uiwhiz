@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "generated": "tools/gen-holiday-packs.mjs",
+  "note": "Festival calendar for all UIWhiz holiday theme packs. window = suggested enable window in days around the festival date(s). Lunar/computed/floating rules are spelled out per pack.",
+  "packs": [
+    {
+      "slug": "new-year",
+      "name": "New Year",
+      "native": "New Year’s Day · 元旦",
+      "tier": "pro",
+      "api": "UIWNewYear",
+      "cultures": [
+        "en",
+        "zh",
+        "de",
+        "pt",
+        "fr",
+        "es",
+        "ko",
+        "ja"
+      ],
+      "palette": {
+        "bg": "#0a1030",
+        "surface": "#131c46",
+        "text": "#f7f3e3",
+        "accent": "#f2c14e",
+        "accent2": "#ff5d5d"
+      },
+      "blurb": "Midnight-navy skin with gold fireworks and falling confetti light — for the January 1 countdown and any “new year, new start” moment.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: January 1 (Gregorian).",
+        "dates": {
+          "2026": "Jan 1",
+          "2027": "Jan 1",
+          "2028": "Jan 1"
+        },
+        "window": {
+          "before": 5,
+          "after": 2
+        }
+      },
+      "files": {
+        "tokens": "themes/new-year/new-year-tokens.css",
+        "overlay": "themes/new-year/new-year-overlay.js"
+      }
+    },
+    {
+      "slug": "three-kings",
+      "name": "Three Kings Day",
+      "native": "Día de los Reyes Magos · Epifanía",
+      "tier": "pro",
+      "api": "UIWThreeKings",
+      "cultures": [
+        "es"
+      ],
+      "palette": {
+        "bg": "#0b1030",
+        "surface": "#141b42",
+        "text": "#f7f2df",
+        "accent": "#f2c14e",
+        "accent2": "#9b5de5"
+      },
+      "blurb": "Midnight blue under one bright guiding star, gold dust twinkling — Epiphany, January 6, when the Reyes Magos leave gifts in shoes across Spain and Latin America.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: January 6 (Gregorian, Epiphany). Parades (cabalgatas) run on the evening of January 5.",
+        "dates": {
+          "2026": "Jan 6",
+          "2027": "Jan 6",
+          "2028": "Jan 6"
+        },
+        "window": {
+          "before": 3,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/three-kings/three-kings-tokens.css",
+        "overlay": "themes/three-kings/three-kings-overlay.js"
+      }
+    },
+    {
+      "slug": "lunar-new-year",
+      "name": "Lunar New Year",
+      "native": "春节 · 설날 (Seollal)",
+      "tier": "pro",
+      "api": "UIWLunarNewYear",
+      "cultures": [
+        "zh",
+        "ko"
+      ],
+      "palette": {
+        "bg": "#33100e",
+        "surface": "#471714",
+        "text": "#fdf3d8",
+        "accent": "#e63329",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Deep lacquer-red skin, a row of glowing lanterns and drifting gold dust — Spring Festival in China, Seollal in Korea.",
+      "calendar": {
+        "type": "lunar",
+        "rule": "Lunar: 1st day of the 1st lunar month (Chinese lunisolar calendar; Seollal falls on the same day). Season runs to the Lantern Festival (lunar 1/15).",
+        "dates": {
+          "2026": "Feb 17",
+          "2027": "Feb 6",
+          "2028": "Jan 26"
+        },
+        "window": {
+          "before": 7,
+          "after": 15
+        }
+      },
+      "files": {
+        "tokens": "themes/lunar-new-year/lunar-new-year-tokens.css",
+        "overlay": "themes/lunar-new-year/lunar-new-year-overlay.js"
+      }
+    },
+    {
+      "slug": "valentines",
+      "name": "Valentine’s Day",
+      "native": "Valentine’s Day · 情人节",
+      "tier": "pro",
+      "api": "UIWValentines",
+      "cultures": [
+        "en",
+        "zh",
+        "de",
+        "pt",
+        "fr",
+        "es",
+        "ko",
+        "ja"
+      ],
+      "palette": {
+        "bg": "#2a0f1e",
+        "surface": "#3d1629",
+        "text": "#fdeef4",
+        "accent": "#ff5c8a",
+        "accent2": "#ffb3c8"
+      },
+      "blurb": "Deep wine skin with hearts floating up — February 14, and the white-day / rose-day echoes that follow it in East Asia.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: February 14 (Gregorian).",
+        "dates": {
+          "2026": "Feb 14",
+          "2027": "Feb 14",
+          "2028": "Feb 14"
+        },
+        "window": {
+          "before": 7,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/valentines/valentines-tokens.css",
+        "overlay": "themes/valentines/valentines-overlay.js"
+      }
+    },
+    {
+      "slug": "carnival",
+      "name": "Carnival",
+      "native": "Carnaval · Karneval · Carnaval",
+      "tier": "pro",
+      "api": "UIWCarnival",
+      "cultures": [
+        "pt",
+        "de",
+        "fr",
+        "es",
+        "en"
+      ],
+      "palette": {
+        "bg": "#1d0b2e",
+        "surface": "#2a1242",
+        "text": "#fdf6e3",
+        "accent": "#f2c14e",
+        "accent2": "#2fbf71"
+      },
+      "blurb": "Royal-purple skin under a rain of purple-green-gold confetti — Rio and Salvador, Cologne and Mainz, Nice and New Orleans.",
+      "calendar": {
+        "type": "computed",
+        "rule": "Computed: the season peaks on Shrove Tuesday (Mardi Gras), the day before Ash Wednesday = Easter Sunday − 47 days. Main parade days run the preceding Friday to Tuesday.",
+        "dates": {
+          "2026": "Feb 17 (Tue)",
+          "2027": "Feb 9 (Tue)",
+          "2028": "Feb 29 (Tue)"
+        },
+        "window": {
+          "before": 5,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/carnival/carnival-tokens.css",
+        "overlay": "themes/carnival/carnival-overlay.js"
+      }
+    },
+    {
+      "slug": "st-patricks",
+      "name": "St Patrick’s Day",
+      "native": "St Patrick’s Day",
+      "tier": "pro",
+      "api": "UIWStPatricks",
+      "cultures": [
+        "en"
+      ],
+      "palette": {
+        "bg": "#0d2417",
+        "surface": "#14331f",
+        "text": "#f2f7e8",
+        "accent": "#3fa34d",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Deep emerald skin with shamrocks drifting down — March 17, parades from Dublin to Chicago.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: March 17 (Gregorian).",
+        "dates": {
+          "2026": "Mar 17",
+          "2027": "Mar 17",
+          "2028": "Mar 17"
+        },
+        "window": {
+          "before": 4,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/st-patricks/st-patricks-tokens.css",
+        "overlay": "themes/st-patricks/st-patricks-overlay.js"
+      }
+    },
+    {
+      "slug": "hanami",
+      "name": "Hanami (Cherry Blossom)",
+      "native": "花見 (Hanami)",
+      "tier": "pro",
+      "api": "UIWHanami",
+      "cultures": [
+        "ja"
+      ],
+      "palette": {
+        "bg": "#fdf3f5",
+        "surface": "#ffffff",
+        "text": "#40262e",
+        "accent": "#e56b9f",
+        "accent2": "#f2a7c3"
+      },
+      "blurb": "Pale-blossom light skin, sakura petals swaying down — the few short weeks when Japan picnics under the cherry trees.",
+      "calendar": {
+        "type": "floating",
+        "rule": "Floating: peak bloom moves with the weather and latitude — roughly late March to early April in Tokyo (earlier in the south, later in the north). Nominal window below; check the year’s bloom forecast before scheduling.",
+        "dates": {
+          "2026": "≈ Mar 27 – Apr 4 (Tokyo)",
+          "2027": "≈ late Mar (forecast)",
+          "2028": "≈ late Mar (forecast)"
+        },
+        "window": {
+          "before": 7,
+          "after": 7
+        }
+      },
+      "files": {
+        "tokens": "themes/hanami/hanami-tokens.css",
+        "overlay": "themes/hanami/hanami-overlay.js"
+      }
+    },
+    {
+      "slug": "easter",
+      "name": "Easter",
+      "native": "Ostern · Páscoa · Pâques · Pascua",
+      "tier": "pro",
+      "api": "UIWEaster",
+      "cultures": [
+        "de",
+        "pt",
+        "fr",
+        "es",
+        "en"
+      ],
+      "palette": {
+        "bg": "#fdf6ec",
+        "surface": "#ffffff",
+        "text": "#3d2c1e",
+        "accent": "#d96c9e",
+        "accent2": "#7fb069"
+      },
+      "blurb": "A rare light skin: warm cream, pastel petals drifting past — Easter eggs, spring flowers and long-weekend sales.",
+      "calendar": {
+        "type": "computed",
+        "rule": "Computed (Western computus): the first Sunday after the first full moon on or after March 21. Good Friday is −2 days, Easter Monday +1 day.",
+        "dates": {
+          "2026": "Apr 5",
+          "2027": "Mar 28",
+          "2028": "Apr 16"
+        },
+        "window": {
+          "before": 7,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/easter/easter-tokens.css",
+        "overlay": "themes/easter/easter-overlay.js"
+      }
+    },
+    {
+      "slug": "dragon-boat",
+      "name": "Dragon Boat Festival",
+      "native": "端午节 (Duānwǔ)",
+      "tier": "pro",
+      "api": "UIWDragonBoat",
+      "cultures": [
+        "zh"
+      ],
+      "palette": {
+        "bg": "#0b2622",
+        "surface": "#123832",
+        "text": "#eef7ee",
+        "accent": "#57b25e",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Deep river-teal skin: slow ripples spreading, leaves drifting — dragon boats, zongzi and mugwort on the fifth day of the fifth moon.",
+      "calendar": {
+        "type": "lunar",
+        "rule": "Lunar: 5th day of the 5th lunar month (Chinese lunisolar calendar).",
+        "dates": {
+          "2026": "Jun 19",
+          "2027": "Jun 9",
+          "2028": "May 28"
+        },
+        "window": {
+          "before": 3,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/dragon-boat/dragon-boat-tokens.css",
+        "overlay": "themes/dragon-boat/dragon-boat-overlay.js"
+      }
+    },
+    {
+      "slug": "sao-joao",
+      "name": "São João / Festas Juninas",
+      "native": "São João · Festa Junina",
+      "tier": "pro",
+      "api": "UIWSaoJoao",
+      "cultures": [
+        "pt"
+      ],
+      "palette": {
+        "bg": "#241233",
+        "surface": "#331a47",
+        "text": "#fdf3e0",
+        "accent": "#f2762e",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Warm June-night skin: strings of paper flags overhead and little balloons rising — bonfires, quadrilha dances and sweet corn.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed season: Festas Juninas run through June; São João peaks on the night of June 23–24.",
+        "dates": {
+          "2026": "Jun 23–24",
+          "2027": "Jun 23–24",
+          "2028": "Jun 23–24"
+        },
+        "window": {
+          "before": 11,
+          "after": 6
+        }
+      },
+      "files": {
+        "tokens": "themes/sao-joao/sao-joao-tokens.css",
+        "overlay": "themes/sao-joao/sao-joao-overlay.js"
+      }
+    },
+    {
+      "slug": "independence-day",
+      "name": "Independence Day (US)",
+      "native": "Fourth of July",
+      "tier": "pro",
+      "api": "UIWIndependenceDay",
+      "cultures": [
+        "en"
+      ],
+      "palette": {
+        "bg": "#0a1430",
+        "surface": "#121f42",
+        "text": "#f7f4ec",
+        "accent": "#e5484d",
+        "accent2": "#6cb2ff"
+      },
+      "blurb": "Navy-night skin with red-white-and-blue fireworks — the Fourth of July, backyard grills and summer sales.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: July 4 (Gregorian).",
+        "dates": {
+          "2026": "Jul 4",
+          "2027": "Jul 4",
+          "2028": "Jul 4"
+        },
+        "window": {
+          "before": 3,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/independence-day/independence-day-tokens.css",
+        "overlay": "themes/independence-day/independence-day-overlay.js"
+      }
+    },
+    {
+      "slug": "bastille-day",
+      "name": "Bastille Day",
+      "native": "Fête nationale du 14 juillet",
+      "tier": "pro",
+      "api": "UIWBastilleDay",
+      "cultures": [
+        "fr"
+      ],
+      "palette": {
+        "bg": "#0e1e3d",
+        "surface": "#17294d",
+        "text": "#f5f2ea",
+        "accent": "#4f83cc",
+        "accent2": "#e5484d"
+      },
+      "blurb": "Tricolore bunting over a deep-blue skin, blue-white-red fireworks — le 14 juillet, bals des pompiers and the Champs-Élysées parade.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: July 14 (Gregorian).",
+        "dates": {
+          "2026": "Jul 14",
+          "2027": "Jul 14",
+          "2028": "Jul 14"
+        },
+        "window": {
+          "before": 3,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/bastille-day/bastille-day-tokens.css",
+        "overlay": "themes/bastille-day/bastille-day-overlay.js"
+      }
+    },
+    {
+      "slug": "star-festival",
+      "name": "Star Festival (Qixi / Tanabata)",
+      "native": "七夕 · 七夕 (Tanabata)",
+      "tier": "pro",
+      "api": "UIWStarFestival",
+      "cultures": [
+        "zh",
+        "ja"
+      ],
+      "palette": {
+        "bg": "#0d1233",
+        "surface": "#161d47",
+        "text": "#f2f0ff",
+        "accent": "#8ab6ff",
+        "accent2": "#ffb3d9"
+      },
+      "blurb": "Milky-Way indigo: twinkling stars and the odd meteor — the one night a year the Weaver and the Cowherd cross the star bridge.",
+      "calendar": {
+        "type": "mixed",
+        "rule": "Two dates share one pack: Japan’s Tanabata is fixed on July 7 (Gregorian); China’s Qixi is lunar 7/7. Enable for either window.",
+        "dates": {
+          "2026": "Jul 7 (Tanabata) · Aug 19 (Qixi)",
+          "2027": "Jul 7 (Tanabata) · Aug 8 (Qixi)",
+          "2028": "Jul 7 (Tanabata) · Jul 27 (Qixi)"
+        },
+        "window": {
+          "before": 3,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/star-festival/star-festival-tokens.css",
+        "overlay": "themes/star-festival/star-festival-overlay.js"
+      }
+    },
+    {
+      "slug": "obon",
+      "name": "Obon",
+      "native": "お盆 (Obon)",
+      "tier": "pro",
+      "api": "UIWObon",
+      "cultures": [
+        "ja"
+      ],
+      "palette": {
+        "bg": "#0b1e2a",
+        "surface": "#122a38",
+        "text": "#eef6f2",
+        "accent": "#f2a541",
+        "accent2": "#7fd1c0"
+      },
+      "blurb": "Quiet water at night: paper lanterns drift and glow on the surface — tōrō nagashi, the floating-lantern farewell of Obon.",
+      "calendar": {
+        "type": "floating",
+        "rule": "Floating by region: most of Japan observes Obon in mid-August (Aug 13–16); some regions (parts of Tokyo, Shizuoka, Kanazawa) use mid-July (Jul 13–15).",
+        "dates": {
+          "2026": "Aug 13–16",
+          "2027": "Aug 13–16",
+          "2028": "Aug 13–16"
+        },
+        "window": {
+          "before": 3,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/obon/obon-tokens.css",
+        "overlay": "themes/obon/obon-overlay.js"
+      }
+    },
+    {
+      "slug": "mid-autumn",
+      "name": "Mid-Autumn Festival",
+      "native": "中秋节 · 추석 (Chuseok)",
+      "tier": "pro",
+      "api": "UIWMidAutumn",
+      "cultures": [
+        "zh",
+        "ko"
+      ],
+      "palette": {
+        "bg": "#101a33",
+        "surface": "#1a2745",
+        "text": "#f7f1de",
+        "accent": "#f2c14e",
+        "accent2": "#e8833a"
+      },
+      "blurb": "A full moon hangs over an indigo skin while autumn leaves drift down — mooncakes, family reunions and Chuseok harvest thanks.",
+      "calendar": {
+        "type": "lunar",
+        "rule": "Lunar: 15th day of the 8th lunar month (full moon; Chuseok falls on the same day, with holidays either side in Korea).",
+        "dates": {
+          "2026": "Sep 25",
+          "2027": "Sep 15",
+          "2028": "Oct 3"
+        },
+        "window": {
+          "before": 3,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/mid-autumn/mid-autumn-tokens.css",
+        "overlay": "themes/mid-autumn/mid-autumn-overlay.js"
+      }
+    },
+    {
+      "slug": "oktoberfest",
+      "name": "Oktoberfest",
+      "native": "Oktoberfest (Wiesn)",
+      "tier": "pro",
+      "api": "UIWOktoberfest",
+      "cultures": [
+        "de"
+      ],
+      "palette": {
+        "bg": "#1c1410",
+        "surface": "#2a1f16",
+        "text": "#faf3e3",
+        "accent": "#4f83cc",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Bavarian blue-and-white bunting over a warm beer-hall brown, foam bubbles rising — O’zapft is!",
+      "calendar": {
+        "type": "computed",
+        "rule": "Computed: opens on a Saturday in mid-to-late September and closes on the first Sunday of October (extended to Oct 3, German Unity Day, when that falls later).",
+        "dates": {
+          "2026": "Sep 19 – Oct 4",
+          "2027": "Sep 18 – Oct 3",
+          "2028": "Sep 16 – Oct 1"
+        },
+        "window": {
+          "before": 2,
+          "after": 0
+        }
+      },
+      "files": {
+        "tokens": "themes/oktoberfest/oktoberfest-tokens.css",
+        "overlay": "themes/oktoberfest/oktoberfest-overlay.js"
+      }
+    },
+    {
+      "slug": "china-national-day",
+      "name": "China National Day",
+      "native": "国庆节 (Guóqìng)",
+      "tier": "pro",
+      "api": "UIWChinaNationalDay",
+      "cultures": [
+        "zh"
+      ],
+      "palette": {
+        "bg": "#330d0d",
+        "surface": "#471212",
+        "text": "#fdf6dd",
+        "accent": "#e63329",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Flag-red skin (brighter than the Lunar New Year lacquer) with gold stars tumbling down — Golden Week, October 1.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: October 1 (Gregorian); the Golden Week holiday runs Oct 1–7.",
+        "dates": {
+          "2026": "Oct 1",
+          "2027": "Oct 1",
+          "2028": "Oct 1"
+        },
+        "window": {
+          "before": 2,
+          "after": 6
+        }
+      },
+      "files": {
+        "tokens": "themes/china-national-day/china-national-day-tokens.css",
+        "overlay": "themes/china-national-day/china-national-day-overlay.js"
+      }
+    },
+    {
+      "slug": "halloween",
+      "name": "Halloween",
+      "native": "Halloween",
+      "tier": "pro",
+      "api": "UIWHalloween",
+      "cultures": [
+        "en",
+        "zh",
+        "de",
+        "pt",
+        "fr",
+        "es",
+        "ko",
+        "ja"
+      ],
+      "palette": {
+        "bg": "#120a1e",
+        "surface": "#1d1130",
+        "text": "#f5efe0",
+        "accent": "#f2762e",
+        "accent2": "#9b5de5"
+      },
+      "blurb": "Near-black purple skin: bats flap through drifting fog while pumpkin light glows in the corners — October 31.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: October 31 (Gregorian).",
+        "dates": {
+          "2026": "Oct 31",
+          "2027": "Oct 31",
+          "2028": "Oct 31"
+        },
+        "window": {
+          "before": 7,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/halloween/halloween-tokens.css",
+        "overlay": "themes/halloween/halloween-overlay.js"
+      }
+    },
+    {
+      "slug": "dia-de-muertos",
+      "name": "Día de Muertos",
+      "native": "Día de los Muertos",
+      "tier": "pro",
+      "api": "UIWDiaDeMuertos",
+      "cultures": [
+        "es"
+      ],
+      "palette": {
+        "bg": "#1e0b26",
+        "surface": "#2c1238",
+        "text": "#fdf3e3",
+        "accent": "#f2762e",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Deep purple skin, marigold petals falling and candlelight flickering along the bottom — ofrendas, remembrance and colour, Nov 1–2.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: November 1–2 (Gregorian; Nov 1 Día de los Angelitos, Nov 2 Día de los Fieles Difuntos).",
+        "dates": {
+          "2026": "Nov 1–2",
+          "2027": "Nov 1–2",
+          "2028": "Nov 1–2"
+        },
+        "window": {
+          "before": 4,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/dia-de-muertos/dia-de-muertos-tokens.css",
+        "overlay": "themes/dia-de-muertos/dia-de-muertos-overlay.js"
+      }
+    },
+    {
+      "slug": "thanksgiving",
+      "name": "Thanksgiving (US)",
+      "native": "Thanksgiving",
+      "tier": "pro",
+      "api": "UIWThanksgiving",
+      "cultures": [
+        "en"
+      ],
+      "palette": {
+        "bg": "#241407",
+        "surface": "#331d0b",
+        "text": "#faf0dd",
+        "accent": "#e8833a",
+        "accent2": "#c8432b"
+      },
+      "blurb": "Harvest-brown skin with autumn leaves tumbling down — the fourth Thursday of November, and the shopping weekend that follows it.",
+      "calendar": {
+        "type": "computed",
+        "rule": "Computed: the fourth Thursday of November (US federal rule).",
+        "dates": {
+          "2026": "Nov 26",
+          "2027": "Nov 25",
+          "2028": "Nov 23"
+        },
+        "window": {
+          "before": 4,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/thanksgiving/thanksgiving-tokens.css",
+        "overlay": "themes/thanksgiving/thanksgiving-overlay.js"
+      }
+    },
+    {
+      "slug": "christmas",
+      "name": "Christmas",
+      "native": "Christmas · Weihnachten · Natal · Noël · Navidad · 성탄절 · クリスマス",
+      "tier": "pro",
+      "api": "UIWXmas",
+      "cultures": [
+        "en",
+        "zh",
+        "de",
+        "pt",
+        "fr",
+        "es",
+        "ko",
+        "ja"
+      ],
+      "palette": {
+        "bg": "#12211a",
+        "surface": "#1b2f23",
+        "text": "#f6f0dd",
+        "accent": "#e5484d",
+        "accent2": "#f2c14e"
+      },
+      "blurb": "Deep pine, warm cream, holly red and gold — plus the six promotion components (#66–#71) that ship with the pack.",
+      "calendar": {
+        "type": "fixed",
+        "rule": "Fixed: December 25 (Gregorian). Promotion season typically opens December 1.",
+        "dates": {
+          "2026": "Dec 25",
+          "2027": "Dec 25",
+          "2028": "Dec 25"
+        },
+        "window": {
+          "before": 24,
+          "after": 1
+        }
+      },
+      "files": {
+        "tokens": "themes/christmas/christmas-tokens.css",
+        "overlay": "themes/christmas/christmas-overlay.js"
+      }
+    }
+  ]
+}

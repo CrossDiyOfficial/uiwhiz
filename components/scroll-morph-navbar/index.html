@@ -1,0 +1,304 @@
+<!--
+slug: scroll-morph-navbar
+category: navigation-menus
+tier: pro
+source: original
+license: GPL-3.0
+adaptation: Original framework-free implementation for UIWhiz. I1 rework (2026-12-09, urgent batch): measured-collapse overflow engine — secondary links fold into a More menu / drawer by measured content width, core four (brand/search/theme/language) never leave the screen; E4 refraction/continuous-scroll still pending in the spec-revision batch.
+dogfooding: UIWhiz standalone component preview.
+Parameters:
+  --uiw-blur: range 0..32 step 1 (px), default 16px — Blur
+  --uiw-radius-lg: range 8..48 step 1 (px), default 20px — Radius Lg
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-duration: select .2s, .35s, .6s, default .35s — Duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>scroll-morph-navbar · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button, input { font: inherit; }
+button, .action { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); padding: .65rem 1rem; border-radius: var(--uiw-radius); }
+button:hover, .action:hover { background: var(--uiw-surface-2); }
+button:active { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+button:disabled { cursor: wait; }
+button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+a { color: var(--uiw-text); text-underline-offset: .25em; }
+.toolbar { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem; background: var(--uiw-surface); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: .75rem; padding: .4rem .6rem; }
+.toolbar label { font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+main { min-height: calc(100svh - 100px); display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.demo { width: min(100%, 960px); }
+.eyebrow { color: var(--uiw-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { line-height: 1.1; letter-spacing: -.04em; }
+.muted { color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.decoration { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.toolbar { position: sticky; top: 0; }
+main { display: block; justify-items: normal; padding: 0; }
+.caption { padding: .5rem 1.5rem; margin: 0; background: var(--uiw-surface-2); }
+.sentinel { position: absolute; top: 80px; width: 1px; height: 1px; }
+.page { position: relative; isolation: isolate; }
+.glass-backdrop { position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(120deg, var(--uiw-bg) 0 16px, var(--uiw-surface-2) 16px 20px); }
+.navbar { position: sticky; top: var(--toolbar-height, 100px); width: 100%; margin: 0 auto; padding: .7rem .9rem; border-radius: 0; background: var(--uiw-surface); display: flex; align-items: center; gap: .6rem; z-index: 10; transition: width var(--uiw-duration) var(--uiw-easing), margin var(--uiw-duration), border-radius var(--uiw-duration), background var(--uiw-duration); }
+.navbar.floating { width: min(94%, 980px); margin: 12px auto; border-radius: calc(var(--uiw-radius-lg) + 32px); background: color-mix(in srgb, var(--uiw-surface) 52%, transparent); backdrop-filter: blur(var(--uiw-blur)); box-shadow: var(--uiw-shadow); }
+.brand { font-weight: 800; text-decoration: none; margin-right: auto; flex-shrink: 0; }
+.links { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
+.links a { flex-shrink: 0; }
+.navbar a, .navbar button { white-space: nowrap; }
+.navbar a { background: var(--uiw-surface); border-radius: 4px; padding: .3rem; }
+.navbar .cta { border-color: var(--uiw-accent); flex-shrink: 0; }
+/* Core four (brand / search / theme / language) never collapse: flex-shrink 0, and the
+   fit engine never moves them. The search input may shrink, but never leaves. */
+.nav-search { flex: 0 1 160px; min-width: 0; padding: .45rem .7rem; border: 1px solid var(--uiw-border); border-radius: 999px; background: var(--uiw-surface-2); color: var(--uiw-text); }
+.nav-core { flex-shrink: 0; padding: .45rem .6rem; }
+.more { flex-shrink: 0; }
+.overflow-menu[hidden], .drawer[hidden], .drawer-overlay[hidden] { display: none; }
+.navbar .overflow-menu { position: absolute; top: calc(100% + 10px); right: 0; min-width: 220px; padding: .5rem; background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); box-shadow: var(--uiw-shadow); display: flex; flex-direction: column; gap: .25rem; z-index: 30; }
+.navbar .overflow-menu[hidden] { display: none; }
+.navbar .overflow-menu a, .navbar .overflow-menu button { display: block; text-align: left; width: 100%; padding: .6rem .8rem; border-radius: var(--uiw-radius); background: transparent; border: 0; }
+.navbar .overflow-menu a:hover, .navbar .overflow-menu button:hover { background: var(--uiw-surface-2); }
+.drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 40; }
+.drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 85vw); background: var(--uiw-surface); border-left: 1px solid var(--uiw-border); box-shadow: var(--uiw-shadow); z-index: 50; padding: 1rem; display: flex; flex-direction: column; gap: .25rem; overflow-y: auto; }
+.drawer a, .drawer button { display: block; text-align: left; width: 100%; padding: .7rem .8rem; border-radius: var(--uiw-radius); background: transparent; border: 0; }
+.drawer a:hover, .drawer button:hover { background: var(--uiw-surface-2); }
+.drawer .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: .5rem; border-bottom: 1px solid var(--uiw-border); margin-bottom: .5rem; font-weight: 700; }
+.drawer .drawer-head button { padding: .4rem .6rem; }
+.article { max-width: 780px; padding: 2rem 1.5rem; margin: auto; }
+.article-section { padding: 3rem clamp(1rem,4vw,3rem); margin: 3rem 0; min-height: 65svh; background: var(--uiw-surface); border-radius: var(--uiw-radius-lg); scroll-margin-top: calc(var(--toolbar-height,100px) + 120px); }
+.article h2 { font-size: clamp(2.5rem,6vw,4.5rem); }
+.article p { max-width: 55ch; }
+@media(prefers-reduced-transparency:reduce) { .navbar.floating { background: var(--uiw-surface); backdrop-filter: none; } }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox"> High contrast</label></nav><main><p class="caption eyebrow">Demo page — resize the window: secondary links fold into the More menu by measured width (no fixed breakpoint); below 640px of bar width the menu becomes a drawer. Core four — wordmark, search, theme, language — never leave the screen.</p><div class="page"><div class="glass-backdrop decoration" aria-hidden="true"></div><div class="sentinel" aria-hidden="true"></div><nav class="navbar" aria-label="Article navigation" data-menu-mode="dropdown"><a class="brand" href="#overview">forma<span aria-hidden="true">↗</span></a><div class="links" id="navlinks"><a href="#overview" data-i18n="overview">Overview</a><a href="#process" data-i18n="process">Process</a><a href="#details" data-i18n="details">Details</a><a href="#tools" data-i18n="tools">Tools</a><a href="#pricing" data-i18n="pricing">Pricing</a><a href="#start" data-i18n="start">Start</a></div><input class="nav-search" id="navsearch" type="search" aria-label="Search" placeholder="Search"><button class="nav-core" type="button" id="navtheme" aria-label="Change theme">◐<span class="sr-only">Change theme</span></button><button class="nav-core" type="button" id="navlang" aria-label="Language: English">EN</button><button class="more" type="button" id="morebtn" aria-haspopup="true" aria-expanded="false" aria-controls="overflowmenu" hidden>☰<span class="sr-only">More navigation links</span></button><div class="overflow-menu" id="overflowmenu" aria-label="More links" hidden></div><button type="button" class="cta" id="navcta">Get started</button></nav><article class="article"><section id="overview" class="article-section"><p class="eyebrow">01 / Field notes</p><h2>A calmer way to create.</h2><p>Thoughtful interfaces begin with a clear sense of place. Give each idea room to breathe, make the next action easy to find, and let movement explain what changed.</p><p class="muted">A useful workspace grows with its people. Familiar navigation keeps the path clear as the content unfolds. Scroll further to see the bar settle into its floating shape.</p></section><section id="process" class="article-section"><p class="eyebrow">02 / Field notes</p><h2>Make space for the work.</h2><p>Thoughtful interfaces begin with a clear sense of place. Give each idea room to breathe, make the next action easy to find, and let movement explain what changed.</p><p class="muted">A useful workspace grows with its people. Familiar navigation keeps the path clear as the content unfolds. Scroll further to see the bar settle into its floating shape.</p></section><section id="details" class="article-section"><p class="eyebrow">03 / Field notes</p><h2>Care lives in the details.</h2><p>Thoughtful interfaces begin with a clear sense of place. Give each idea room to breathe, make the next action easy to find, and let movement explain what changed.</p><p class="muted">A useful workspace grows with its people. Familiar navigation keeps the path clear as the content unfolds. Scroll further to see the bar settle into its floating shape.</p></section><section id="start" class="article-section"><p class="eyebrow">04 / Field notes</p><h2>Build what comes next.</h2><p>Thoughtful interfaces begin with a clear sense of place. Give each idea room to breathe, make the next action easy to find, and let movement explain what changed.</p><p class="muted">A useful workspace grows with its people. Familiar navigation keeps the path clear as the content unfolds. Scroll further to see the bar settle into its floating shape.</p></section><p id="navstatus" aria-live="polite"></p></article></div></main>
+<div class="drawer-overlay" id="draweroverlay" hidden></div><aside class="drawer" id="drawer" aria-label="Navigation" hidden><div class="drawer-head"><span>Menu</span><button type="button" id="drawerclose" aria-label="Close menu">✕</button></div><div class="drawer-items" id="draweritems"></div></aside>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-blur",
+    "label": "Blur",
+    "type": "range",
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": "16px"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Radius Lg",
+    "type": "range",
+    "min": 8,
+    "max": 48,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ms = () => { const v = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return (parseFloat(v) || .35) * (v.endsWith('ms') ? 1 : 1000); };
+const settle = async (el) => { await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); await Promise.allSettled(el.getAnimations({subtree:true}).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished)); };
+const themeButtons = document.querySelectorAll('[data-set-theme]');
+function theme(value) { if (![...themeButtons].some(b => b.dataset.setTheme === value)) return; root.dataset.theme = value; themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === value))); }
+function contrast(value) { root.toggleAttribute('data-contrast', value); if (value) root.dataset.contrast = 'high'; document.querySelector('#contrast').checked = value; }
+themeButtons.forEach(b => b.addEventListener('click', () => theme(b.dataset.setTheme)));
+document.querySelector('#contrast').addEventListener('change', e => contrast(e.target.checked));
+window.addEventListener('message', e => { const d=e.data; if (!d || typeof d !== 'object') return; if (d.type === 'uiw-theme') theme(d.theme); if (d.type === 'uiw-contrast') contrast(d.value === 'high' || d.value === true); if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') { for (const [key,value] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(key) && ['string','number'].includes(typeof value)) root.style.setProperty(key,String(value)); window.dispatchEvent(new Event('uiw-vars-updated')); } });
+
+const toolbar=document.querySelector('.toolbar'), navbar=document.querySelector('.navbar'), links=document.querySelector('.links');
+let observer;
+function observe(){ const height=toolbar.getBoundingClientRect().height; root.style.setProperty('--toolbar-height',height+'px'); observer?.disconnect(); observer=new IntersectionObserver(([entry])=>navbar.classList.toggle('floating',!entry.isIntersecting && entry.boundingClientRect.top<height),{rootMargin:`-${height}px 0px 0px 0px`,threshold:0}); observer.observe(document.querySelector('.sentinel')); }
+new ResizeObserver(observe).observe(toolbar);
+
+/* --- I1 measured-collapse overflow engine (no fixed breakpoint for the threshold) ---
+   Collapsible set, in DOM order: the six secondary links, then the CTA (last to fold).
+   Core four — brand / search / theme / language — are never in this set. fit() moves
+   items between their home and the overflow menu until the bar's scrollWidth fits its
+   clientWidth. The 640px value below is a PRESENTATION switch for the menu container
+   (dropdown vs drawer) only, not the collapse threshold. */
+const menu=document.querySelector('#overflowmenu'), drawer=document.querySelector('#drawer'),
+  drawerItems=document.querySelector('#draweritems'), overlay=document.querySelector('#draweroverlay'),
+  moreBtn=document.querySelector('#morebtn'), cta=document.querySelector('#navcta'),
+  navstatus=document.querySelector('#navstatus');
+const homes=new Map();
+[...links.querySelectorAll('a'), cta].forEach(el=>homes.set(el,{parent:el.parentNode,before:el.nextSibling}));
+let overflowed=[];
+/* Measure on three levels: navbar scrollWidth (core overflow), .links scrollWidth
+   (the links row is a shrunken flex item — its content overflow is invisible to the
+   navbar's scrollWidth and its links overlap the following controls instead of
+   sticking past the bar edge, so a rect check alone misses it), and leaf rects
+   (belt-and-braces for direct bar children). Menu items are skipped — the dropdown
+   is absolutely positioned and not part of the bar's width. */
+const fits=()=>{
+  if(navbar.scrollWidth>navbar.clientWidth+1) return false;
+  if(links.scrollWidth>links.clientWidth+1) return false;
+  const nr=navbar.getBoundingClientRect();
+  for(const el of navbar.querySelectorAll('a,button,input')){
+    if(el.closest('.overflow-menu')) continue;
+    const r=el.getBoundingClientRect();
+    if(r.width>0 && (r.right>nr.right+1 || r.left<nr.left-1)) return false;
+  }
+  return true;
+};
+const activeMenu=()=>navbar.dataset.menuMode==='drawer'?drawerItems:menu;
+function renderOverflow(){
+  const target=activeMenu();
+  const other=target===menu?drawerItems:menu;
+  other.replaceChildren();
+  target.replaceChildren(...overflowed);
+  const open=moreBtn.getAttribute('aria-expanded')==='true';
+  menu.hidden=!(open && navbar.dataset.menuMode!=='drawer' && overflowed.length>0);
+  drawer.hidden=!(open && navbar.dataset.menuMode==='drawer' && overflowed.length>0);
+  overlay.hidden=drawer.hidden;
+  document.body.style.overflow=drawer.hidden?'':'hidden';
+  moreBtn.hidden=overflowed.length===0;
+  if (navstatus) navstatus.textContent=overflowed.length===0?'All navigation links visible — no overflow.':`${overflowed.length} link(s) folded into the More menu — measured fit active.`;
+}
+function fit(){
+  navbar.dataset.menuMode=navbar.clientWidth<640?'drawer':'dropdown';
+  // expand first: move items back while they still fit
+  while(overflowed.length>0){
+    const el=overflowed[0], home=homes.get(el);
+    const ref=home.before && home.before.parentNode===home.parent ? home.before : null;
+    home.parent.insertBefore(el,ref);
+    if(fits()){ overflowed.shift(); }
+    else { home.parent.removeChild(el); break; }
+  }
+  // collapse: fold the last at-home item until it fits
+  const atHome=[...homes.keys()].filter(el=>!overflowed.includes(el));
+  while(!fits() && atHome.length>0){
+    const el=atHome.pop();
+    overflowed.unshift(el);
+    el.remove();
+  }
+  renderOverflow();
+}
+function openMenu(open, focusBack){
+  moreBtn.setAttribute('aria-expanded',String(open));
+  renderOverflow();
+  if(open){ const first=activeMenu().querySelector('a,button'); if(first) first.focus(); }
+  else if(focusBack!==false) moreBtn.focus();
+}
+function closeMenuSilent(){ moreBtn.setAttribute('aria-expanded','false'); renderOverflow(); }
+moreBtn.addEventListener('click',()=>openMenu(moreBtn.getAttribute('aria-expanded')!=='true'));
+document.querySelector('#drawerclose').addEventListener('click',()=>openMenu(false));
+overlay.addEventListener('click',()=>openMenu(false));
+navbar.addEventListener('keydown',e=>{if(e.key==='Escape'){openMenu(false);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && !drawer.hidden){openMenu(false);}});
+menu.addEventListener('click',e=>{if(e.target.closest('a,button')) openMenu(false);});
+drawerItems.addEventListener('click',e=>{if(e.target.closest('a,button')) openMenu(false);});
+new ResizeObserver(()=>{ closeMenuSilent(); fit(); }).observe(navbar);
+window.addEventListener('resize',fit);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+/* --- demo core controls: theme cycle + EN/DE labels (DE strings reproduce the ~1258px load) --- */
+const THEMES=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+const LABELS={
+  en:{overview:'Overview',process:'Process',details:'Details',tools:'Tools',pricing:'Pricing',start:'Start',cta:'Get started',search:'Search',more:'More navigation links',lang:'EN',langLabel:'Language: English'},
+  de:{overview:'Übersicht',process:'Arbeitsweise',details:'Details',tools:'Werkzeuge',pricing:'Preise',start:'Start',cta:'Jetzt starten',search:'Suchen',more:'Mehr Links',lang:'DE',langLabel:'Sprache: Deutsch'}
+};
+let lang='en';
+function applyLang(){
+  const d=LABELS[lang];
+  links.querySelectorAll('[data-i18n]').forEach(a=>{ a.textContent=d[a.dataset.i18n]; });
+  cta.textContent=d.cta;
+  document.querySelector('#navsearch').placeholder=d.search;
+  document.querySelector('#navlang').textContent=d.lang;
+  document.querySelector('#navlang').setAttribute('aria-label',d.langLabel);
+  document.documentElement.lang=lang;
+  fit();
+}
+document.querySelector('#navlang').addEventListener('click',()=>{ lang=lang==='en'?'de':'en'; applyLang(); });
+document.querySelector('#navtheme').addEventListener('click',()=>{
+  const cur=THEMES.indexOf(root.dataset.theme);
+  theme(THEMES[(cur+1)%THEMES.length]);
+});
+document.querySelector('#navcta').addEventListener('click',()=>{ document.querySelector('#start').scrollIntoView({behavior:'instant'}); });
+fit();
+</script></body></html>

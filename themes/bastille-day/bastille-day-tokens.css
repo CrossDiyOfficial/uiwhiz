@@ -1,0 +1,17 @@
+/* UIWhiz Bastille Day skin — theme tokens (Pro asset of the Bastille Day pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="bastille-day" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0e1e3d): --uiw-text #f5f2ea ~= 14.8:1,
+   --uiw-text-muted #c3cbdd ~= 10.1:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-bastilleday-blue: #4f83cc;
+  --uiw-bastilleday-white: #ffffff;
+  --uiw-bastilleday-red: #e5484d;
+}
+:root[data-theme="bastille-day"] {
+  --uiw-bg: #0e1e3d; --uiw-surface: #17294d; --uiw-surface-2: #21365f;
+  --uiw-text: #f5f2ea; --uiw-text-muted: #c3cbdd; --uiw-border: #33497a;
+  --uiw-accent: #4f83cc; --uiw-accent-2: #e5484d;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

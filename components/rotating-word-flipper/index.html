@@ -1,0 +1,133 @@
+<!--
+slug: rotating-word-flipper
+category: text-animations
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; WAAPI word rotation and width animation with a reduced-motion crossfade.
+Parameters:
+  --uiw-accent: color CSS color, default #0b5fff — Accent
+  --uiw-accent-2: color CSS color, default #7c3aed — Secondary accent
+  --uiw-duration: select .2s / .35s / .6s, default .35s — Motion preset
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rotating-word-flipper · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.55 var(--uiw-font)}button,input,a{font:inherit}button,a,input{color:var(--uiw-text)}button{cursor:pointer;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:8px;padding:9px 13px}button:hover{background:var(--uiw-surface-2)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}button[aria-pressed="true"]{box-shadow:inset 0 -3px var(--uiw-accent)}.themes{position:sticky;top:0;z-index:100;display:flex;gap:6px;flex-wrap:wrap;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.themes button{font-size:12px;padding:5px 8px}main{max-width:1100px;margin:auto;padding:48px 24px;min-height:80vh;display:grid;align-content:center;gap:24px}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:0}p{margin:0}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--uiw-text-muted)}.hint{color:var(--uiw-text-muted);font-size:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}[hidden]{display:none!important}svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}.glass-backdrop{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 24px,color-mix(in srgb,var(--uiw-accent) 24%,transparent) 25px 28px),radial-gradient(ellipse at 20% 30%,color-mix(in srgb,var(--uiw-accent-2) 45%,transparent),transparent 65%);border-radius:24px}.glass{background:color-mix(in srgb,var(--uiw-surface) 52%,transparent);backdrop-filter:blur(var(--uiw-blur));border:1px solid var(--uiw-border)}@media(prefers-reduced-transparency:reduce){.glass{background:var(--uiw-surface);backdrop-filter:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:600px){main{padding:28px 16px}.themes{gap:4px}}
+.flipper-demo{padding:50px 24px;border:1px solid var(--uiw-border);border-radius:24px;background:var(--uiw-surface);text-align:center}.headline{font-size:clamp(24px,4vw,48px);font-weight:750;line-height:1.5;margin:0;display:flex;justify-content:center;align-items:baseline;gap:.22em;flex-wrap:wrap}.word-slot{position:relative;display:inline-block;perspective:700px;height:1.5em;width:4em;border-bottom:3px solid var(--uiw-accent)}.word{position:absolute;left:0;top:0;white-space:nowrap;backface-visibility:hidden;color:var(--uiw-text);text-shadow:0 2px color-mix(in srgb,var(--uiw-accent-2) 28%,transparent)}.word.next{opacity:0}.measure{position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none}.flipper-demo button{margin-top:32px}#play-state{margin-top:16px;color:var(--uiw-text-muted);font-size:14px}@media(max-width:450px){.headline{font-size:23px}.flipper-demo{padding:36px 12px}.headline .ending{flex-basis:100%}}@media(prefers-reduced-motion:reduce){.word-slot{transition:none}}
+</style></head><body><div class="themes" aria-label="Demo appearance"></div><main><p class="eyebrow">UIWhiz / text animations</p><h1>Language that moves with you.</h1><section class="flipper-demo"><p class="headline" aria-hidden="true"><span>We craft</span><span class="word-slot"><span class="word current">glassy</span><span class="word next"></span><span class="measure"></span></span><span class="ending">interfaces.</span></p><p class="sr-only">We craft glassy interfaces.</p><button id="pause" aria-pressed="false">Pause words</button><p id="play-state">Five words. One thoughtful experience.</p></section></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Secondary accent",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion preset",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script><script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+const duration=()=>{const s=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return parseFloat(s)*(s.endsWith('ms')?1:1000)||350};
+let stateVersion=0;
+function invalidate(){return ++stateVersion}
+async function announce(message,version=invalidate()){
+ await frame();
+ while(version===stateVersion){const running=$('main').getAnimations({subtree:true}).filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect.getTiming().iterations!==Infinity);if(!running.length)break;await frame()}
+ await frame();
+ if(version===stateVersion&&$('#live'))$('#live').textContent=typeof message==='function'?message():message;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+for(const theme of themes){const b=document.createElement('button');b.textContent=theme;b.onclick=()=>{document.documentElement.dataset.theme=theme};$('.themes').append(b)}
+const contrast=document.createElement('button');contrast.textContent='High contrast';contrast.setAttribute('aria-pressed','false');$('.themes').append(contrast);
+function setContrast(v){if(v===true||v==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;contrast.setAttribute('aria-pressed',String(document.documentElement.dataset.contrast==='high'))}
+contrast.onclick=()=>setContrast(document.documentElement.dataset.contrast!=='high');
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme'&&themes.includes(d.theme))document.documentElement.dataset.theme=d.theme;if(d.type==='uiw-contrast')setContrast(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object')for(const [k,v]of Object.entries(d.vars)){if(!/^--uiw-[a-z0-9-]+$/.test(k)||typeof v!=='string')continue;const value=k==='--uiw-shadow'&&CSS.supports('color',v)?`0 18px 40px color-mix(in srgb, ${v} 18%, transparent)`:v;document.documentElement.style.setProperty(k,value)}});
+
+const words=['glassy','magnetic','springy','accessible','themeable'],demo=$('.flipper-demo'),slot=$('.word-slot'),current=$('.current'),next=$('.next'),measure=$('.measure'),pause=$('#pause');let index=0,manual=false,hovered=false,focused=false,timer,animations=[],flipping=false;
+function widthFor(text){measure.textContent=text;return measure.getBoundingClientRect().width}
+function size(){if(flipping)return;slot.style.width=(reduced.matches?Math.max(...words.map(widthFor)):widthFor(flipping?words[index]:current.textContent))+'px'}
+function blocked(){return manual||hovered||focused||document.hidden}
+function schedule(){clearTimeout(timer);if(!blocked()&&!flipping)timer=setTimeout(flip,reduced.matches?6500:duration()/350*2400)}
+function flip(){if(blocked())return;flipping=true;index=(index+1)%words.length;next.textContent=words[index];const fromWidth=getComputedStyle(slot).width,toWidth=(reduced.matches?Math.max(...words.map(widthFor)):widthFor(words[index]))+'px';slot.style.width=toWidth;const ms=reduced.matches?1600:duration();animations=[slot.animate([{width:fromWidth},{width:toWidth}],{duration:reduced.matches?0:ms,fill:'forwards',easing:'ease'}),current.animate(reduced.matches?[{opacity:1},{opacity:0}]:[{transform:'rotateX(0deg)',opacity:1},{transform:'rotateX(90deg)',opacity:0}],{duration:ms,fill:'forwards'}),next.animate(reduced.matches?[{opacity:0},{opacity:1}]:[{transform:'rotateX(-90deg)',opacity:0},{transform:'rotateX(0deg)',opacity:1}],{duration:ms,fill:'forwards'})];Promise.all(animations.map(a=>a.finished)).then(()=>{current.textContent=words[index];animations.forEach(a=>a.cancel());animations=[];flipping=false;schedule()}).catch(()=>{})}
+function reconcile(){clearTimeout(timer);for(const a of animations)blocked()?a.pause():a.play();if(!blocked())schedule();pause.setAttribute('aria-pressed',String(manual));pause.textContent=manual?'Play words':'Pause words';$('#play-state').textContent=manual?'Paused by you.':hovered||focused?'Paused while you explore.':'Five words. One thoughtful experience.'}
+pause.onclick=()=>{manual=!manual;reconcile()};demo.onpointerenter=e=>{if(e.pointerType==='mouse'){hovered=true;reconcile()}};demo.onpointerleave=()=>{hovered=false;reconcile()};demo.addEventListener('focusin',()=>{focused=true;reconcile()});demo.addEventListener('focusout',()=>queueMicrotask(()=>{focused=demo.contains(document.activeElement);reconcile()}));document.addEventListener('visibilitychange',reconcile);
+reduced.addEventListener('change',()=>{animations.forEach(a=>a.cancel());animations=[];flipping=false;current.textContent=words[index];size();schedule()});new ResizeObserver(size).observe(demo);size();schedule();
+
+</script></body></html>

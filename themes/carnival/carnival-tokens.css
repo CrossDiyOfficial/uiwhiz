@@ -1,0 +1,17 @@
+/* UIWhiz Carnival skin — theme tokens (Pro asset of the Carnival pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="carnival" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #1d0b2e): --uiw-text #fdf6e3 ~= 17.1:1,
+   --uiw-text-muted #d5c2e8 ~= 11.2:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-carnival-purple: #9b5de5;
+  --uiw-carnival-green: #2fbf71;
+  --uiw-carnival-gold: #f2c14e;
+}
+:root[data-theme="carnival"] {
+  --uiw-bg: #1d0b2e; --uiw-surface: #2a1242; --uiw-surface-2: #381a58;
+  --uiw-text: #fdf6e3; --uiw-text-muted: #d5c2e8; --uiw-border: #55307e;
+  --uiw-accent: #f2c14e; --uiw-accent-2: #2fbf71;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

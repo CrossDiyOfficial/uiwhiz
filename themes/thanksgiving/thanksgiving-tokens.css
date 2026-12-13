@@ -1,0 +1,18 @@
+/* UIWhiz Thanksgiving (US) skin — theme tokens (Pro asset of the Thanksgiving (US) pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="thanksgiving" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #241407): --uiw-text #faf0dd ~= 15.8:1,
+   --uiw-text-muted #dec39a ~= 10.5:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-thanksgiving-orange: #e8833a;
+  --uiw-thanksgiving-red: #c8432b;
+  --uiw-thanksgiving-gold: #f2c14e;
+  --uiw-thanksgiving-brown: #8a5a33;
+}
+:root[data-theme="thanksgiving"] {
+  --uiw-bg: #241407; --uiw-surface: #331d0b; --uiw-surface-2: #452810;
+  --uiw-text: #faf0dd; --uiw-text-muted: #dec39a; --uiw-border: #5f3d1c;
+  --uiw-accent: #e8833a; --uiw-accent-2: #c8432b;
+  --uiw-success: #7dd956; --uiw-error: #ff9d8a;
+}

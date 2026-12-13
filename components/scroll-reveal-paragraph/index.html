@@ -1,0 +1,131 @@
+<!--
+slug: scroll-reveal-paragraph
+category: text-animations
+tier: pro
+source: original
+license: GPL-3.0
+adaptation: Original framework-free implementation for UIWhiz.
+dogfooding: Standalone UIWhiz theme and parameter preview.
+Parameters:
+  --uiw-accent: color hex color, default #0b5fff — Reading line tint
+  --uiw-duration: select .2s/.35s/.6s, default .35s — Reveal softness preset
+  --uiw-radius: range 0..24 step 1 (px), default 12px — Stage radius
+  --uiw-text-muted: color hex color, default #4d5764 — Transient dim tint
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>scroll-reveal-paragraph · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--uiw-bg);color:var(--uiw-text);font-family:var(--uiw-font);line-height:1.5}button,input{font:inherit}button{color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);cursor:pointer;padding:.62rem .9rem}button:hover{background:var(--uiw-surface-2);border-color:var(--uiw-accent)}button:active{box-shadow:inset 0 0 0 2px var(--uiw-accent)}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding:.75rem 1rem;background:var(--uiw-surface);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:.72rem;padding:.35rem .55rem}.toolbar button[aria-pressed="true"]{border-color:var(--uiw-accent);box-shadow:inset 0 -3px var(--uiw-accent)}main{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:clamp(1rem,4vw,4rem)}.demo{width:min(100%,980px)}.eyebrow{color:var(--uiw-text-muted);font-size:.73rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}h1,h2{line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(2rem,6vw,4.4rem)}h1,h2,p{margin-top:0}.muted{color:var(--uiw-text-muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}.decoration{pointer-events:none}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.scroll-demo{width:min(100%,780px)}.scroll-stage{height:min(68vh,620px);min-height:430px;overflow:auto;scroll-behavior:auto;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);background:var(--uiw-bg);padding:clamp(1rem,5vw,4rem);scrollbar-color:var(--uiw-accent) var(--uiw-surface-2)}.scroll-stage:focus-visible{box-shadow:inset 0 0 0 3px var(--uiw-accent)}.reading-line{position:sticky;top:42%;z-index:2;height:3px;background:var(--uiw-accent);box-shadow:0 0 18px color-mix(in srgb,var(--uiw-accent) 55%,transparent);pointer-events:none}.copy{position:relative;max-width:62ch;margin:-1.5rem auto 0;font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.8}.copy p{margin:0 0 6rem}.word{color:var(--uiw-text);font-weight:700;transition:color var(--uiw-duration),opacity var(--uiw-duration),filter var(--uiw-duration)}.enhanced .word{color:var(--uiw-text-muted);opacity:.68}.enhanced.fallback .word.lit{color:var(--uiw-text);opacity:1;filter:brightness(1.08)}@keyframes word-light{from{color:var(--uiw-text-muted);opacity:.68}to{color:var(--uiw-text);opacity:1}}@supports(animation-timeline:scroll()){.enhanced.native .word{animation:word-light linear both;animation-timeline:scroll();animation-range:var(--word-start) var(--word-end);transition:none}}.scroll-note{display:flex;justify-content:space-between;gap:1rem;color:var(--uiw-text-muted);font-size:.86rem}@media(prefers-reduced-motion:reduce){.word{transition:none}.enhanced .word{color:var(--uiw-text);opacity:1;filter:none}}
+</style></head>
+<body>
+<nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" id="contrast-toggle" aria-pressed="false">High contrast</button></nav><main><section class="demo scroll-demo" aria-labelledby="scroll-title"><p class="eyebrow">Progressive enhancement</p><h1 id="scroll-title">Words find their light.</h1><div class="scroll-note"><span>Scroll the reading stage</span><span>All words remain accessible</span></div><div class="scroll-stage" id="scroll-stage" tabindex="0"><div class="reading-line decoration" aria-hidden="true"></div><div class="copy" id="copy"><p>Good interfaces give attention a place to land. They use rhythm, space, and responsive detail to make complex ideas feel easy to follow.</p><p>As a page moves, each word can become a small signal. The sentence stays readable while emphasis travels with the reader and the meaning gathers momentum.</p><p>Scroll driven motion should support comprehension. When the motion preference asks for less, the complete message remains bright, still, and ready to read.</p></div></div></section></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Radius",
+    "type": "range",
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "unit": "px",
+    "default": "12px"
+  },
+  {
+    "var": "--uiw-text-muted",
+    "label": "Dim text",
+    "type": "color",
+    "default": "#4d5764"
+  }
+]
+</script>
+<script>
+const root=document.documentElement,themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'],reduceMotion=matchMedia('(prefers-reduced-motion: reduce)'),frame=()=>new Promise(r=>requestAnimationFrame(r));function setTheme(v){if(!themes.includes(v))return;root.dataset.theme=v;document.querySelectorAll('[data-theme-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeButton===v)));document.dispatchEvent(new CustomEvent('uiw-theme-change',{detail:{theme:v}}))}function setContrast(v){if(v==='high'||v===true)root.dataset.contrast='high';else delete root.dataset.contrast;document.querySelector('#contrast-toggle').setAttribute('aria-pressed',String(root.dataset.contrast==='high'))}document.querySelectorAll('[data-theme-button]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeButton)));document.querySelector('#contrast-toggle').addEventListener('click',()=>setContrast(root.dataset.contrast!=='high'));window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')setTheme(d.theme);if(d.type==='uiw-contrast')setContrast(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object'){for(const[k,v]of Object.entries(d.vars))if(/^--uiw-[a-z0-9-]+$/.test(k)&&['string','number'].includes(typeof v))root.style.setProperty(k,String(v));window.dispatchEvent(new Event('uiw-vars-updated'))}});const scroller=document.querySelector('#scroll-stage'),copy=document.querySelector('#copy');let words=[],enhanced=false,native=false,raf=0,observer=null;
+function wrap(){copy.querySelectorAll('p').forEach(p=>{const text=p.textContent.trim().split(/\s+/);p.replaceChildren(...text.map((w,i)=>{const s=document.createElement('span');s.className='word';s.textContent=(i?' ':'')+w;return s}))});words=[...copy.querySelectorAll('.word')];words.forEach((w,i)=>{w.style.setProperty('--word-start',i/words.length*100+'%');w.style.setProperty('--word-end',(i+1)/words.length*100+'%')})}
+function update(){raf=0;if(!enhanced||native||reduceMotion.matches)return;const r=scroller.getBoundingClientRect(),line=r.top+r.height*.42,end=scroller.scrollTop>=scroller.scrollHeight-scroller.clientHeight-1;words.forEach(w=>{const b=w.getBoundingClientRect();w.classList.toggle('lit',end||b.top+b.height*.5<=line+22)})}
+function selectPath(){if(raf)cancelAnimationFrame(raf);raf=0;if(observer)observer.disconnect();enhanced=!reduceMotion.matches;native=enhanced&&CSS.supports('animation-timeline:scroll()');if(enhanced&&!words.length)wrap();copy.classList.toggle('enhanced',enhanced);copy.classList.toggle('native',native);copy.classList.toggle('fallback',enhanced&&!native);words.forEach(w=>w.classList.toggle('lit',!enhanced));if(enhanced&&!native){observer=new IntersectionObserver(update,{root:scroller,threshold:[0,.5,1]});words.forEach(w=>observer.observe(w));update()}}
+scroller.addEventListener('scroll',()=>{if(enhanced&&!native&&!raf)raf=requestAnimationFrame(update)},{passive:true});window.addEventListener('resize',update);reduceMotion.addEventListener('change',selectPath);selectPath();
+</script>
+</body>
+</html>

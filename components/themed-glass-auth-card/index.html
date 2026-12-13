@@ -1,0 +1,363 @@
+<!--
+slug: themed-glass-auth-card
+category: theme-showcases
+tier: pro
+subclass: block
+source: liquid-glass-card + liquid-glass-modal (glass treatment); liquidGL base named in COMPONENTS-V1 superseded by the settled CSS backdrop-filter + SVG filter route — liquidGL v3.0.0 is 297,144 B and exceeds the single-file cap
+license: GPL-3.0
+adaptation: Composed from audited UIWhiz sources; see README Reuse map.
+dogfooding: Standalone UIWhiz full-section theme preview.
+size-note: Complete block embeds multiple reused components and canonical tokens; allowance ≤60 KB.
+Parameters:
+  --uiw-accent: color CSS color, default #0b5fff — Accent
+  --uiw-blur: range 0–32px, step 1, default 16px — Glass blur
+  --uiw-radius-lg: range 12–36px, step 1, default 20px — Corner radius
+  --uiw-shadow: color CSS color (shadow adapter), default #000000 — Shadow color
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>themed-glass-auth-card · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button, input { font: inherit; }
+button, .action { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); padding: .65rem 1rem; border-radius: var(--uiw-radius); }
+button:hover, .action:hover { background: var(--uiw-surface-2); }
+button:active { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+button:disabled { cursor: wait; }
+button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+a { color: var(--uiw-text); text-underline-offset: .25em; }
+.toolbar { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem; background: var(--uiw-surface); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: .75rem; padding: .4rem .6rem; }
+.toolbar label { font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+main { min-height: calc(100svh - 100px); display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.demo { width: min(100%, 960px); }
+.eyebrow { color: var(--uiw-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { line-height: 1.1; letter-spacing: -.04em; }
+.muted { color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
+.decoration { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.toolbar { position: sticky; top: 0; z-index: 100; }
+[hidden] { display: none !important; }
+.sr-only { overflow: hidden; border: 0; }
+svg { pointer-events: none; }
+button, a { touch-action: manipulation; }
+main { width: 100%; }
+
+.glass-backdrop { position: absolute; inset: -3rem; z-index: -1; pointer-events: none; } .glass-backdrop span { position: absolute; width: 11rem; height: 11rem; border-radius: 50%; filter: blur(40px); opacity: .55; } .glass-backdrop .blob-a { top: 5%; left: 5%; background: var(--uiw-accent); } .glass-backdrop .blob-b { right: 5%; bottom: 5%; background: var(--uiw-accent-2); }
+.glass-skin { position: relative; z-index: 1; padding: 2px; border-radius: var(--uiw-radius-lg); background: radial-gradient(circle at var(--mx,50%) var(--my,30%), color-mix(in srgb, var(--uiw-accent) 52%, transparent), color-mix(in srgb, var(--uiw-border) 52%, transparent) 65%); box-shadow: var(--uiw-shadow); backdrop-filter: blur(var(--uiw-blur)); transition: box-shadow var(--uiw-duration) var(--uiw-easing); }
+.glass-content { position: relative; z-index: 1; padding: 2rem; border-radius: inherit; background: color-mix(in srgb, var(--uiw-surface) 52%, transparent); color: var(--uiw-text); }
+.refraction { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--uiw-accent); opacity: .45; transform: scale(.98); transition: opacity var(--uiw-duration) var(--uiw-easing), transform var(--uiw-duration) var(--uiw-easing); pointer-events: none; }
+.auth-card:hover .refraction { opacity: .85; transform: scale(1.04); }
+.auth-card:has(:focus-visible) { outline: 3px solid var(--uiw-accent); outline-offset: 5px; }
+.auth-card button:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+@media (prefers-reduced-transparency: reduce) { .glass-skin { background: var(--uiw-surface); backdrop-filter: none; border: 2px solid var(--uiw-border); } .glass-content { background: var(--uiw-surface); } .refraction { display: none; } }
+.field { position: relative; border-radius: var(--uiw-radius); }
+.field input { display: block; width: 100%; min-height: 68px; padding: 1.7rem 1rem .5rem; border: 2px solid var(--uiw-border); border-radius: var(--uiw-radius); color: var(--uiw-text); background: var(--uiw-surface); transition: border-color var(--uiw-duration) var(--uiw-easing); }
+.field label { position: absolute; left: 1rem; top: .35rem; font-size: .75rem; pointer-events: none; color: var(--uiw-text); background: var(--uiw-surface); transform-origin: left center; transition: top var(--uiw-duration) var(--uiw-easing), font-size var(--uiw-duration) var(--uiw-easing); }
+.field input:placeholder-shown:not(:focus) + label { top: 1.25rem; font-size: 1rem; }
+.glow { position: absolute; height: 3px; bottom: 0; left: 1rem; right: 1rem; background: var(--uiw-accent); transform: scaleX(0); transition: transform var(--uiw-duration) var(--uiw-easing); pointer-events: none; }
+.field:focus-within .glow { transform: scaleX(1); }
+.field input:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+.field input[aria-invalid="true"] { border-color: var(--uiw-error); }
+.field.invalid .field-frame { animation: shake var(--uiw-duration) var(--uiw-easing) 1; }
+.field.invalid .glow { background: var(--uiw-error); }
+.error { min-height: 1.6em; color: var(--uiw-text); }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25%,75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+.submit-stage { min-height: 140px; display: grid; place-items: center; }
+.submit-skin { width: 190px; height: 60px; border: 2px solid var(--uiw-accent); border-radius: var(--uiw-radius); transition: width var(--uiw-duration) var(--uiw-easing), border-radius var(--uiw-duration) var(--uiw-easing); display: flex; gap: .6rem; align-items: center; justify-content: center; }
+.submit[data-state="loading"] .submit-skin { width: 145px; border-radius: 32px; }
+.submit[data-state="success"] .submit-skin { border-color: var(--uiw-success); background: color-mix(in srgb, var(--uiw-success) 12%, var(--uiw-surface)); }
+.submit[data-state="error"] .submit-skin { border-color: var(--uiw-error); background: color-mix(in srgb, var(--uiw-error) 12%, var(--uiw-surface)); }
+.submit svg { width: 22px; height: 22px; fill: none; stroke: var(--uiw-accent); stroke-width: 2; pointer-events: none; }
+.submit svg[hidden] { display: none; }
+.submit[data-state="loading"] svg { animation: spin calc(var(--uiw-duration) * 3) linear infinite; }
+.submit[data-state="success"] svg { stroke: var(--uiw-success); }
+.submit[data-state="error"] svg { stroke: var(--uiw-error); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.result { min-height: 3em; margin-top: 2rem; }
+
+.auth-stage { position: relative; isolation: isolate; width: min(100%,1000px); padding: clamp(16px,5vw,64px); border-radius: var(--uiw-radius-lg); }
+.auth-stage > .glass-backdrop { inset: 0; border-radius: inherit; background: repeating-linear-gradient(35deg,var(--uiw-accent) 0 18px,var(--uiw-bg) 18px 36px,var(--uiw-accent-2) 36px 54px); }
+.auth-card { position: relative; isolation: isolate; width: min(100%,490px); margin: auto; border-radius: var(--uiw-radius-lg); padding: 12px; }
+.glass-skin { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.glass-content { padding: clamp(16px,3vw,28px); }
+.dialog-copy { position: relative; padding: 16px; border-radius: var(--uiw-radius-lg); background: var(--uiw-surface); }
+.refraction { z-index: -1; border-radius: inherit; }
+.auth-heading { font-size: clamp(1.8rem,4vw,2.5rem); margin: 20px 0 12px; }
+.auth-card .eyebrow { color: var(--uiw-text); }
+.auth-intro { color: var(--uiw-text); font-size: .9rem; }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode-switch button { min-height: 44px; }
+.auth-form { margin-top: 24px; }
+.field { margin-bottom: 8px; isolation: isolate; }
+.field-frame { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; z-index: -1; }
+.field.invalid .field-frame { border: 3px solid var(--uiw-error); box-shadow: 0 0 0 2px var(--uiw-text); }
+.field input { position: relative; z-index: 1; }
+.field label { z-index: 2; }
+.glow { z-index: 0; bottom: -3px; }
+.field-error { min-height: 1.6em; margin: 0 0 16px; font-size: .8rem; color: var(--uiw-text); }
+.password-field { display: flex; align-items: center; gap: 8px; padding-right: 8px; border: 2px solid var(--uiw-border); background: var(--uiw-surface); transition: border-color var(--uiw-duration) var(--uiw-easing); }
+.password-field.invalid { border-color: var(--uiw-error); }
+.password-field input { flex: 1; min-width: 0; width: 0; min-height: 64px; padding-right: 8px; border: 0; }
+.visibility { position: relative; flex: 0 0 44px; width: 44px; height: 44px; padding: 10px; z-index: 3; }
+.visibility svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.submit-stage { min-height: 84px; }
+.submit { position: relative; isolation: isolate; display: flex; gap: .6rem; align-items: center; justify-content: center; width: 210px; height: 64px; padding: 0; background: transparent; border: 0; }
+.submit:hover { background: transparent; }
+.submit-skin { position: absolute; z-index: -1; left: 50%; top: 2px; transform: translateX(-50%); pointer-events: none; background: var(--uiw-surface); }
+.submit:hover .submit-skin { box-shadow: inset 0 -3px var(--uiw-accent); }
+.submit:active { box-shadow: none; }
+.submit:active .submit-skin { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+.submit[data-state="loading"] { cursor: wait; }
+.submit-label { background: var(--uiw-surface); border-radius: 4px; }
+.submit svg { position: relative; z-index: -1; }
+.result { margin: 12px 0 20px; min-height: 4.5em; font-size: .85rem; color: var(--uiw-text); }
+.divider { display: flex; align-items: center; gap: 12px; font-size: .8rem; }
+.divider::before,.divider::after { content: ''; flex: 1; height: 1px; background: var(--uiw-border); }
+.providers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.providers button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 8px; font-size: .85rem; }
+.providers svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.auth-footer { font-size: .85rem; margin-bottom: 0; }
+#switch-mode { text-decoration: underline; text-underline-offset: .2em; padding: 6px; }
+.auth-card[data-paused="true"] .submit svg { animation-play-state: paused; }
+@media(max-width:450px) { main { padding: 12px; } .auth-stage { padding: 12px; } .auth-card { padding: 8px; } .glass-content { padding: 12px; } .dialog-copy { padding: 12px; } }
+@media(prefers-reduced-transparency:reduce) {
+ .auth-card,.glass-skin,.glass-content { background: var(--uiw-surface); backdrop-filter: none; }
+ .refraction { display: none; }
+ .submit[data-state="success"] .submit-skin,.submit[data-state="error"] .submit-skin { background: var(--uiw-surface); }
+}
+
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox"> High contrast</label></nav>
+<main><section class="auth-stage" aria-label="Demo authentication"><div class="glass-backdrop" aria-hidden="true"><span class="blob-a"></span><span class="blob-b"></span></div><article class="auth-card"><div class="glass-skin" aria-hidden="true"></div><svg class="refraction" viewBox="0 0 460 340" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="ripple"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect x="5" y="5" width="450" height="330" rx="20" fill="none" stroke="currentColor" stroke-width="12" filter="url(#ripple)"/></svg><div class="glass-content"><div class="dialog-copy"><p class="eyebrow">Forma / your next chapter</p><div class="mode-switch" role="group" aria-label="Authentication mode"><button type="button" data-mode="login" aria-pressed="true">Login</button><button type="button" data-mode="register" aria-pressed="false">Register</button></div><h1 class="auth-heading">Welcome back.</h1><p class="auth-intro" id="auth-hint">Demo only: no network or real authentication. Use a valid email and a password of at least 8 characters to preview success.</p><form class="auth-form" novalidate aria-describedby="auth-hint"><div id="name-row" hidden><div class="field " id="name-field"><div class="field-frame" aria-hidden="true"></div><input id="name" type="text" name="name" autocomplete="name" placeholder=" " aria-describedby="name-error" aria-invalid="false"  required><label for="name">Full name</label><span class="glow" aria-hidden="true"></span></div><p class="field-error" id="name-error">Required when registering.</p></div><div class="field " id="email-field"><div class="field-frame" aria-hidden="true"></div><input id="email" type="email" name="email" autocomplete="email" placeholder=" " aria-describedby="email-error" aria-invalid="false"  required><label for="email">Email address</label><span class="glow" aria-hidden="true"></span></div><p class="field-error" id="email-error">Use an address such as you@example.com.</p><div class="field password-field" id="password-field"><div class="field-frame" aria-hidden="true"></div><input id="password" type="password" name="password" autocomplete="current-password" placeholder=" " aria-describedby="password-error" aria-invalid="false" minlength="8" required><label for="password">Password</label><span class="glow" aria-hidden="true"></span><button class="visibility" type="button" aria-pressed="false" aria-label="Show password" aria-controls="password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m3 3 18 18M9 5.5A11 11 0 0 1 12 5c6 0 10 7 10 7a18 18 0 0 1-4 4M6 6a18 18 0 0 0-4 6s4 7 10 7c1.3 0 2.6-.3 3.8-.8M10 10a3 3 0 0 0 4 4"/></svg></button></div><p class="field-error" id="password-error">At least 8 characters.</p><div class="submit-stage"><button class="submit" type="submit" data-state="idle" aria-busy="false" aria-disabled="false"><span class="submit-skin" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" hidden><path/></svg><span class="submit-label">Login</span></button></div><p class="result">Nothing is sent or stored. This form simulates a result.</p></form><div class="divider">or continue with</div><div class="providers"><button type="button" data-provider="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7a9 9 0 1 0 1 9v-5h-9v4h5"/></svg>Google</button><button type="button" data-provider="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-4c-4 1-4-2-6-2M15 21v-4c0-2 3-2 3-7 0-1-1-3-1-3l.1-4-4 2h-2L7 3l.1 4S6 9 6 10c0 5 3 5 3 7"/></svg>GitHub</button></div><p class="auth-footer"><span id="footer-copy">New to Forma?</span> <button type="button" id="switch-mode">Create an account</button></p></div></div></article></section></main>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-blur",
+    "label": "Glass blur",
+    "type": "range",
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": "16px"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 12,
+    "max": 36,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-shadow",
+    "label": "Shadow color",
+    "type": "color",
+    "default": "#000000"
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ms = () => { const v = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return (parseFloat(v) || .35) * (v.endsWith('ms') ? 1 : 1000); };
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+let stateVersion = 0, mainVisible = true;
+const live = document.getElementById('live');
+const main = document.querySelector('main');
+const announcementFrames = new Set();
+function invalidate() { ++stateVersion; for(const finish of [...announcementFrames])finish(); return stateVersion; }
+function announcementFrame(){return new Promise(resolve=>{let frame;const finish=()=>{cancelAnimationFrame(frame);announcementFrames.delete(finish);resolve();};frame=requestAnimationFrame(finish);announcementFrames.add(finish);});}
+new IntersectionObserver(([entry])=>{mainVisible=entry.isIntersecting;if(!mainVisible)invalidate();else resumeReset();}).observe(main);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)invalidate();else resumeReset();});
+const unsettled = a => a.effect.getTiming().iterations !== Infinity && !['finished','idle'].includes(a.playState);
+async function announce(message, version = invalidate()) {
+  if (!mainVisible || document.hidden) return;
+  await announcementFrame();
+  while (version === stateVersion && mainVisible && !document.hidden) {
+    const running = main.getAnimations({subtree:true}).some(unsettled);
+    if (!running) break;
+    await announcementFrame();
+  }
+  if (version !== stateVersion || !mainVisible || document.hidden) return;
+  await announcementFrame();
+  if (version === stateVersion && mainVisible && !document.hidden) { live.textContent = message; return true; }
+}
+const themeButtons = document.querySelectorAll('[data-set-theme]');
+function theme(value) { if (![...themeButtons].some(b => b.dataset.setTheme === value)) return; root.dataset.theme = value; themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === value))); }
+function contrast(value) { root.toggleAttribute('data-contrast', value); if (value) root.dataset.contrast = 'high'; document.querySelector('#contrast').checked = value; }
+themeButtons.forEach(b => b.addEventListener('click', () => theme(b.dataset.setTheme)));
+document.querySelector('#contrast').addEventListener('change', e => contrast(e.target.checked));
+window.addEventListener('message', e => { const d=e.data; if (!d || typeof d !== 'object') return; if (d.type === 'uiw-theme') theme(d.theme); if (d.type === 'uiw-contrast') contrast(d.value === 'high' || d.value === true); if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') { for (const [key,value] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(key) && ['string','number'].includes(typeof value)) root.style.setProperty(key,String(value)); window.dispatchEvent(new Event('uiw-vars-updated')); } });
+
+const durationMs = ms;
+
+const card=document.querySelector('.auth-card'), skin=document.querySelector('.glass-skin');
+const transparency=matchMedia('(prefers-reduced-transparency: reduce)');
+// Source #16 shadow adapter: only color overrides are promoted; default token is untouched.
+function shadowColor(){const raw=root.style.getPropertyValue('--uiw-shadow').trim();if(raw&&CSS.supports('color',raw))root.style.setProperty('--uiw-shadow',`0 12px 32px color-mix(in srgb, ${raw} 18%, transparent)`);}
+window.addEventListener('uiw-vars-updated',shadowColor);
+// Source #01 pointer-mapped radial edge highlight, composed on a separate skin.
+card.addEventListener('pointermove',e=>{if(motion.matches)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',`${(e.clientX-r.left)/r.width*100}%`);card.style.setProperty('--my',`${(e.clientY-r.top)/r.height*100}%`);});
+function resetLight(){card.style.removeProperty('--mx');card.style.removeProperty('--my');}
+card.addEventListener('pointerleave',resetLight);motion.addEventListener('change',resetLight);
+// Source #08 arrive geometry belongs only to the glass skin, below stationary controls.
+let entrance=null, entranceFrame=0, cardVisible=false, entranceStarted=false;
+function guardEntrance(){
+ cancelAnimationFrame(entranceFrame);entranceFrame=0;
+ // K: fresh media reads on EVERY entrance frame, not just change events.
+ if(matchMedia('(prefers-reduced-transparency: reduce)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches){entrance?.cancel();entrance=null;return;}
+ if(!cardVisible||document.hidden){entrance?.pause();return;}
+ if(entrance&&entrance.playState!=='finished'&&entrance.playState!=='idle')entranceFrame=requestAnimationFrame(guardEntrance);
+}
+function syncCard(){
+ card.dataset.paused=String(!cardVisible||document.hidden);
+ if(!entranceStarted&&cardVisible&&!document.hidden){entranceStarted=true;if(!motion.matches&&!transparency.matches)entrance=skin.animate([{opacity:0,transform:'translateY(24px) scale(.92)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:ms(),easing:'cubic-bezier(.2,1.3,.4,1)'});}
+ cancelAnimationFrame(entranceFrame);entranceFrame=0;
+ if(entrance&&entrance.playState!=='finished'&&entrance.playState!=='idle'){if(cardVisible&&!document.hidden){entrance.play();guardEntrance();}else entrance.pause();}
+}
+new IntersectionObserver(([e])=>{cardVisible=e.isIntersecting;syncCard();if(cardVisible)resumeReset();}).observe(card);
+document.addEventListener('visibilitychange',syncCard);
+transparency.addEventListener('change',guardEntrance);
+motion.addEventListener('change',()=>{guardEntrance();if(motion.matches)card.getAnimations({subtree:true}).forEach(a=>a.cancel());});
+const form=document.querySelector('.auth-form'), submit=document.querySelector('.submit'), label=submit.querySelector('.submit-label'), svg=submit.querySelector('svg'), path=svg.querySelector('path'), result=document.querySelector('.result');
+const modeButtons=[...document.querySelectorAll('[data-mode]')], nameRow=document.querySelector('#name-row'), heading=document.querySelector('.auth-heading');
+const nameInput=document.querySelector('#name'), email=document.querySelector('#email'), password=document.querySelector('#password');
+const fields=[nameInput,email,password];
+const visibility=document.querySelector('.visibility'), eye=document.querySelector('.eye'), eyeOff=document.querySelector('.eye-off');
+const footerCopy=document.querySelector('#footer-copy'), switchMode=document.querySelector('#switch-mode');
+let mode='login', operation=0, completionTimer=0, resetTimer=0, resetDeadline=null;
+const pointers=new Set();let queuedMutations=[];
+// Source #25 held-pointer pattern extended to all auth state/layout changes.
+function mutate(fn){if(pointers.size)queuedMutations.push(fn);else fn();}
+card.addEventListener('pointerdown',e=>pointers.add(e.pointerId),true);
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>setTimeout(()=>{pointers.delete(e.pointerId);if(!pointers.size){const queue=queuedMutations;queuedMutations=[];queue.forEach(fn=>fn());}},0));
+function fieldError(input,message){
+ const field=document.getElementById(input.id+'-field'), error=document.getElementById(input.id+'-error');
+ input.setAttribute('aria-invalid',String(Boolean(message)));field.classList.toggle('invalid',Boolean(message));error.textContent=message||({name:'Required when registering.',email:'Use an address such as you@example.com.',password:'At least 8 characters.'}[input.id]);
+}
+function idle(unlock=true){submit.disabled=!unlock;submit.dataset.state='idle';submit.setAttribute('aria-busy','false');submit.setAttribute('aria-disabled',String(!unlock));label.textContent=mode==='login'?'Login':'Register';svg.setAttribute('hidden','');}
+function cancelSubmission(){operation++;clearTimeout(completionTimer);clearTimeout(resetTimer);resetDeadline=null;invalidate();idle();}
+function setMode(value){mutate(()=>{
+ if(value===mode)return;cancelSubmission();mode=value;const register=mode==='register';nameRow.hidden=!register;nameInput.disabled=!register;
+ password.autocomplete=register?'new-password':'current-password';modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ heading.textContent=register?'Make room for good work.':'Welcome back.';footerCopy.textContent=register?'Already have an account?':'New to Forma?';switchMode.textContent=register?'Back to login':'Create an account';
+ fields.forEach(input=>fieldError(input,''));idle();result.textContent='Nothing is sent or stored. This form simulates a result.';announce(register?'Register mode. Full name field shown.':'Login mode. Email and password fields shown.');
+});}
+nameInput.disabled=true;
+modeButtons.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+switchMode.addEventListener('click',()=>setMode(mode==='login'?'register':'login'));
+visibility.addEventListener('click',()=>{const shown=password.type==='password';password.type=shown?'text':'password';visibility.setAttribute('aria-pressed',String(shown));visibility.setAttribute('aria-label',shown?'Hide password':'Show password');if(shown){eye.setAttribute('hidden','');eyeOff.removeAttribute('hidden');}else{eye.removeAttribute('hidden');eyeOff.setAttribute('hidden','');}});
+fields.forEach(input=>input.addEventListener('input',()=>mutate(()=>{cancelSubmission();fieldError(input,'');result.textContent='Ready to preview. Nothing is sent or stored.';})));
+// A completed announcement pipeline owns the hold even when its text was dropped.
+function resumeReset(){
+ if(document.hidden||!mainVisible||resetDeadline===null)return;
+ clearTimeout(resetTimer);
+ resetTimer=setTimeout(()=>resetSubmission(operation),Math.max(0,resetDeadline-performance.now()));
+}
+function resetSubmission(ticket){mutate(async()=>{
+ if(ticket!==operation||resetDeadline===null)return;
+ resetDeadline=null;idle(false);
+ await nextFrame();
+ while(ticket===operation&&submit.getAnimations({subtree:true}).some(unsettled))await nextFrame();
+ await nextFrame();
+ if(ticket!==operation)return;
+ mutate(()=>{if(ticket!==operation)return;submit.disabled=false;submit.setAttribute('aria-disabled','false');announce('Ready to '+(mode==='login'?'login':'register')+' again. Demo only.');});
+});}
+form.addEventListener('submit',e=>{e.preventDefault();mutate(()=>{
+ if(submit.disabled||submit.dataset.state!=='idle')return;
+ cancelSubmission();const ticket=operation;
+ const errors=[mode==='register'&&!nameInput.value.trim()?'Enter your full name.':'', !email.value.trim()||!email.validity.valid?'Enter a valid email address.':'',password.value.length<8?'Use at least 8 characters.':''];
+ fields.forEach((input,i)=>fieldError(input,errors[i]));const failed=errors.some(Boolean);
+ submit.disabled=true;submit.setAttribute('aria-disabled','true');submit.setAttribute('aria-busy','true');submit.dataset.state='loading';label.textContent='Sending…';svg.removeAttribute('hidden');path.setAttribute('d','M12 3a9 9 0 1 1-9 9');result.textContent='Simulating a submission. No network request is made.';announce(result.textContent);
+ completionTimer=setTimeout(()=>mutate(()=>{
+  if(ticket!==operation)return;
+  submit.dataset.state=failed?'error':'success';submit.setAttribute('aria-busy','false');label.textContent=failed?'Try again':'Sent';path.setAttribute('d',failed?'M6 6l12 12 M18 6L6 18':'M4 12l5 5L20 6');
+  if(!motion.matches)path.animate([{strokeDasharray:'32',strokeDashoffset:32},{strokeDasharray:'32',strokeDashoffset:0}],{duration:ms(),easing:'ease-out'});
+  result.textContent=failed?'Demo error: '+errors.filter(Boolean).join(' '):'Demo success. Your '+(mode==='login'?'login':'registration')+' was simulated; no account was accessed or created.';
+  announce(result.textContent).then(()=>{
+   if(ticket!==operation)return;
+   resetDeadline=performance.now()+2000;
+   resetTimer=setTimeout(()=>resetSubmission(ticket),2000);
+  });
+ }),1600);
+});});
+document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',()=>mutate(()=>{cancelSubmission();result.textContent=b.dataset.provider+' sign-in is a demo only. No provider is contacted.';announce(result.textContent);}))); 
+
+</script></body></html>

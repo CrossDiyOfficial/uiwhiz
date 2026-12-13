@@ -1,0 +1,17 @@
+/* UIWhiz Mid-Autumn Festival skin — theme tokens (Pro asset of the Mid-Autumn Festival pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="mid-autumn" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #101a33): --uiw-text #f7f1de ~= 15.3:1,
+   --uiw-text-muted #cfc9a8 ~= 10.3:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-midautumn-moon: #f7d774;
+  --uiw-midautumn-gold: #f2c14e;
+  --uiw-midautumn-leaf: #e8833a;
+}
+:root[data-theme="mid-autumn"] {
+  --uiw-bg: #101a33; --uiw-surface: #1a2745; --uiw-surface-2: #25355c;
+  --uiw-text: #f7f1de; --uiw-text-muted: #cfc9a8; --uiw-border: #37497a;
+  --uiw-accent: #f2c14e; --uiw-accent-2: #e8833a;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

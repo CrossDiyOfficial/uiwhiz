@@ -1,0 +1,286 @@
+<!--
+slug: quadrant-scatter-chart
+category: charts-diagrams
+tier: pro
+series: charts-diagrams
+source: original — in-house implementation per COMPONENTS-CHARTS-SPEC (editorial chart style; no third-party code)
+license: GPL-3.0
+--uiw-accent | Point color | color | hex | default theme
+--uiw-accent-2 | Focus point color | color | hex | default theme
+--uiw-radius | Point radius | range | 3..8 step 1 (px) | default 5px
+--uiw-duration | Entrance duration | select | .2s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>quadrant-scatter-chart · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+:root { --uiw-radius: 5px; --uiw-duration: .35s; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); }
+button { font: inherit; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: 9px 12px; min-height: 42px; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 14px; background: var(--uiw-bg); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: 12px; }
+.toolbar button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+.toolbar label { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 8px; font-size: 12px; }
+main { width: min(100% - 28px, 980px); margin: 46px auto; }
+.eyebrow { margin: 0; color: var(--uiw-text-muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+h1 { margin: 10px 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; }
+.intro { color: var(--uiw-text-muted); line-height: 1.55; }
+.chart-figure { margin: 28px 0 0; padding: 14px; overflow: hidden; background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); box-shadow: var(--uiw-shadow); }
+.chart-visual { position: relative; display: block; width: min(100%, 620px); margin: auto; aspect-ratio: 31 / 25; }
+.scatter-svg, .scatter-targets { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scatter-svg { pointer-events: none; }
+.scatter-targets { pointer-events: auto; overflow: visible; }
+.quad-title { fill: var(--uiw-text-muted); font-size: 13px; font-weight: 600; }
+.axis-line, .mid-line { stroke: var(--uiw-border); stroke-width: 1; }
+.tick-label { fill: var(--uiw-text-muted); font-size: 11px; }
+.axis-name { fill: var(--uiw-text-muted); font-size: 12px; }
+.point { stroke: var(--uiw-border); stroke-width: 1.5; r: clamp(3px, var(--uiw-radius), 8px); animation: point-enter var(--uiw-duration) var(--uiw-easing) both; }
+.point-normal { fill: var(--uiw-accent); }
+.point-focus { fill: var(--uiw-accent-2); }
+@keyframes point-enter { from { opacity: 0; } to { opacity: 1; } }
+.target { fill: transparent; stroke: transparent; stroke-width: 2; cursor: pointer; }
+.target:focus-visible, .target.is-hovered { stroke: var(--uiw-accent-2); }
+.empty-state { position: absolute; inset: 0; display: grid; place-items: center; color: var(--uiw-text-muted); font-size: 14px; }
+.empty-state[hidden] { display: none; pointer-events: none; }
+.readout { min-height: 24px; margin: 10px 0 4px; color: var(--uiw-text); font-weight: 600; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+.live-region { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .point { animation: none; } * { transition-duration: 0s !important; } }
+</style></head><body>
+<nav class="toolbar" aria-label="Demo controls">
+  <button class="theme-button" data-theme-choice="native-auto" aria-pressed="true">Auto</button><button class="theme-button" data-theme-choice="glass-tinted" aria-pressed="false">Glass</button><button class="theme-button" data-theme-choice="monochrome-pro" aria-pressed="false">Mono</button><button class="theme-button" data-theme-choice="catppuccin" aria-pressed="false">Catppuccin</button><button class="theme-button" data-theme-choice="nord" aria-pressed="false">Nord</button><button class="theme-button" data-theme-choice="gruvbox" aria-pressed="false">Gruvbox</button><button class="theme-button" data-theme-choice="dracula" aria-pressed="false">Dracula</button>
+  <label><input id="contrast" type="checkbox"> High contrast</label>
+</nav>
+<main><p class="eyebrow">Charts · Pro</p><h1>Quadrant scatter</h1><p class="intro">Place items on an effort–impact grid; at most two focus points stand out.</p>
+  <section class="chart-figure" id="chart" data-uiw-chart>
+    <div class="chart-visual" role="img" aria-label="Quadrant scatter, 8 points, 2 focus"><svg class="scatter-svg" viewBox="0 0 620 500" aria-hidden="true"></svg><svg class="scatter-targets" viewBox="0 0 620 500" role="group" aria-label="Scatter points"></svg><div class="empty-state" hidden>No data</div></div>
+    <p class="readout" id="readout">Focus or hover a point for its quadrant.</p>
+    <table class="uiw-data-table visually-hidden"><caption>Quadrant scatter data</caption><thead></thead><tbody></tbody></table>
+  </section>
+  <script type="application/json" id="uiw-data">{
+  "xLabel": "Effort →",
+  "yLabel": "Impact →",
+  "quadrants": ["Do first", "Schedule", "Delegate", "Drop"],
+  "points": [
+    { "label": "SSO login", "x": 30, "y": 88, "focus": true },
+    { "label": "API keys", "x": 72, "y": 81, "focus": true },
+    { "label": "Dark mode", "x": 18, "y": 42 },
+    { "label": "Billing rework", "x": 64, "y": 67 },
+    { "label": "Docs refresh", "x": 41, "y": 23 },
+    { "label": "Icon set", "x": 85, "y": 34 },
+    { "label": "Legacy export", "x": 91, "y": 12 },
+    { "label": "Onboarding", "x": 55, "y": 52 }
+  ]
+}</script>
+  <div class="live-region" id="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script type="application/json" id="uiw-params">[
+  {"var":"--uiw-accent","label":"Point color","type":"color","default":"theme"},
+  {"var":"--uiw-accent-2","label":"Focus point color","type":"color","default":"theme"},
+  {"var":"--uiw-radius","label":"Point radius","type":"range","min":3,"max":8,"step":1,"default":"5px"},
+  {"var":"--uiw-duration","label":"Entrance duration","type":"select","options":[".2s",".35s",".6s"],"default":".35s"}
+]</script>
+<script>
+const CAPS = { maxPoints: 40, maxFocus: 2, svgBudget: 160 };
+const chart = document.querySelector('#chart');
+const visual = chart.querySelector('.scatter-svg');
+const targets = chart.querySelector('.scatter-targets');
+const visualWrap = chart.querySelector('.chart-visual');
+const emptyState = chart.querySelector('.empty-state');
+const readout = chart.querySelector('.readout');
+const table = chart.querySelector('.uiw-data-table');
+const tableHead = table.querySelector('thead');
+const tableBody = table.querySelector('tbody');
+const live = document.querySelector('#live');
+const dataBlock = document.querySelector('#uiw-data');
+const contrast = document.querySelector('#contrast');
+const plot = { x0: 56, y0: 24, w: 528, h: 408 };
+let currentData = null;
+let stateVersion = 0;
+let announcementTimer = 0;
+const hintText = readout.textContent;
+
+function clamp100(value) { return Math.max(0, Math.min(100, value)); }
+function pointPos(point) { return { x: plot.x0 + plot.w * point.x / 100, y: plot.y0 + plot.h * (1 - point.y / 100) }; }
+function quadrantOf(point) { return point.x >= 50 ? (point.y >= 50 ? 1 : 2) : (point.y >= 50 ? 0 : 3); }
+function normalizeData(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+  if (typeof input.xLabel !== 'string' || typeof input.yLabel !== 'string') return null;
+  if (!Array.isArray(input.quadrants) || input.quadrants.length !== 4 || !input.quadrants.every(title => typeof title === 'string')) return null;
+  if (!Array.isArray(input.points) || input.points.length > CAPS.maxPoints) return null;
+  if (!input.points.every(point => point && typeof point.label === 'string' && typeof point.x === 'number' && Number.isFinite(point.x) && typeof point.y === 'number' && Number.isFinite(point.y))) return null;
+  let focusSeen = 0;
+  const points = input.points.map(point => {
+    const focus = point.focus === true && focusSeen < CAPS.maxFocus;
+    if (point.focus === true) focusSeen++;
+    return { label: point.label, x: clamp100(point.x), y: clamp100(point.y), focus };
+  });
+  return { xLabel: input.xLabel, yLabel: input.yLabel, quadrants: input.quadrants.slice(), points };
+}
+function node(svg, tag, attrs = {}, text = '') {
+  const item = document.createElementNS(visual.namespaceURI, tag);
+  Object.entries(attrs).forEach(([key, value]) => item.setAttribute(key, String(value)));
+  if (text) item.textContent = text;
+  svg.append(item);
+  return item;
+}
+function summary(data) {
+  if (!data.points.length) return 'Quadrant scatter, no data';
+  const focusCount = data.points.filter(point => point.focus).length;
+  return `Quadrant scatter, ${data.points.length} point${data.points.length === 1 ? '' : 's'}, ${focusCount} focus`;
+}
+function valueText(data, point) { return `${point.label} \u2014 ${data.quadrants[quadrantOf(point)]} (${point.x}, ${point.y})`; }
+function clear(element) { while (element.firstChild) element.removeChild(element.firstChild); }
+function radiusValue() {
+  const value = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiw-radius'));
+  return Number.isFinite(value) ? Math.max(3, Math.min(8, value)) : 5;
+}
+function announce(text) {
+  const version = ++stateVersion;
+  clearTimeout(announcementTimer);
+  announceAfterSettle(text, version);
+}
+function announceAfterSettle(text, version) {
+  if (version !== stateVersion) return;
+  const animations = typeof visual.getAnimations === 'function' ? visual.getAnimations({ subtree: true }) : [];
+  if (animations.some(animation => animation.playState === 'running')) {
+    announcementTimer = setTimeout(() => announceAfterSettle(text, version), 16);
+    return;
+  }
+  requestAnimationFrame(() => { if (version === stateVersion) live.textContent = text; });
+}
+function showReadout(data, point) {
+  const text = valueText(data, point);
+  readout.textContent = text;
+  announce(text);
+}
+function drawTable(data) {
+  clear(tableHead); clear(tableBody);
+  const row = document.createElement('tr');
+  ['Point', 'X', 'Y', 'Quadrant', 'Focus'].forEach(title => { const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; row.append(cell); });
+  tableHead.append(row);
+  data.points.forEach(point => {
+    const bodyRow = document.createElement('tr');
+    [point.label, String(point.x), String(point.y), data.quadrants[quadrantOf(point)], point.focus ? 'yes' : 'no'].forEach(text => { const cell = document.createElement('td'); cell.textContent = text; bodyRow.append(cell); });
+    tableBody.append(bodyRow);
+  });
+}
+function draw(data) {
+  clear(visual); clear(targets);
+  if (!data.points.length) { emptyState.hidden = false; return; }
+  emptyState.hidden = true;
+  const midX = plot.x0 + plot.w / 2, midY = plot.y0 + plot.h / 2;
+  node(visual, 'rect', { x: plot.x0, y: plot.y0, width: plot.w, height: plot.h, fill: 'none', class: 'axis-line' });
+  node(visual, 'line', { x1: midX, y1: plot.y0, x2: midX, y2: plot.y0 + plot.h, class: 'mid-line' });
+  node(visual, 'line', { x1: plot.x0, y1: midY, x2: plot.x0 + plot.w, y2: midY, class: 'mid-line' });
+  node(visual, 'text', { x: plot.x0 + 10, y: plot.y0 + 20, class: 'quad-title' }, data.quadrants[0]);
+  node(visual, 'text', { x: midX + 10, y: plot.y0 + 20, class: 'quad-title' }, data.quadrants[1]);
+  node(visual, 'text', { x: midX + 10, y: midY + 20, class: 'quad-title' }, data.quadrants[2]);
+  node(visual, 'text', { x: plot.x0 + 10, y: midY + 20, class: 'quad-title' }, data.quadrants[3]);
+  node(visual, 'text', { x: plot.x0, y: plot.y0 + plot.h + 20, class: 'tick-label' }, '0');
+  node(visual, 'text', { x: midX, y: plot.y0 + plot.h + 20, class: 'tick-label', 'text-anchor': 'middle' }, '50');
+  node(visual, 'text', { x: plot.x0 + plot.w, y: plot.y0 + plot.h + 20, class: 'tick-label', 'text-anchor': 'end' }, '100');
+  node(visual, 'text', { x: plot.x0 + plot.w, y: plot.y0 + plot.h + 40, class: 'axis-name', 'text-anchor': 'end' }, data.xLabel);
+  node(visual, 'text', { x: 16, y: plot.y0 + plot.h, class: 'axis-name', transform: `rotate(-90 16 ${plot.y0 + plot.h})`, 'text-anchor': 'end' }, data.yLabel);
+  const positions = data.points.map(pointPos);
+  data.points.forEach((point, index) => {
+    const pos = positions[index];
+    node(visual, 'circle', { cx: pos.x, cy: pos.y, r: radiusValue(), class: point.focus ? 'point point-focus' : 'point point-normal', style: `animation-delay:${Math.min(index * 30, 300)}ms` });
+  });
+  data.points.forEach((point, index) => {
+    const pos = positions[index]; let nearest = Infinity;
+    positions.forEach((other, otherIndex) => { if (otherIndex !== index && (other.x !== pos.x || other.y !== pos.y)) nearest = Math.min(nearest, Math.hypot(other.x - pos.x, other.y - pos.y)); });
+    const hitRadius = Math.max(3, Math.min(12, nearest / 2));
+    const target = node(targets, 'circle', { cx: pos.x, cy: pos.y, r: hitRadius, class: 'target', tabindex: 0, 'data-point': String(index), 'aria-label': valueText(data, point) });
+    const enter = () => { target.classList.add('is-hovered'); showReadout(data, point); };
+    const leave = () => target.classList.remove('is-hovered');
+    target.addEventListener('mouseenter', enter); target.addEventListener('mouseleave', leave); target.addEventListener('focus', enter); target.addEventListener('blur', leave);
+  });
+}
+function applyData(input) {
+  try {
+    const data = normalizeData(input);
+    if (!data) return false;
+    currentData = data; draw(data); drawTable(data); readout.textContent = hintText; visualWrap.setAttribute('aria-label', summary(data)); announce(summary(data)); return true;
+  } catch { return false; }
+}
+chart.__uiwChart = { setData: applyData };
+document.querySelectorAll('.theme-button').forEach(button => button.addEventListener('click', () => {
+  document.documentElement.dataset.theme = button.dataset.themeChoice;
+  document.querySelectorAll('.theme-button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}));
+contrast.addEventListener('change', () => { if (contrast.checked) document.documentElement.dataset.contrast = 'high'; else document.documentElement.removeAttribute('data-contrast'); });
+window.addEventListener('message', event => {
+  const message = event.data || {};
+  if (message.type === 'uiw-theme' && typeof message.theme === 'string') document.documentElement.dataset.theme = message.theme;
+  if (message.type === 'uiw-contrast') { if (message.value === 'high' || message.value === true) { document.documentElement.dataset.contrast = 'high'; contrast.checked = true; } else { document.documentElement.removeAttribute('data-contrast'); contrast.checked = false; } }
+  if (message.type === 'uiw-vars' && message.vars && typeof message.vars === 'object') Object.entries(message.vars).forEach(([key, value]) => { if (/^--uiw-[a-z0-9-]+$/.test(key) && (typeof value === 'string' || typeof value === 'number')) document.documentElement.style.setProperty(key, String(value)); });
+  if (message.type === 'uiw-data') applyData(message.data);
+});
+let initialData = null;
+try { initialData = JSON.parse(dataBlock.textContent); } catch {}
+if (!applyData(initialData)) emptyState.hidden = false;
+</script></body></html>

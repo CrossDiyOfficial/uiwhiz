@@ -1,0 +1,18 @@
+/* UIWhiz Easter skin — theme tokens (Pro asset of the Easter pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="easter" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #fdf6ec): --uiw-text #3d2c1e ~= 12.4:1,
+   --uiw-text-muted #6b543f ~= 6.6:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-easter-pink: #f2a7c3;
+  --uiw-easter-lilac: #b8a9e8;
+  --uiw-easter-mint: #a8d5ba;
+  --uiw-easter-butter: #f7d774;
+}
+:root[data-theme="easter"] {
+  --uiw-bg: #fdf6ec; --uiw-surface: #ffffff; --uiw-surface-2: #f7e8d5;
+  --uiw-text: #3d2c1e; --uiw-text-muted: #6b543f; --uiw-border: #e3cdb2;
+  --uiw-accent: #d96c9e; --uiw-accent-2: #7fb069;
+  --uiw-success: #2e7d32; --uiw-error: #c81e1e;
+}

@@ -1,0 +1,192 @@
+<!--
+slug: metaball-ink-reveal
+category: cards-containers
+tier: pro
+series: special-shapes
+shape: P2
+source: original — gooey/metaball is a public technique; form defined in-house per SPECIAL-SHAPES-PROPOSAL (HorizonX Chromatic Black Hole form unverified; name-level reference only)
+license: GPL-3.0
+Parameters: Var | Label | Type | Range/Options | Default
+--uiw-accent | Primary color | color | CSS color | default #0b5fff
+--uiw-accent-2 | Secondary color | color | CSS color | default #7c3aed
+--uiw-radius-lg | Stage corners | range | 12–36px (step 1) | default 20px
+--uiw-duration | Speed preset | select | .2s, .35s, .6s | default .35s
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>metaball-ink-reveal · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font-family:var(--uiw-font)}button{font:inherit;color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.65rem .9rem;cursor:pointer}button:hover{background:var(--uiw-surface-2)}button[aria-pressed="true"]{box-shadow:inset 0 -3px var(--uiw-accent)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}main{min-height:80vh;display:grid;place-items:center;padding:32px 16px}.component{width:min(100%,960px)}.stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);background:var(--uiw-bg);height:460px}.stage-stack{position:absolute;inset:0;overflow:hidden;border-radius:var(--uiw-radius-lg);isolation:isolate}canvas,.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.copy{position:relative;z-index:2;background:var(--uiw-bg);padding:24px;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg)}h1,h2,p{margin:0 0 16px}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.04;letter-spacing:-.04em}p{line-height:1.6}.eyebrow{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}.actions{display:flex;align-items:center;gap:16px;margin-top:20px;position:relative;z-index:3;flex-wrap:wrap}.caption{background:var(--uiw-bg);color:var(--uiw-text);margin:0}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}@media(max-width:600px){main{padding:24px 12px}.stage{height:400px}.copy{padding:20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ink-component{max-width:640px}.scene{position:absolute;inset:0;z-index:0;isolation:isolate;display:flex;align-items:end;padding:24px}.scene[hidden]{display:none}.scene-art{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 75% 15%,var(--uiw-accent-2),transparent 55%),linear-gradient(155deg,var(--uiw-surface-2),var(--uiw-accent))}.scene-b .scene-art{background:radial-gradient(ellipse at 25% 80%,var(--uiw-accent),transparent 55%),linear-gradient(35deg,var(--uiw-bg),var(--uiw-accent-2))}.scene-copy{position:relative;z-index:1;width:100%;background:var(--uiw-bg)}.scene-copy p{margin:0}.seal{z-index:3;opacity:0}.seal{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);border-radius:0}.ink{z-index:4}
+</style></head><body><nav class="toolbar" aria-label="Theme settings"><button type="button" data-theme-choice="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-choice="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-choice="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-choice="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-choice="nord" aria-pressed="false">nord</button><button type="button" data-theme-choice="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-choice="dracula" aria-pressed="false">dracula</button><button type="button" id="contrast" aria-pressed="false">High contrast</button></nav><main><section class="component ink-component" aria-labelledby="heading"><p class="eyebrow">Material transitions / 002</p><h1 id="heading">Between landscapes.</h1><div id="stage" class="stage"><div class="stage-stack"><section class="scene scene-a" id="scene-a" aria-labelledby="title-a"><div id="art-a" class="scene-art" aria-hidden="true"></div><div class="copy scene-copy"><h2 id="title-a">Tidal gardens</h2><p>Soft horizons, slow mornings. A place to let your ideas take root.</p></div></section><section class="scene scene-b" id="scene-b" aria-labelledby="title-b" hidden><div id="art-b" class="scene-art" aria-hidden="true"></div><div class="copy scene-copy"><h2 id="title-b">After the rain</h2><p>A bright interval between storms. Make space for what comes next.</p></div></section><canvas id="cover" class="art seal" aria-hidden="true"></canvas><canvas id="canvas" class="art ink" aria-hidden="true"></canvas></div></div><div class="actions"><button id="switch" type="button">Switch scene</button><p class="caption" id="caption">01 / Tidal gardens</p></div></section>
+</main><p id="live" class="sr" aria-live="polite" aria-atomic="true"></p>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Primary color",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Secondary color",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Stage corners",
+    "type": "range",
+    "min": 12,
+    "max": 36,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Speed preset",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script>
+<script>
+
+const root=document.documentElement, stage=document.getElementById('stage'), live=document.getElementById('live');
+const rm=matchMedia('(prefers-reduced-motion: reduce)'), small=matchMedia('(max-width: 600px)');
+let visible=true, revision=0, announceFrame=0;
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+const themeButtons=[...document.querySelectorAll('[data-theme-choice]')], contrast=document.getElementById('contrast');
+// Keep the current settled selection across viewport interruptions.
+let pendingSpeech=null;
+function cancelSpeech(){cancelAnimationFrame(announceFrame);announceFrame=0;}
+function invalidate(){revision++;cancelSpeech();pendingSpeech=null;}
+function queueSpeech(painted=false){cancelSpeech();if(!pendingSpeech||document.hidden||!visible)return;const ticket=revision;
+ const write=()=>{announceFrame=0;if(ticket===revision&&pendingSpeech&&!document.hidden&&visible){live.textContent=pendingSpeech;pendingSpeech=null;}};
+ announceFrame=requestAnimationFrame(painted?write:()=>{announceFrame=requestAnimationFrame(write);});}
+function announce(text,painted=false){pendingSpeech=text;queueSpeech(painted);}
+function viewport(){cancelSpeech();sync();queueSpeech();}
+const probe=document.createElement("canvas").getContext("2d");let lastA="#0b5fff",lastB="#7c3aed";
+function safeColor(v,last){try{const g=probe.createLinearGradient(0,0,1,0);g.addColorStop(0,v);return v;}catch(e){return last;}}
+function palette(){const s=getComputedStyle(root);const a=safeColor(s.getPropertyValue("--uiw-accent").trim(),lastA),b=safeColor(s.getPropertyValue("--uiw-accent-2").trim(),lastB);if(a)lastA=a;if(b)lastB=b;return {a,b,bg:s.getPropertyValue("--uiw-bg").trim()};}
+function duration(){const s=getComputedStyle(root).getPropertyValue('--uiw-duration').trim();return Math.max(100,Math.min(3000,parseFloat(s)*(s.endsWith('ms')?1:1000)||350));}
+function theme(t){if(!themes.includes(t))return;root.dataset.theme=t;themeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===t)));refresh();}
+function high(value){if(value===true||value==='high')root.dataset.contrast='high';else delete root.dataset.contrast;contrast.setAttribute('aria-pressed',String(root.dataset.contrast==='high'));refresh();}
+themeButtons.forEach(b=>b.addEventListener('click',()=>theme(b.dataset.themeChoice)));
+contrast.addEventListener('click',()=>high(root.dataset.contrast!=='high'));
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')high(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object'){for(const [k,v]of Object.entries(d.vars))if(/^--uiw-[a-z0-9-]+$/.test(k)&&typeof v==='string'&&v.length<160)root.style.setProperty(k,v);refresh();}});
+document.addEventListener('visibilitychange',viewport);
+new IntersectionObserver(entries=>{const record=entries.filter(e=>e.target===stage).at(-1);if(record&&record.isIntersecting!==visible){visible=record.isIntersecting;viewport();}}).observe(stage);
+window.addEventListener('resize',()=>{cancelSpeech();resize();queueSpeech();});
+rm.addEventListener('change',()=>{motion();});small.addEventListener('change',()=>{cancelSpeech();resize();queueSpeech();});
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),cover=document.getElementById('cover'),back=cover.getContext('2d'),panels=[document.getElementById('scene-a'),document.getElementById('scene-b')],artwork=[document.getElementById('art-a'),document.getElementById('art-b')],copies=panels.map(p=>p.querySelector('.scene-copy')),caption=document.getElementById('caption');
+const mask=document.createElement('canvas'),mc=mask.getContext('2d'),stamp=document.createElement('canvas'),sc=stamp.getContext('2d');
+stamp.width=stamp.height=128;
+const soft=sc.createRadialGradient(64,64,0,64,64,64);soft.addColorStop(0,'rgba(0,0,0,1)');soft.addColorStop(.5,'rgba(0,0,0,.7)');soft.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=soft;sc.fillRect(0,0,128,128);
+let scene=0,target=0,copyScene=0,phase='idle',frame=0,last=0,elapsed=0,span=450,run=0,fade=null,needsResize=false,colors=palette();
+const blobs=Array.from({length:12},(_,i)=>({x:40+i%6*112,sy:i<6?530:40+(i-6)*75,sx:i<6?40+i%6*112:680,by:i<6?340:140,fy:i<6?350:110}));
+function stop(){cancelAnimationFrame(frame);frame=0;last=0;}
+function setAccessible(index){panels.forEach((p,i)=>{p.hidden=false;p.style.zIndex=i===index?'1':'0';p.setAttribute('aria-hidden',String(i!==index));});}
+function showCopy(index){copyScene=index;copies.forEach((p,i)=>{p.style.visibility=i===index?'visible':'hidden';p.style.opacity='1';});}
+function swap(){scene=target;copyScene=scene;panels.forEach((p,i)=>{p.hidden=i!==scene;p.removeAttribute('aria-hidden');artwork[i].style.opacity=i===scene?'1':'0';});showCopy(scene);caption.textContent=scene?'02 / After the rain':'01 / Tidal gardens';}
+function seal(value){cover.style.opacity=value?'1':'0';}
+function paintSealed(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-over';ctx.fillStyle=colors.bg;ctx.fillRect(0,0,canvas.width,canvas.height);const ink=ctx.createLinearGradient(0,canvas.height,canvas.width,0);ink.addColorStop(0,colors.a);ink.addColorStop(1,colors.b);ctx.fillStyle=ink;ctx.fillRect(0,0,canvas.width,canvas.height);}
+function paint(u){mc.clearRect(0,0,mask.width,mask.height);const q=u<.55?u/.55:(u-.55)/.45,e=q*q*(3-2*q);
+ for(const b of blobs){const early=u<.55,x=early?b.sx+(b.x-b.sx)*e:b.x,y=early?b.sy+(b.by-b.sy)*e:b.by+(b.fy-b.by)*e,sx=early?.05+1.15*e:1.2+2.8*e,sy=early?.1+2.3*e:2.4+1.6*e;
+ const rx=44*sx*1.5*mask.width/640,ry=44*sy*1.5*mask.height/460;mc.drawImage(stamp,x*mask.width/640-rx,y*mask.height/460-ry,rx*2,ry*2);}
+ // Threshold the composited union, rather than each stamp: overlapping soft
+ // shoulders create connected bridges. Readback is bounded to 320 x 230.
+ const image=mc.getImageData(0,0,mask.width,mask.height);for(let i=3;i<image.data.length;i+=4)image.data[i]=Math.max(0,Math.min(255,(image.data[i]-90)*8));mc.putImageData(image,0,0);
+ ctx.clearRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-over';ctx.drawImage(mask,0,0);ctx.globalCompositeOperation='source-in';const ink=ctx.createLinearGradient(0,canvas.height,canvas.width,0);ink.addColorStop(0,colors.a);ink.addColorStop(1,colors.b);ctx.fillStyle=ink;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-over';
+}
+function finish(painted=false){stop();swap();seal(false);ctx.clearRect(0,0,canvas.width,canvas.height);phase='idle';announce(scene?'After the rain revealed':'Tidal gardens revealed',painted);}
+function tick(now){frame=0;if(document.hidden||!visible)return;const dt=last?Math.min(40,now-last):0;last=now;
+ if(phase==='rise'){elapsed+=dt;if(elapsed>=span){paintSealed();seal(true);phase='cover';}else paint(elapsed/span);}
+ else if(phase==='seal'){phase='cover';}
+ else if(phase==='cover'){swap();phase='swapped';}
+ else if(phase==='swapped'){paint(1);seal(false);phase='recede';elapsed=0;}
+ else if(phase==='recede'){elapsed+=dt;paint(1-Math.min(1,elapsed/span));if(elapsed>=span){finish(true);return;}}
+ if(phase!=='idle')frame=requestAnimationFrame(tick);
+}
+function cancelFade(){if(!fade)return;const old=fade;const values=artwork.map(p=>Number(getComputedStyle(p).opacity));fade=null;old.forEach(a=>a.cancel());artwork.forEach((p,i)=>p.style.opacity=Number.isFinite(values[i])?String(values[i]):(i===scene?'1':'0'));}
+function startFade(){if(fade||document.hidden||!visible)return;const ticket=run;setAccessible(target);showCopy(target);const durationMs=120;
+ const pair=artwork.map((p,i)=>{const start=Number(getComputedStyle(p).opacity);return p.animate([{opacity:Number.isFinite(start)?start:(i===scene?'1':'0')},{opacity:i===target?'1':'0'}],{duration:durationMs,fill:'forwards'});});fade=pair;
+ Promise.all(pair.map(a=>a.finished)).then(()=>{if(fade!==pair)return;fade=null;pair.forEach(a=>a.cancel());artwork.forEach((p,i)=>p.style.opacity=i===target?'1':'0');if(ticket===run){scene=target;copyScene=target;panels.forEach((p,i)=>{p.hidden=i!==target;});showCopy(target);finish();}}).catch(()=>{});
+}
+function transition(){invalidate();run++;stop();const hadFade=phase==='fade';cancelFade();target=1-target;span=duration()*450/350;elapsed=0;
+ // A new run starts from the currently exposed scene; never swap on resize.
+seal(false);ctx.clearRect(0,0,canvas.width,canvas.height);if(rm.matches){if(!hadFade)artwork.forEach((p,i)=>p.style.opacity=i===scene?'1':'0');setAccessible(target);showCopy(target);}else{panels.forEach((p,i)=>{p.hidden=i!==scene;p.setAttribute('aria-hidden',String(i!==scene));});}phase=rm.matches?'fade':'rise';sync();}
+function sync(){if(document.hidden||!visible){stop();if(phase==='cover')phase='seal';if(fade)fade.forEach(a=>a.pause());return;}if(needsResize){resize();return;}if(phase==='fade'){if(fade)fade.forEach(a=>{if(a.playState==='paused')a.play();});else startFade();}else if(phase!=='idle'&&!frame)frame=requestAnimationFrame(tick);}
+function resize(){stop();if(document.hidden||!visible){needsResize=true;sync();return;}needsResize=false;const r=stage.getBoundingClientRect();canvas.width=mask.width=Math.max(1,Math.min(320,Math.round(r.width)));canvas.height=mask.height=Math.max(1,Math.min(230,Math.round(r.height)));cover.width=cover.height=1;back.fillStyle='black';back.fillRect(0,0,1,1);back.fillStyle=colors.bg;back.fillRect(0,0,1,1);
+ if(phase==='rise')paint(Math.min(1,elapsed/span));else if(phase==='cover'||phase==='seal'||phase==='swapped'){paintSealed();phase='seal';seal(true);}else if(phase==='recede')paint(1-Math.min(1,elapsed/span));sync();}
+function refresh(){colors=palette();if(phase!=='idle')resize();}
+function motion(){if(phase==='idle')return;run++;stop();const hadFade=phase==='fade';cancelFade();if(!hadFade)artwork.forEach((p,i)=>p.style.opacity=i===scene?'1':'0');seal(false);ctx.clearRect(0,0,canvas.width,canvas.height);phase='fade';setAccessible(target);showCopy(target);sync();}
+document.getElementById('switch').addEventListener('click',transition);
+resize();
+
+</script></body></html>

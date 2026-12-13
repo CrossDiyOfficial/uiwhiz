@@ -1,0 +1,17 @@
+/* UIWhiz Valentine’s Day skin — theme tokens (Pro asset of the Valentine’s Day pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="valentines" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #2a0f1e): --uiw-text #fdeef4 ~= 15.8:1,
+   --uiw-text-muted #e3b7c8 ~= 10.0:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-valentines-rose: #ff5c8a;
+  --uiw-valentines-blush: #ffb3c8;
+  --uiw-valentines-wine: #a4133c;
+}
+:root[data-theme="valentines"] {
+  --uiw-bg: #2a0f1e; --uiw-surface: #3d1629; --uiw-surface-2: #521e36;
+  --uiw-text: #fdeef4; --uiw-text-muted: #e3b7c8; --uiw-border: #6e2f4a;
+  --uiw-accent: #ff5c8a; --uiw-accent-2: #ffb3c8;
+  --uiw-success: #6fe3a5; --uiw-error: #ff8589;
+}

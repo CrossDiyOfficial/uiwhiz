@@ -1,0 +1,17 @@
+/* UIWhiz Independence Day (US) skin — theme tokens (Pro asset of the Independence Day (US) pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="independence-day" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0a1430): --uiw-text #f7f4ec ~= 16.5:1,
+   --uiw-text-muted #c6c9d9 ~= 11.0:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-independenceday-red: #e5484d;
+  --uiw-independenceday-white: #ffffff;
+  --uiw-independenceday-blue: #6cb2ff;
+}
+:root[data-theme="independence-day"] {
+  --uiw-bg: #0a1430; --uiw-surface: #121f42; --uiw-surface-2: #1b2c58;
+  --uiw-text: #f7f4ec; --uiw-text-muted: #c6c9d9; --uiw-border: #2f3f6e;
+  --uiw-accent: #e5484d; --uiw-accent-2: #6cb2ff;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

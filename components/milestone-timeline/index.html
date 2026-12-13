@@ -1,0 +1,351 @@
+<!--
+slug: milestone-timeline
+category: charts-diagrams
+tier: pro
+series: charts-diagrams
+source: original — in-house implementation per COMPONENTS-CHARTS-SPEC (editorial chart style; no third-party code)
+license: GPL-3.0
+--uiw-accent | Done/current color | color | theme color | default theme
+--uiw-accent-2 | Current marker color | color | theme color | default theme
+--uiw-radius | Node radius | range | 4..10 step 1 (px) | default 6px
+--uiw-duration | Entrance duration | select | .2s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>milestone-timeline · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+:root { --uiw-radius: 6px; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); }
+button { min-height: 42px; padding: 8px 11px; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); background: var(--uiw-surface); color: var(--uiw-text); font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+.toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--uiw-border); background: var(--uiw-bg); }
+.toolbar button { font-size: 12px; }
+.toolbar button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+.toolbar label { display: inline-flex; min-height: 42px; align-items: center; gap: 7px; padding: 0 8px; font-size: 12px; }
+main { width: min(100% - 32px, 1080px); margin: 38px auto 64px; }
+.eyebrow { margin: 0; color: var(--uiw-text-muted); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+h1 { margin: 9px 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; }
+.intro { max-width: 680px; color: var(--uiw-text-muted); line-height: 1.55; }
+.timeline-frame { margin: 28px 0 0; overflow: hidden; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); background: var(--uiw-surface); }
+.timeline-visual { padding: 22px 18px; color: var(--uiw-text); }
+.timeline-viewport { position: relative; overflow-x: auto; overflow-y: hidden; }
+.milestones { position: relative; min-height: 74px; margin: 0; padding: 0; list-style: none; }
+.milestones.is-horizontal { display: flex; width: max(100%, calc(var(--item-count) * 176px)); }
+.milestones.is-horizontal .milestone { flex: 1 1 0; min-width: 176px; padding: 48px 12px 8px; text-align: center; }
+.milestones.is-vertical { display: block; min-width: 0; padding: 0 0 0 48px; }
+.milestones.is-vertical .milestone { min-height: 96px; padding: 0 8px 24px 0; }
+.milestone { position: relative; z-index: 1; }
+.axis { position: absolute; z-index: 0; top: 0; left: 0; display: block; overflow: visible; pointer-events: none; }
+.axis line { fill: none; stroke: var(--uiw-border); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: axis-grow var(--uiw-duration) var(--uiw-easing) forwards; }
+.axis.is-horizontal { width: 100%; height: 30px; }
+.axis.is-vertical { width: 68px; }
+.marker { position: absolute; z-index: 2; display: block; width: calc(var(--uiw-radius) * 2 + 6px); height: calc(var(--uiw-radius) * 2 + 6px); overflow: visible; pointer-events: none; }
+.marker circle { fill: var(--uiw-surface); stroke: var(--uiw-border); stroke-width: 3; }
+.is-horizontal .marker { top: calc(12px - var(--uiw-radius)); left: 50%; transform: translateX(-50%); }
+.is-vertical .marker { top: calc(11px - var(--uiw-radius)); left: calc(-17px - var(--uiw-radius)); }
+.state-done .marker circle { fill: var(--uiw-accent); stroke: var(--uiw-accent); }
+.state-done .marker path { fill: none; stroke: var(--uiw-bg); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.state-current .marker circle { fill: none; stroke: var(--uiw-accent-2); }
+.state-current .marker circle:first-child { stroke-width: 2.5; }
+.state-current .marker circle:last-child { stroke-width: 2; }
+.milestone-date { display: block; margin: 0 0 7px; color: var(--uiw-text-muted); font-size: 12px; }
+.milestone-title { margin: 0; color: var(--uiw-text); font-size: 16px; line-height: 1.3; }
+.milestone-body { margin: 7px 0 0; color: var(--uiw-text-muted); font-size: 13px; line-height: 1.45; }
+.empty-state { margin: 16px; color: var(--uiw-text-muted); text-align: center; }
+.uiw-data-table, .live-region { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@keyframes axis-grow { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+  .axis line { stroke-dashoffset: 0; animation: none; }
+}
+</style></head><body>
+<nav class="toolbar" aria-label="Demo controls">
+  <button type="button" data-theme="native-auto" aria-pressed="true">Native</button><button type="button" data-theme="glass-tinted" aria-pressed="false">Glass tinted</button><button type="button" data-theme="monochrome-pro" aria-pressed="false">Monochrome</button><button type="button" data-theme="catppuccin" aria-pressed="false">Catppuccin</button><button type="button" data-theme="nord" aria-pressed="false">Nord</button><button type="button" data-theme="gruvbox" aria-pressed="false">Gruvbox</button><button type="button" data-theme="dracula" aria-pressed="false">Dracula</button>
+  <label><input id="contrast-toggle" type="checkbox"> High contrast</label>
+  <button id="orientation-toggle" type="button" aria-label="Switch timeline orientation" aria-pressed="false">Switch to vertical</button>
+</nav>
+<main><p class="eyebrow">Release milestones</p><h1>A roadmap in moments.</h1><p class="intro">A read-only view of shipped and upcoming milestones. The current marker is supplied by the data, not a step control.</p>
+  <figure class="timeline-frame" id="timeline" data-uiw-chart>
+    <div class="timeline-visual" role="img" aria-label="Timeline, 3 milestones, current: Launch, Dec 2026"><div class="timeline-viewport" tabindex="-1"><ol class="milestones" id="milestones"></ol></div></div>
+    <table class="uiw-data-table"><caption>Milestone data</caption><thead><tr><th>Date</th><th>Milestone</th><th>Details</th><th>State</th></tr></thead><tbody></tbody></table>
+  </figure>
+</main>
+<div class="live-region" id="live" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="uiw-params">[{"var":"--uiw-accent","label":"Done/current color","type":"color","default":"theme"},{"var":"--uiw-accent-2","label":"Current marker color","type":"color","default":"theme"},{"var":"--uiw-radius","label":"Node radius","type":"range","min":4,"max":10,"step":1,"default":"6px"},{"var":"--uiw-duration","label":"Entrance duration","type":"select","options":[".2s",".35s",".6s"],"default":".35s"}]</script>
+<script type="application/json" id="uiw-data">{
+  "orientation": "horizontal",
+  "items": [
+    { "date": "2026-09", "title": "Beta", "body": "Invite-only", "state": "done" },
+    { "date": "2026-12", "title": "Launch", "body": "Public release", "state": "current" },
+    { "date": "2027-03", "title": "v2", "state": "todo" }
+  ]
+}</script>
+<script>
+const CAPS = { maxItems: 10, maxCurrent: 1, svgBudget: 140 };
+const root = document.querySelector('#timeline');
+const visual = root.querySelector('.timeline-visual');
+const viewport = root.querySelector('.timeline-viewport');
+const milestones = root.querySelector('#milestones');
+const table = root.querySelector('.uiw-data-table');
+const tableHead = table.querySelector('thead');
+const tableBody = table.querySelector('tbody');
+const live = document.querySelector('#live');
+const dataBlock = document.querySelector('#uiw-data');
+const orientationToggle = document.querySelector('#orientation-toggle');
+const contrastToggle = document.querySelector('#contrast-toggle');
+const themeButtons = [...document.querySelectorAll('button[data-theme]')];
+const themeNames = ['native-auto', 'glass-tinted', 'monochrome-pro', 'catppuccin', 'nord', 'gruvbox', 'dracula'];
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+let currentData = null;
+let version = 0;
+
+function formatDate(value) {
+  const match = /^(\d{4})-(\d{2})$/.exec(value);
+  return match && Number(match[2]) >= 1 && Number(match[2]) <= 12 ? `${months[Number(match[2]) - 1]} ${match[1]}` : value;
+}
+
+function normalize(input, extraCurrent = 0) {
+  if (!input || typeof input !== 'object' || !['horizontal', 'vertical'].includes(input.orientation) || !Array.isArray(input.items) || input.items.length > CAPS.maxItems) return null;
+  let seenCurrent = 0;
+  extraCurrent = Number.isInteger(extraCurrent) && extraCurrent > 0 ? extraCurrent : 0;
+  const items = [];
+  for (const item of input.items) {
+    if (!item || typeof item !== 'object' || !('state' in item) || typeof item.date !== 'string' || typeof item.title !== 'string' || (item.body !== undefined && typeof item.body !== 'string')) return null;
+    let state = ['done', 'current', 'todo'].includes(item.state) ? item.state : 'todo';
+    if (state === 'current') {
+      seenCurrent += 1;
+      if (seenCurrent > CAPS.maxCurrent) { state = 'todo'; extraCurrent += 1; }
+    }
+    items.push({ date: item.date, title: item.title, body: item.body, state });
+  }
+  const estimatedNodes = 14 + items.reduce((total, item) => total + 10 + (item.body === undefined ? 0 : 1) + (['done', 'current'].includes(item.state) ? 1 : 0), 0);
+  if (estimatedNodes > CAPS.svgBudget) return null;
+  return { orientation: input.orientation, items, extraCurrent };
+}
+
+function makeAxis(orientation, count) {
+  const holder = document.createElement('div');
+  holder.innerHTML = '<svg class="axis"><line></line></svg>';
+  const svg = holder.firstElementChild;
+  const line = svg.firstElementChild;
+  svg.setAttribute('class', `axis is-${orientation}`);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.style.pointerEvents = 'none';
+  line.setAttribute('pathLength', '1');
+  if (orientation === 'horizontal') {
+    svg.setAttribute('viewBox', '0 0 100 30');
+    svg.style.width = `max(100%, ${count * 176}px)`;
+    line.setAttribute('x1', String(50 / count));
+    line.setAttribute('x2', String(100 - 50 / count));
+    line.setAttribute('y1', '15');
+    line.setAttribute('y2', '15');
+  } else {
+    const end = 14 + (count - 1) * 96;
+    const height = Math.max(28, end);
+    svg.setAttribute('viewBox', `0 0 68 ${height}`);
+    svg.style.height = `${height}px`;
+    line.setAttribute('x1', '34');
+    line.setAttribute('x2', '34');
+    line.setAttribute('y1', '14');
+    line.setAttribute('y2', String(end));
+  }
+  svg.append(line);
+  return svg;
+}
+
+function summary(data) {
+  if (!data.items.length) return 'Timeline, no milestones';
+  const current = data.items.find(item => item.state === 'current');
+  const countLabel = data.items.length === 1 ? '1 milestone' : `${data.items.length} milestones`;
+  const currentLabel = current ? `, current: ${current.title}, ${formatDate(current.date)}` : ', no current milestone';
+  const extraNote = data.extraCurrent ? '; additional current markers shown as upcoming' : '';
+  return `Timeline, ${countLabel}${currentLabel}${extraNote}`;
+}
+
+function render(data) {
+  const orientation = data.orientation === 'horizontal' && window.innerWidth < 560 ? 'vertical' : data.orientation;
+  visual.setAttribute('aria-label', summary(data));
+  visual.replaceChildren(viewport);
+  milestones.className = `milestones is-${orientation}`;
+  milestones.style.setProperty('--item-count', String(Math.max(1, data.items.length)));
+  milestones.replaceChildren();
+  viewport.replaceChildren();
+  if (!data.items.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = 'No data';
+    viewport.append(empty);
+  } else {
+    viewport.append(milestones);
+    const axis = makeAxis(orientation, data.items.length);
+    viewport.prepend(axis);
+    for (const item of data.items) {
+      const node = document.createElement('li');
+      node.className = `milestone state-${item.state}`;
+      const markerHolder = document.createElement('div');
+      markerHolder.innerHTML = '<svg class="marker" viewBox="0 0 28 28"></svg>';
+      const marker = markerHolder.firstElementChild;
+      marker.setAttribute('aria-hidden', 'true');
+      if (item.state === 'done') marker.innerHTML = '<circle cx="14" cy="14" r="11"></circle><path d="m8 14 4 4 8-9"></path>';
+      else if (item.state === 'current') marker.innerHTML = '<circle cx="14" cy="14" r="10"></circle><circle cx="14" cy="14" r="6"></circle>';
+      else marker.innerHTML = '<circle cx="14" cy="14" r="10"></circle>';
+      const date = document.createElement('time');
+      date.className = 'milestone-date';
+      date.textContent = formatDate(item.date);
+      const title = document.createElement('h2');
+      title.className = 'milestone-title';
+      title.textContent = item.title;
+      node.append(marker, date, title);
+      if (item.body !== undefined) {
+        const body = document.createElement('p');
+        body.className = 'milestone-body';
+        body.textContent = item.body;
+        node.append(body);
+      }
+      milestones.append(node);
+    }
+  }
+  tableBody.replaceChildren();
+  for (const item of data.items) {
+    const row = document.createElement('tr');
+    for (const text of [item.date, item.title, item.body || '', item.state]) {
+      const cell = document.createElement('td');
+      cell.textContent = text;
+      row.append(cell);
+    }
+    tableBody.append(row);
+  }
+  orientationToggle.textContent = data.orientation === 'horizontal' ? 'Switch to vertical' : 'Switch to horizontal';
+  orientationToggle.setAttribute('aria-pressed', String(data.orientation === 'vertical'));
+}
+
+function announcementDelay() {
+  let duration = '';
+  try { duration = window.getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim(); } catch {}
+  const parsed = /^(\d*\.?\d+)(ms|s)$/.exec(duration);
+  return parsed ? Number(parsed[1]) * (parsed[2] === 's' ? 1000 : 1) : 350;
+}
+
+function announce(versionAtSchedule, text) {
+  let reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch {}
+  window.setTimeout(() => {
+    if (versionAtSchedule !== version) return;
+    window.requestAnimationFrame(() => {
+      if (versionAtSchedule === version) live.textContent = text;
+    });
+  }, reduced ? 0 : announcementDelay());
+}
+
+function applyData(input, shouldAnnounce = true, extraCurrent = 0) {
+  try {
+    const next = normalize(input, extraCurrent);
+    if (!next) return false;
+    version += 1;
+    currentData = next;
+    render(next);
+    if (shouldAnnounce) announce(version, summary(next));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+root.__uiwChart = { setData: input => applyData(input) };
+orientationToggle.addEventListener('click', () => {
+  if (currentData) applyData({ ...currentData, orientation: currentData.orientation === 'horizontal' ? 'vertical' : 'horizontal' }, false, currentData.extraCurrent);
+});
+window.addEventListener('resize', () => { if (currentData) applyData(currentData, false, currentData.extraCurrent); });
+themeButtons.forEach(button => button.addEventListener('click', () => {
+  document.documentElement.dataset.theme = button.dataset.theme;
+  themeButtons.forEach(candidate => candidate.setAttribute('aria-pressed', String(candidate === button)));
+}));
+contrastToggle.addEventListener('change', () => {
+  if (contrastToggle.checked) document.documentElement.dataset.contrast = 'high';
+  else document.documentElement.removeAttribute('data-contrast');
+});
+window.addEventListener('message', event => {
+  const message = event.data;
+  if (!message || typeof message !== 'object') return;
+  if (message.type === 'uiw-theme' && themeNames.includes(message.theme)) {
+    document.documentElement.dataset.theme = message.theme;
+    themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === message.theme)));
+  }
+  if (message.type === 'uiw-contrast') {
+    const enabled = message.value === 'high' || message.value === true;
+    if (enabled) document.documentElement.dataset.contrast = 'high';
+    else document.documentElement.removeAttribute('data-contrast');
+    contrastToggle.checked = enabled;
+  }
+  if (message.type === 'uiw-vars' && message.vars && typeof message.vars === 'object') Object.entries(message.vars).forEach(([key, value]) => {
+    if (/^--uiw-[a-z0-9-]+$/.test(key) && (typeof value === 'string' || typeof value === 'number')) document.documentElement.style.setProperty(key, String(value));
+  });
+  if (message.type === 'uiw-data') applyData(message.data);
+});
+let initialData = null;
+try { initialData = JSON.parse(dataBlock.textContent); } catch {}
+applyData(initialData, false);
+</script></body></html>

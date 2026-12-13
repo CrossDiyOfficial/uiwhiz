@@ -1,0 +1,17 @@
+/* UIWhiz Three Kings Day skin — theme tokens (Pro asset of the Three Kings Day pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="three-kings" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0b1030): --uiw-text #f7f2df ~= 16.6:1,
+   --uiw-text-muted #cdc49e ~= 10.6:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-threekings-gold: #f2c14e;
+  --uiw-threekings-royal: #9b5de5;
+  --uiw-threekings-star: #fff3b0;
+}
+:root[data-theme="three-kings"] {
+  --uiw-bg: #0b1030; --uiw-surface: #141b42; --uiw-surface-2: #1e2858;
+  --uiw-text: #f7f2df; --uiw-text-muted: #cdc49e; --uiw-border: #323c74;
+  --uiw-accent: #f2c14e; --uiw-accent-2: #9b5de5;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

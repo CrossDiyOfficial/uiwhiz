@@ -1,0 +1,17 @@
+/* UIWhiz China National Day skin — theme tokens (Pro asset of the China National Day pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="china-national-day" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #330d0d): --uiw-text #fdf6dd ~= 16.1:1,
+   --uiw-text-muted #ecc9a3 ~= 11.2:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-chinanationalday-red: #e63329;
+  --uiw-chinanationalday-gold: #f2c14e;
+  --uiw-chinanationalday-star: #ffd94d;
+}
+:root[data-theme="china-national-day"] {
+  --uiw-bg: #330d0d; --uiw-surface: #471212; --uiw-surface-2: #5f1a1a;
+  --uiw-text: #fdf6dd; --uiw-text-muted: #ecc9a3; --uiw-border: #7d2a24;
+  --uiw-accent: #e63329; --uiw-accent-2: #f2c14e;
+  --uiw-success: #7dd956; --uiw-error: #ff9d8a;
+}

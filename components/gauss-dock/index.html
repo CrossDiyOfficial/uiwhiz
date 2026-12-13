@@ -1,0 +1,173 @@
+<!--
+slug: gauss-dock
+category: mobile-interactions
+tier: pro
+series: mobile-interactions
+source: original — in-house implementation per BRIEF-MOBILE; no third-party code
+license: GPL-3.0
+Parameters: see uiw-params JSON below.
+  --uiw-accent: color, default #0b5fff — Accent color
+  --uiw-radius: range 0..20 step 1 (px), default 12px — Corner radius
+  --uiw-duration: select .2s | .35s | .6s, default .35s — Motion duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gauss Dock · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--uiw-bg); color: var(--uiw-text); font: 16px/1.6 var(--uiw-font); }
+:root { --uiw-spring: cubic-bezier(.34, 1.4, .44, 1); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--uiw-border); }
+button, input { font: inherit; }
+button { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: .5rem .8rem; }
+button:hover { border-color: var(--uiw-accent); }
+button[aria-pressed="true"] { background: var(--uiw-accent); color: var(--uiw-bg); box-shadow: inset 0 0 0 2px var(--uiw-accent-2); }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+main { padding: 2rem 1rem 3rem; display: grid; place-items: center; }
+.demo { width: min(100%, 680px); }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.2; }
+.eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.dock-wrap { display: grid; place-items: center; min-height: 170px; padding: 2rem 0 1rem; background: var(--uiw-surface-2); border-radius: var(--uiw-radius-lg); }
+.dock { display: flex; align-items: flex-end; gap: .5rem; touch-action: pan-y; padding: .6rem .9rem; border: 1px solid var(--uiw-border); background: var(--uiw-surface); border-radius: calc(var(--uiw-radius) + 8px); box-shadow: var(--uiw-shadow); }
+.dock button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 12px; background: var(--uiw-surface-2); border: 1px solid var(--uiw-border); color: var(--uiw-accent); transform-origin: bottom center; transition: transform calc(var(--uiw-duration) * 0.35) linear; will-change: transform; }
+.dock button svg { width: 24px; height: 24px; }
+.dock button:focus-visible { outline-offset: 1px; }
+.dock-note { color: var(--uiw-text-muted); font-size: .9rem; margin-top: .75rem; }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" data-theme-button="christmas" aria-pressed="false">christmas</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo"><span class="eyebrow">Mobile Interactions · 97 · Pro</span><h1>Gauss dock</h1><p>A bottom dock whose icons magnify on a Gaussian bell curve as the pointer approaches — macOS-Dock-style physics, driven by distance.</p>
+<div class="dock-wrap"><div class="dock" id="dock" role="toolbar" aria-label="App dock"><button type="button" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button><button type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button><button type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button><button type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></button><button type="button" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg></button></div></div>
+<p class="dock-note">Move the pointer across the dock, or Tab to an icon — nearby icons lift and grow on a bell curve.</p></div></main>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "Accent color", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-radius", "label": "Corner radius", "type": "range", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 12}, {"var": "--uiw-duration", "label": "Motion duration", "type": "select", "options": [".2s", ".35s", ".6s"], "default": ".35s"}]</script>
+<script>
+const dockEl = document.getElementById('dock');
+const dockBtns = Array.from(dockEl.querySelectorAll('button'));
+const GAUSS_SIGMA = 60;
+function gauss(x) { return Math.exp(-(x * x) / (2 * GAUSS_SIGMA * GAUSS_SIGMA)); }
+function dockMagnify(clientX) {
+  dockBtns.forEach(b => {
+    const r = b.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const s = 1 + 0.6 * gauss(clientX - cx);
+    b.style.transform = 'translateY(' + (-(s - 1) * 30).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+  });
+}
+dockEl.addEventListener('pointermove', e => dockMagnify(e.clientX));
+dockEl.addEventListener('pointerleave', () => dockBtns.forEach(b => { if (document.activeElement !== b) b.style.transform = ''; }));
+dockBtns.forEach((b, i) => { b.tabIndex = i === 0 ? 0 : -1; });
+dockEl.addEventListener('focusin', (e) => { dockBtns.forEach(b => { b.tabIndex = (b === e.target) ? 0 : -1; }); });
+dockEl.addEventListener('keydown', (e) => {
+  const i = dockBtns.indexOf(document.activeElement);
+  if (i < 0) return;
+  let next = -1;
+  if (e.key === 'ArrowRight') next = (i + 1) % dockBtns.length;
+  if (e.key === 'ArrowLeft') next = (i - 1 + dockBtns.length) % dockBtns.length;
+  if (e.key === 'Home') next = 0;
+  if (e.key === 'End') next = dockBtns.length - 1;
+  if (next >= 0) { e.preventDefault(); dockBtns[next].focus(); }
+});
+dockBtns.forEach(b => {
+  b.addEventListener('focus', () => { b.style.transform = 'translateY(-18px) scale(1.5)'; });
+  b.addEventListener('blur', () => { b.style.transform = ''; });
+});
+</script>
+<script>
+const root = document.documentElement;
+const themes = ['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula','christmas'];
+function setTheme(theme) {
+  if (!themes.includes(theme)) return;
+  root.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-button]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeButton === theme)));
+}
+function setContrast(value) {
+  const high = value === true || value === 'high';
+  if (high) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.getElementById('contrast').setAttribute('aria-pressed', String(high));
+}
+document.querySelectorAll('[data-theme-button]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click', () => setContrast(root.dataset.contrast !== 'high'));
+window.addEventListener('message', ({data}) => {
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'uiw-theme') setTheme(data.theme);
+  if (data.type === 'uiw-contrast') setContrast(data.value);
+  if (data.type === 'uiw-vars' && data.vars && typeof data.vars === 'object') {
+    Object.entries(data.vars).forEach(([name, value]) => {
+      if (/^--uiw-[a-z0-9-]+$/.test(name) && (typeof value === 'string' || typeof value === 'number')) root.style.setProperty(name, String(value));
+    });
+  }
+  if (data.type === 'uiw-data' && typeof window.__uiwApplyData === 'function') window.__uiwApplyData(data.data);
+});
+</script>
+</body></html>

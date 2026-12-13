@@ -1,0 +1,17 @@
+/* UIWhiz Dragon Boat Festival skin — theme tokens (Pro asset of the Dragon Boat Festival pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="dragon-boat" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0b2622): --uiw-text #eef7ee ~= 14.6:1,
+   --uiw-text-muted #b9d6c5 ~= 10.3:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-dragonboat-teal: #2a9d8f;
+  --uiw-dragonboat-leaf: #57b25e;
+  --uiw-dragonboat-red: #e5484d;
+}
+:root[data-theme="dragon-boat"] {
+  --uiw-bg: #0b2622; --uiw-surface: #123832; --uiw-surface-2: #1a4a41;
+  --uiw-text: #eef7ee; --uiw-text-muted: #b9d6c5; --uiw-border: #276355;
+  --uiw-accent: #57b25e; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

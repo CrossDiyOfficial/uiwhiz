@@ -1,0 +1,190 @@
+<!--
+slug: orbit-ring-deck
+category: cards-containers
+tier: pro
+series: special-shapes
+shape: S1
+source: original — orbit-ring presentation pattern (public carousel form); dynamics and styling in-house
+license: GPL-3.0
+--uiw-accent | Accent | color | CSS color | default #0b5fff
+--uiw-radius-lg | Card rounding | range | 12–36px | default 20px
+--uiw-blur | Glass sheen | range | 0–24px | default 16px
+--uiw-duration | Motion preset | select | .18s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>orbit-ring-deck · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); }
+button { font: inherit; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: 10px 14px; cursor: pointer; min-height: 44px; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+.toolbar { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; background: var(--uiw-bg); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: 12px; }
+.toolbar button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+.toolbar label { display: flex; align-items: center; gap: 6px; padding: 8px; }
+main { width: min(100% - 32px, 1000px); margin: 48px auto; }
+h1 { font-size: clamp(2rem,5vw,3.6rem); letter-spacing: -.045em; margin: 12px 0; }
+p { line-height: 1.6; }
+.eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.controls { display: flex; gap: 16px; justify-content: center; position: relative; z-index: 5; margin: 24px 0; }
+.readout { background: var(--uiw-surface); color: var(--uiw-text); padding: 12px 16px; border-radius: var(--uiw-radius); text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.orbit { position: relative; }
+.viewport { height: 370px; perspective: 1000px; touch-action: pan-y; position: relative; }
+.ring { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+.card { position: absolute; width: 160px; height: 210px; left: -80px; top: -105px; border-radius: var(--uiw-radius-lg); padding: 12px; background: color-mix(in srgb, var(--uiw-surface) 52%, transparent); backdrop-filter: blur(var(--uiw-blur)); border: 1px solid var(--uiw-accent); box-shadow: var(--uiw-shadow); backface-visibility: hidden; }
+.card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--uiw-surface); opacity: var(--card-dim, 0); pointer-events: none; }
+.card[aria-hidden="true"] { pointer-events: none; }
+.card span { position: relative; z-index: 1; display: block; background: var(--uiw-surface); padding: 12px 4px; border-radius: var(--uiw-radius-lg); }
+.card b { display: block; font-size: 28px; margin-bottom: 36px; }
+.glass-backdrop { position: absolute; inset: 30px 0; pointer-events: none; background: repeating-linear-gradient(135deg,var(--uiw-surface-2) 0 18px,var(--uiw-accent) 19px 20px, var(--uiw-bg) 21px 40px); border-radius: var(--uiw-radius-lg); }
+@media (max-width:600px) { .viewport { perspective: 700px; } }
+@media (prefers-reduced-transparency: reduce) { .card { background: var(--uiw-surface); backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .viewport { touch-action: pan-x pan-y; height: 260px; overflow-x: auto; scroll-snap-type: x mandatory; } .ring { position: relative; inset: auto; display: flex; gap: 16px; padding: 24px max(24px,calc((100vw - 160px)/2)); transform: none !important; width: max-content; } .card { position: relative; inset: auto; transform: none !important; opacity: 1 !important; flex: 0 0 160px; scroll-snap-align: center; } }
+</style></head><body>
+<div class="toolbar" role="group" aria-label="Theme"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox">High contrast</label></div>
+<main><div class="eyebrow">Collection / 08 objects</div><h1>Around the next idea.</h1><p>Drag or scroll to explore. Open the front card, or use the arrow keys.</p><section class="orbit" role="group" aria-roledescription="carousel" aria-label="Design collection" tabindex="0"><div class="viewport"><div class="glass-backdrop" aria-hidden="true"></div><div class="ring"></div></div><div class="controls"><button id="prev">Previous</button><button id="next">Next</button></div></section><p class="readout" id="note">01 / Atlas</p></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "Accent", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-radius-lg", "label": "Card rounding", "type": "range", "min": 12, "max": 36, "step": 1, "unit": "px", "default": "20px"}, {"var": "--uiw-blur", "label": "Glass sheen", "type": "range", "min": 0, "max": 24, "step": 1, "unit": "px", "default": "16px"}, {"var": "--uiw-duration", "label": "Motion preset", "type": "select", "options": [".18s", ".35s", ".6s"], "default": ".35s"}]</script>
+<script>
+const root = document.documentElement;
+const main = document.querySelector('main');
+const live = document.getElementById('live');
+const rm = matchMedia('(prefers-reduced-motion: reduce)');
+const rt = matchMedia('(prefers-reduced-transparency: reduce)');
+const themeButtons = [...document.querySelectorAll('[data-set-theme]')];
+const contrast = document.getElementById('contrast');
+let version = 0;
+function invalidate() { version++; }
+function announce(text) {
+ const token = ++version;
+ function settle() {
+  if (token !== version) return;
+  const pending = main.getAnimations({subtree:true}).some(a => ['running','paused'].includes(a.playState) && a.effect.getTiming().iterations !== Infinity);
+  if (pending) { requestAnimationFrame(settle); return; }
+  requestAnimationFrame(() => { if (token === version) live.textContent = text; });
+ }
+ requestAnimationFrame(settle);
+}
+function duration() { const v = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return Math.max(1,parseFloat(v) * (v.endsWith('ms') ? 1 : 1000) || 350); }
+function theme(value) {
+ if (!themeButtons.some(b => b.dataset.setTheme === value)) return;
+ root.dataset.theme = value;
+ themeButtons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.setTheme === value)));
+}
+function high(value) { if (value === true || value === 'high') root.dataset.contrast = 'high'; else delete root.dataset.contrast; contrast.checked = root.dataset.contrast === 'high'; }
+themeButtons.forEach(b => b.addEventListener('click',() => theme(b.dataset.setTheme)));
+contrast.addEventListener('change',() => high(contrast.checked));
+window.addEventListener('message',e => {
+ const d = e.data; if (!d || typeof d !== 'object') return;
+ if (d.type === 'uiw-theme') theme(d.theme);
+ if (d.type === 'uiw-contrast') high(d.value);
+ if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') {
+  for (const [k,v] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(k) && (typeof v === 'string' || typeof v === 'number')) root.style.setProperty(k,String(v));
+ }
+});
+window.addEventListener('resize',invalidate);
+
+const group = document.querySelector('.orbit'), viewport = document.querySelector('.viewport'), ring = document.querySelector('.ring'), note = document.getElementById('note');
+const names = ['Atlas','Forma','Prism','Current','Echo','Studio','Field','Horizon'];
+const cards = names.map((name,i) => { const b = document.createElement('button'); b.className='card'; b.innerHTML='<span><b>'+String(i+1).padStart(2,'0')+'</b>'+name+' ↗</span>'; ring.append(b); b.addEventListener('click',() => { if (rm.matches || !moving) { note.textContent='Opened '+name; announce(note.textContent); } }); return b; });
+let angle=0, target=0, moving=false, pendingStep=false, frame=0, visible=true, drag=null, velocity=0, last=0;
+const index = () => ((Math.round(-angle/45)%8)+8)%8;
+function render() {
+ ring.style.transform='rotateY('+angle+'deg)';
+ cards.forEach((b,i) => { const a=((i*45+angle)%360+540)%360-180; const front=rm.matches || (!moving && i===index()); b.style.transform='rotateY('+(i*45)+'deg) translateZ(240px)'; b.style.setProperty('--card-dim',String(1-(.38+.62*Math.max(0,Math.cos(a*Math.PI/180))))); b.style.boxShadow=Math.abs(a)>90?'none':''; b.disabled=!front; b.tabIndex=front?0:-1; b.setAttribute('aria-hidden',String(!front)); });
+}
+function scrollToCard(i) { cards[i].scrollIntoView({behavior:'instant',block:'nearest',inline:'center'}); }
+function finish() { cancelAnimationFrame(frame); frame=0; angle=target; moving=false; pendingStep=false; velocity=0; render(); const i=index(); if(rm.matches)scrollToCard(i); note.textContent=String(i+1).padStart(2,'0')+' / '+names[i]; announce(names[i]); }
+function tick(time) {
+ frame=0; if(document.hidden || !visible) return;
+ if(rm.matches) { finish(); return; }
+ const dt=Math.min(32,time-last||16);last=time;
+ if(Math.abs(velocity)>.012) { angle+=velocity*dt; velocity*=Math.exp(-dt/(duration()*.32)); target=Math.round(angle/45)*45; }
+ else angle+=(target-angle)*(1-Math.exp(-dt/(duration()*.2)));
+ render(); if(Math.abs(velocity)<=.012 && Math.abs(target-angle)<.04) finish(); else frame=requestAnimationFrame(tick);
+}
+function start() { if(!frame && moving && !drag && visible && !document.hidden) {last=0;frame=requestAnimationFrame(tick);} }
+let deferred=[], releaseFrame=0, scrollTimer=0;
+function step(dir) { if(drag){deferred.push(()=>step(dir));return;} invalidate(); velocity=0; const base=((moving&&pendingStep)?target:angle)/45; const cardinal=Number.isInteger(base); target=(dir>0?(cardinal?base-1:Math.floor(base)):(cardinal?base+1:Math.ceil(base)))*45; pendingStep=true; moving=true; render(); if(rm.matches) finish(); else start(); }
+document.getElementById('prev').addEventListener('click',()=>step(-1));document.getElementById('next').addEventListener('click',()=>step(1));
+group.addEventListener('keydown',e=>{if(e.target===group && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1);}});
+viewport.addEventListener('pointerdown',e=>{if(rm.matches || e.button!==0 || drag)return;const card=e.target.closest&&e.target.closest('.card');const tap=!!(card&& !card.disabled);drag={pointerId:e.pointerId,x:e.clientX,time:e.timeStamp,lastTime:performance.now(),started:false,tap};velocity=0;});
+viewport.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pointerId)return;const dx=e.clientX-drag.x;if(!drag.started && Math.abs(dx)<5)return;if(!drag.started){drag.started=true;drag.tap=false;pendingStep=false;viewport.setPointerCapture(e.pointerId);invalidate();cancelAnimationFrame(frame);frame=0;moving=true;} angle+=dx*.3;velocity=dx*.3/Math.max(1,e.timeStamp-drag.time);drag.x=e.clientX;drag.time=e.timeStamp;drag.lastTime=performance.now();render();});
+function drainDeferred(){releaseFrame=0;if(drag)return;const work=deferred;deferred=[];work.forEach(fn=>fn());}
+function release(e,{cancelled=false}={}){if(!drag||!e||e.pointerId!==drag.pointerId)return;const active=drag;drag=null;if(active.started){if(cancelled||performance.now()-active.lastTime>80)velocity=0;target=Math.round(angle/45)*45;pendingStep=false;moving=true;render();start();}else if(moving)start();if(deferred.length){cancelAnimationFrame(releaseFrame);releaseFrame=requestAnimationFrame(drainDeferred);}}
+window.addEventListener('pointerup',e=>release(e));window.addEventListener('pointercancel',e=>release(e,{cancelled:true}));viewport.addEventListener('lostpointercapture',e=>release(e,{cancelled:true}));
+function wheel(delta){if(drag){deferred.push(()=>wheel(delta));return;}invalidate();pendingStep=false;moving=true;angle-=Math.max(-60,Math.min(60,delta))*.2;velocity=-Math.sign(delta)*.08;target=Math.round(angle/45)*45;render();start();}
+viewport.addEventListener('wheel',e=>{if(rm.matches)return;e.preventDefault();if(drag){const delta=e.deltaY;deferred.push(()=>wheel(delta));return;}wheel(e.deltaY);},{passive:false});
+function settleScroll(){clearTimeout(scrollTimer);if(!rm.matches)return;const r=viewport.getBoundingClientRect(),center=r.left+r.width/2;let nearest=index(),distance=Infinity;cards.forEach((card,i)=>{const c=card.getBoundingClientRect(),d=Math.abs(c.left+c.width/2-center);if(c.width&&d<distance){distance=d;nearest=i;}});angle=target=-nearest*45;render();note.textContent=String(nearest+1).padStart(2,'0')+' / '+names[nearest];announce(names[nearest]);}
+viewport.addEventListener('scroll',()=>{if(!rm.matches)return;invalidate();clearTimeout(scrollTimer);scrollTimer=setTimeout(settleScroll,120);});
+viewport.addEventListener('scrollend',settleScroll);
+window.addEventListener('resize',()=>{if(rm.matches){scrollToCard(index());clearTimeout(scrollTimer);scrollTimer=setTimeout(settleScroll,120);}});
+function gate(){if(document.hidden || !visible){cancelAnimationFrame(frame);frame=0;}else start();}
+document.addEventListener('visibilitychange',gate);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;gate();}).observe(group);
+rm.addEventListener('change',()=>{invalidate();drag=null;deferred=[];target=Math.round(angle/45)*45;finish();});render();
+</script></body></html>

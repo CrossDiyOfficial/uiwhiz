@@ -1,0 +1,17 @@
+/* UIWhiz Obon skin — theme tokens (Pro asset of the Obon pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="obon" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0b1e2a): --uiw-text #eef6f2 ~= 15.5:1,
+   --uiw-text-muted #bcd2cc ~= 10.7:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-obon-amber: #f2a541;
+  --uiw-obon-glow: #ffd9a0;
+  --uiw-obon-water: #7fd1c0;
+}
+:root[data-theme="obon"] {
+  --uiw-bg: #0b1e2a; --uiw-surface: #122a38; --uiw-surface-2: #1a3a4c;
+  --uiw-text: #eef6f2; --uiw-text-muted: #bcd2cc; --uiw-border: #26506b;
+  --uiw-accent: #f2a541; --uiw-accent-2: #7fd1c0;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

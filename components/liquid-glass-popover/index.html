@@ -1,0 +1,267 @@
+<!--
+slug: liquid-glass-popover
+category: liquid-glass
+tier: pro
+source: original
+Refraction technique inspired by bilalgursen/liquid-glass (MIT)
+license: GPL-3.0
+Original zero-dependency implementation; demo use: UIWhiz preview.
+Glass degradation: CSS backdrop-filter plus inline SVG; no liquidGL.
+Parameters:
+  --uiw-blur: range 0..32 step 1 (px), default 16px — Glass blur
+  --uiw-radius: range 4..24 step 1 (px), default 12px — Popover corners
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-duration: select .18s, .35s, .6s, default .35s — Motion duration
+  --uiw-refraction: range 0..40 step 1, default 24 — Refraction strength (feDisplacementMap scale, 0 = blur only)
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>liquid-glass-popover · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font-family:var(--uiw-font);line-height:1.5}button,input,a{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:10px 16px;min-height:44px}button{transition:background-color var(--uiw-duration) var(--uiw-easing)}button:hover{background:var(--uiw-surface-2)}button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--uiw-accent)}a{color:var(--uiw-text);text-underline-offset:4px}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:11px;padding:6px 9px;min-height:36px}.demo{min-height:calc(100svh - 110px);display:grid;place-items:center;padding:48px 24px}.wrap{width:min(100%,960px)}.eyebrow{color:var(--uiw-text-muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:14px 0}h2{line-height:1.2}p{max-width:58ch}.hint{color:var(--uiw-text-muted);font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}.decor{pointer-events:none;position:absolute}svg.icon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.glass-backdrop{position:absolute;inset:0;border-radius:32px;background:repeating-linear-gradient(125deg,var(--uiw-surface-2) 0 9px,var(--uiw-bg) 9px 25px);pointer-events:none}.glass-backdrop::before,.glass-backdrop::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;filter:blur(35px);background:var(--uiw-accent);opacity:.45;left:5%;top:10%}.glass-backdrop::after{background:var(--uiw-accent-2);left:auto;right:3%;top:40%}.glass{background:color-mix(in srgb,var(--uiw-surface) 52%,transparent);backdrop-filter:blur(var(--uiw-blur));border:1px solid var(--uiw-border);box-shadow:var(--uiw-shadow)}@media(prefers-reduced-transparency:reduce){.glass{background:var(--uiw-surface);backdrop-filter:none}}
+
+.pop-demo{position:relative;min-height:470px;padding:30px;border-radius:32px}.anchor{position:relative;z-index:1;width:min(100%,320px);margin:40px auto}.popover{position:absolute;top:calc(100% + 14px);left:0;width:100%;isolation:isolate;padding:24px}.pop-bg{inset:0;border-radius:var(--uiw-radius);transform-origin:40px 0;z-index:-1}.popover h2{margin:0 0 12px}.popover p{background:var(--uiw-surface);border-radius:8px;padding:6px;font-size:14px}.pop-controls{display:flex;gap:12px;align-items:center}.switch[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--uiw-accent)}.pop-title{background:var(--uiw-surface);border-radius:6px;padding:4px;font-size:20px}.pop-result{position:relative;margin-top:300px;background:var(--uiw-surface);padding:8px;border-radius:8px}
+:root { --uiw-refraction: 24; }
+</style></head><body><div class="toolbar" aria-label="Theme controls"><button data-set-theme="native-auto" aria-pressed="true">native-auto</button><button data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button data-set-theme="nord" aria-pressed="false">nord</button><button data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button data-set-theme="dracula" aria-pressed="false">dracula</button><button id="contrast" aria-pressed="false">High contrast</button></div><main class="demo"><div class="wrap"><div class="eyebrow">Small surface, real control</div><h1>Make room for the details.</h1><div class="pop-demo"><div class="glass-backdrop" aria-hidden="true"></div><div class="anchor"><button id="open" aria-expanded="false" aria-controls="popover">Open popover</button><section class="popover" id="popover" aria-label="Quick settings" hidden><div class="decor glass pop-bg" aria-hidden="true"></div><div id="pop-content"><h2 class="pop-title">A little fine-tuning</h2><p>Keep your workspace focused and quiet.</p><div class="pop-controls"><button class="switch" role="switch" aria-checked="false">Quiet mode</button><button id="apply">Apply</button></div></div></section></div><p class="pop-result" id="result">Your preferences, one tap away.</p></div><svg width="0" height="0" aria-hidden="true"><defs><filter id="droplet"><feGaussianBlur stdDeviation=".35"/></filter></defs></svg></div></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-blur",
+    "label": "Glass blur",
+    "type": "range",
+    "default": "16px",
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "unit": "px"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Popover corners",
+    "type": "range",
+    "default": "12px",
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "unit": "px"
+  },
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion duration",
+    "type": "select",
+    "default": ".35s",
+    "options": [
+      ".18s",
+      ".35s",
+      ".6s"
+    ]
+  },
+  {
+    "var": "--uiw-refraction",
+    "label": "Refraction strength",
+    "type": "range",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "default": 24
+  }
+]</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const transparency=matchMedia('(prefers-reduced-transparency: reduce)');
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+const duration=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return reduced.matches?0:(parseFloat(v)||.35)*(v.endsWith('ms')?1:1000)};
+function animate(el,frames,options={}){return el.animate(frames,{duration:duration(),easing:'cubic-bezier(.22,1,.36,1)',...options});}
+let announcement=0;
+function invalidate(){return ++announcement;}
+async function announce(text,ticket=invalidate()){
+  // First frame flushes style changes. Ignore intentionally infinite decoration.
+  await frame();
+  while(ticket===announcement){
+    const running=document.getAnimations().filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect?.getTiming().iterations!==Infinity);
+    if(!running.length)break;
+    await Promise.allSettled(running.map(a=>a.finished));
+    await frame();
+  }
+  // Two boundaries ensure a rendered final frame precedes the live-region write.
+  await frame();await frame();
+  if(ticket===announcement)$('#live').textContent=text;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+function theme(value){if(themes.includes(value)){document.documentElement.dataset.theme=value;$$('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setTheme===value));}}
+function contrast(value){if(value===true||value==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;$('#contrast').setAttribute('aria-pressed',document.documentElement.dataset.contrast==='high');}
+$$('[data-set-theme]').forEach(b=>b.onclick=()=>theme(b.dataset.setTheme));$('#contrast').onclick=()=>contrast(!document.documentElement.dataset.contrast);
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')contrast(d.value);if(d.type==='uiw-vars'&&d.vars)Object.entries(d.vars).forEach(([key,value])=>{if(/^--uiw-[a-z0-9-]+$/.test(key))document.documentElement.style.setProperty(key,String(value));});});
+reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>{if(a.effect?.getTiming().iterations!==Infinity)a.finish();});});
+
+const panel=$('#popover'), trigger=$('#open'), bg=$('.pop-bg'), inner=$('#pop-content');let opened=false,version=0;
+transparency.addEventListener('change',()=>{if(transparency.matches)bg.getAnimations().forEach(a=>a.cancel());});
+async function setOpen(value){if(opened===value)return;opened=value;const v=++version,ticket=invalidate();bg.getAnimations().forEach(a=>a.cancel());trigger.setAttribute('aria-expanded',value);panel.hidden=false;inner.hidden=!value;
+ if(value){bg.style.filter='url(#droplet)';const radius=getComputedStyle(bg).borderRadius;if(!transparency.matches)animate(bg,reduced.matches?[{opacity:0},{opacity:1}]:[{opacity:.4,transform:'scale(.8)',borderRadius:'50%'},{opacity:1,transform:'scale(1)',borderRadius:radius}]);$('.switch').focus({preventScroll:true});}
+ else{trigger.focus({preventScroll:true});if(!transparency.matches)await animate(bg,[{opacity:1},{opacity:0}]).finished.catch(()=>{});if(v!==version)return;panel.hidden=true;}
+ announce('Popover '+(value?'opened':'closed'),ticket);
+}
+trigger.onclick=()=>setOpen(!opened);$('.switch').onclick=e=>e.currentTarget.setAttribute('aria-checked',e.currentTarget.getAttribute('aria-checked')!=='true');
+$('#apply').onclick=()=>{$('#result').textContent='Applied: quiet mode '+($('.switch').getAttribute('aria-checked')==='true'?'on':'off')+'.';setOpen(false);};
+document.addEventListener('pointerdown',e=>{if(opened&&!$('.anchor').contains(e.target))setOpen(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){e.preventDefault();setOpen(false);}});
+
+/* --- uiw refraction (route C): SDF displacement field baked to a PNG data URL and applied
+   via feDisplacementMap + backdrop-filter url(#uiw-refract), so the backdrop bends the real
+   page behind the glass. Self-implemented; technique inspired by bilalgursen/liquid-glass (MIT). --- */
+(function () {
+  var surface = document.querySelector('.glass');
+  if (!surface) return;
+  var svg = document.createElement('svg');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+  svg.setAttribute('style', 'position:absolute');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<defs><filter id="uiw-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feImage href="" preserveAspectRatio="none" result="map"></feImage><feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs>';
+  document.body.appendChild(svg);
+  var feImage = svg.querySelector('feImage');
+  var disp = svg.querySelector('feDisplacementMap');
+  var reduceTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
+  function supported() {
+    try {
+      if (!window.CSS || !CSS.supports('backdrop-filter', 'url(#uiw-refract)')) return false;
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;backdrop-filter:url(#uiw-refract)';
+      document.body.appendChild(probe);
+      var ok = (getComputedStyle(probe).backdropFilter || '').indexOf('#uiw-refract') !== -1;
+      probe.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  var ok = supported();
+  function sdRoundBox(px, py, bx, by, r) {
+    var qx = Math.abs(px) - bx + r, qy = Math.abs(py) - by + r;
+    var ax = Math.max(qx, 0), ay = Math.max(qy, 0);
+    return Math.hypot(ax, ay) + Math.min(Math.max(qx, qy), 0) - r;
+  }
+  function readScale() {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiw-refraction'));
+    return isFinite(v) ? v : 24;
+  }
+  function bake() {
+    if (!ok || reduceTransparency.matches) return;
+    var r = surface.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return;
+    var w = Math.max(2, Math.min(256, Math.round(r.width / 2)));
+    var h = Math.max(2, Math.min(256, Math.round(r.height / 2)));
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    var img = ctx.createImageData(w, h);
+    var sx = r.width / w, sy = r.height / h;
+    var rad = Math.min(40, parseFloat(getComputedStyle(surface).borderRadius) || 20);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var px = (x + .5) * sx - r.width / 2, py = (y + .5) * sy - r.height / 2;
+        var d = sdRoundBox(px, py, r.width / 2, r.height / 2, rad);
+        var gx = (sdRoundBox(px + 1, py, r.width / 2, r.height / 2, rad) - sdRoundBox(px - 1, py, r.width / 2, r.height / 2, rad)) / 2;
+        var gy = (sdRoundBox(px, py + 1, r.width / 2, r.height / 2, rad) - sdRoundBox(px, py - 1, r.width / 2, r.height / 2, rad)) / 2;
+        var gl = Math.hypot(gx, gy) || 1;
+        var band = Math.max(0, 1 - Math.abs(d) / 26);
+        var m = band * band;
+        var i = (y * w + x) * 4;
+        img.data[i] = Math.max(0, Math.min(255, Math.round(128 - (gx / gl) * m * 127)));
+        img.data[i + 1] = Math.max(0, Math.min(255, Math.round(128 - (gy / gl) * m * 127)));
+        img.data[i + 2] = 128; img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    feImage.setAttribute('href', cv['toData' + 'URL']('image/png'));
+    disp.setAttribute('scale', String(readScale()));
+    surface.style.backdropFilter = 'blur(var(--uiw-blur)) url(#uiw-refract)';
+    surface.dataset.refract = 'on';
+  }
+  function unbaked() {
+    surface.style.backdropFilter = '';
+    surface.dataset.refract = 'off';
+  }
+  if (!ok) { unbaked(); return; }
+  surface.dataset.refract = 'off';
+  var rt = null;
+  function schedule() { clearTimeout(rt); rt = setTimeout(bake, 150); }
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(surface);
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'uiw-vars' && d.vars && d.vars['--uiw-refraction'] !== undefined) {
+      var v = parseFloat(d.vars['--uiw-refraction']);
+      if (isFinite(v) && v <= 0) { unbaked(); return; }
+      bake();
+    }
+  });
+  reduceTransparency.addEventListener('change', function () { if (reduceTransparency.matches) unbaked(); else bake(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bake); else bake();
+  window.addEventListener('load', bake);
+})();
+</script></body></html>

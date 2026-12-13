@@ -1,0 +1,17 @@
+/* UIWhiz Halloween skin — theme tokens (Pro asset of the Halloween pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="halloween" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #120a1e): --uiw-text #f5efe0 ~= 16.8:1,
+   --uiw-text-muted #cfc0a8 ~= 10.8:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-halloween-orange: #f2762e;
+  --uiw-halloween-purple: #9b5de5;
+  --uiw-halloween-slime: #7dd956;
+}
+:root[data-theme="halloween"] {
+  --uiw-bg: #120a1e; --uiw-surface: #1d1130; --uiw-surface-2: #2a1a45;
+  --uiw-text: #f5efe0; --uiw-text-muted: #cfc0a8; --uiw-border: #453064;
+  --uiw-accent: #f2762e; --uiw-accent-2: #9b5de5;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

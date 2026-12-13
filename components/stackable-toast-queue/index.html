@@ -1,0 +1,201 @@
+<!--
+slug: stackable-toast-queue
+category: inputs-feedback
+tier: pro
+source: original
+license: GPL-3.0
+adaptation: Original framework-free implementation for UIWhiz.
+dogfooding: UIWhiz standalone component preview.
+Parameters:
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-radius: range 4..24 step 1 (px), default 12px — Radius
+  --uiw-duration: select .2s, .35s, .6s, default .35s — Duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>stackable-toast-queue · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button, input { font: inherit; }
+button, .action { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); padding: .65rem 1rem; border-radius: var(--uiw-radius); }
+button:hover, .action:hover { background: var(--uiw-surface-2); }
+button:active { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+button:disabled { cursor: wait; }
+button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+a { color: var(--uiw-text); text-underline-offset: .25em; }
+.toolbar { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem; background: var(--uiw-surface); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: .75rem; padding: .4rem .6rem; }
+.toolbar label { font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+main { min-height: calc(100svh - 100px); display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.demo { width: min(100%, 960px); }
+.eyebrow { color: var(--uiw-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { line-height: 1.1; letter-spacing: -.04em; }
+.muted { color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
+.decoration { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.toast-demo { text-align: center; max-width: 650px; }
+.toast-demo h1 { font-size: clamp(2.5rem,7vw,4rem); }
+.triggers { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; }
+.triggers button { border-color: var(--uiw-accent); }
+.queue { position: fixed; bottom: 1.25rem; right: 1.25rem; width: min(360px, calc(100vw - 2.5rem)); z-index: 30; border-radius: var(--uiw-radius); }
+.queue:empty { width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; }
+.toast[hidden] { display: none; }
+.toast { touch-action: pan-y; flex-shrink: 0; position: relative; display: flex; align-items: center; gap: 1rem; background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-left: 4px solid var(--uiw-accent); border-radius: var(--uiw-radius); padding: 1rem; box-shadow: var(--uiw-shadow); }
+.toast[data-kind="Success"] { border-left-color: var(--uiw-success); }
+.toast[data-kind="Error"] { border-left-color: var(--uiw-error); }
+.toast p { margin: 0; flex: 1; }
+.toast button { flex-shrink: 0; padding: .3rem .65rem; scroll-margin-block: 8px; transition: background var(--uiw-duration); }
+.queue.collapsed .toast { position: absolute; inset: auto 0 0; transform-origin: bottom center; }
+.queue.collapsed .toast button { visibility: hidden; }
+.queue.expanded { max-height: calc(100dvh - 2.5rem); overflow-y: auto; display: flex; flex-direction: column; gap: .6rem; padding: 5px; }
+.more { position: absolute; right: 0; top: -3rem; background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: .3rem .6rem; }
+.queue.expanded .more { display: none; }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox"> High contrast</label></nav><main><section class="demo toast-demo"><p class="eyebrow">Small updates, clearly delivered</p><h1>Keep the good news coming.</h1><p class="muted">Queue a few notifications. Hover or focus the stack to pause and expand.</p><div class="triggers"><button type="button" data-kind="Success">Success</button><button type="button" data-kind="Info">Info</button><button type="button" data-kind="Error">Error</button></div></section></main><section class="queue collapsed" aria-label="Notifications, 0 queued. Enter expands." aria-live="polite" aria-relevant="additions" aria-atomic="false"></section>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Radius",
+    "type": "range",
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "unit": "px",
+    "default": "12px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ms = () => { const v = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return (parseFloat(v) || .35) * (v.endsWith('ms') ? 1 : 1000); };
+const settle = async (el) => { await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); await Promise.allSettled(el.getAnimations({subtree:true}).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished)); };
+const themeButtons = document.querySelectorAll('[data-set-theme]');
+function theme(value) { if (![...themeButtons].some(b => b.dataset.setTheme === value)) return; root.dataset.theme = value; themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === value))); }
+function contrast(value) { root.toggleAttribute('data-contrast', value); if (value) root.dataset.contrast = 'high'; document.querySelector('#contrast').checked = value; }
+themeButtons.forEach(b => b.addEventListener('click', () => theme(b.dataset.setTheme)));
+document.querySelector('#contrast').addEventListener('change', e => contrast(e.target.checked));
+window.addEventListener('message', e => { const d=e.data; if (!d || typeof d !== 'object') return; if (d.type === 'uiw-theme') theme(d.theme); if (d.type === 'uiw-contrast') contrast(d.value === 'high' || d.value === true); if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') { for (const [key,value] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(key) && ['string','number'].includes(typeof value)) root.style.setProperty(key,String(value)); window.dispatchEvent(new Event('uiw-vars-updated')); } });
+
+const queue=document.querySelector('.queue'); let items=[], hovered=false, pinned=false, serial=0, last=performance.now();
+const noHover=matchMedia('(hover: none)'), pointers=new Map();
+function focused(){return queue.contains(document.activeElement);}
+function expanded(){return hovered || focused() || pinned || (pointers.size>0 && queue.classList.contains('expanded'));}
+function layout(){if(pointers.size && items.length)return;if(!items.length){pinned=false;hovered=false;if(focused())document.querySelector('.triggers button').focus();queue.removeAttribute('tabindex');}else queue.tabIndex=0;const open=expanded(); queue.classList.toggle('expanded',open);queue.classList.toggle('collapsed',!open);queue.style.height=open?'auto':items.length?'110px':'1px';queue.setAttribute('aria-label',`Notifications, ${items.length} queued. Enter expands; Escape collapses.`);
+items.forEach((item,i)=>{item.el.hidden=!open && i>2;item.el.style.zIndex=String(items.length-i);item.el.style.transform=open?'none':`translateY(${-i*12}px) scale(${1-i*.045})`;item.close.tabIndex=open?0:-1;});
+queue.querySelector('.more')?.remove(); if(items.length>3 && !open){const chip=document.createElement('span');chip.className='more';chip.setAttribute('aria-hidden','true');chip.textContent=`+${items.length-3} more`;queue.append(chip);}}
+function finishAnimations(){items.forEach(item=>{if(item.entrance && (item.entrance.pending || item.entrance.playState==='running'))item.entrance.finish();});}
+function sync(){if(pointers.size)return;finishAnimations();layout();}
+async function remove(item){if(item.removing)return;item.removing=true;const wasFocused=document.activeElement===item.close; if(wasFocused)queue.focus(); item.close.disabled=true;
+// The expanded list keeps every live control in normal flow; exit animates opacity only.
+await item.el.animate([{opacity:1},{opacity:0}],{duration:motion.matches?120:ms(),easing:'ease-out'}).finished.catch(()=>{});items=items.filter(x=>x!==item);if(!items.length && focused())document.querySelector('.triggers button').focus();item.el.remove();layout();}
+function add(kind){finishAnimations(); const el=document.createElement('article');el.className='toast';el.dataset.kind=kind; const p=document.createElement('p'); const strong=document.createElement('strong');strong.textContent=kind; const text=document.createElement('span');text.textContent={Success:'Changes saved.',Info:'Your workspace is up to date.',Error:'Something went wrong. Try again.'}[kind];p.append(strong,document.createElement('br'),text); const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label',`Dismiss ${kind.toLowerCase()} notification ${++serial}`);el.append(p,close);const item={el,close,remaining:5000,removing:false};items.unshift(item);queue.prepend(el);layout();close.addEventListener('click',()=>remove(item));
+let swipe=null;
+el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch' && e.isPrimary)swipe={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};});
+el.addEventListener('pointermove',e=>{if(!swipe || e.pointerId!==swipe.id)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;if(!swipe.horizontal){if(Math.abs(dy)>10 && Math.abs(dy)>=Math.abs(dx)){swipe=null;return;}if(Math.abs(dx)>10 && Math.abs(dx)>Math.abs(dy)*2){swipe.horizontal=true;el.setPointerCapture(e.pointerId);}}if(swipe.horizontal && e.cancelable)e.preventDefault();});
+el.addEventListener('pointerup',e=>{if(!swipe || e.pointerId!==swipe.id)return;const dismiss=swipe.horizontal && e.clientX-swipe.x<=-80 && Math.abs(e.clientX-swipe.x)>Math.abs(e.clientY-swipe.y)*2;swipe=null;if(dismiss){el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();},{capture:true,once:true});remove(item);}});
+el.addEventListener('pointercancel',()=>{swipe=null;});
+// Additions are announced in the active page tree, as required for this live queue.
+const base=el.style.transform; item.entrance=el.animate(motion.matches || expanded() ? [{opacity:0},{opacity:1}] : [{opacity:0,transform:base+' translateY(18px)'},{opacity:1,transform:base+' translateY(-4px)',offset:.7},{opacity:1,transform:base}],{duration:motion.matches?120:ms()*1.4,easing:'cubic-bezier(.22,1,.36,1)'});}
+document.querySelectorAll('.triggers button').forEach(b=>b.addEventListener('click',()=>add(b.dataset.kind)));
+// Keep the layout stable from pointerdown through the synthesized click.
+queue.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{touch:e.pointerType==='touch'||noHover.matches,x:e.clientX,y:e.clientY,moved:false,released:false,timer:null});},{capture:true});
+queue.addEventListener('pointermove',e=>{const pointer=pointers.get(e.pointerId);if(pointer && Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>10)pointer.moved=true;});
+function releasePointer(e){const pointer=pointers.get(e.pointerId);if(!pointer || pointer.released)return;pointer.released=true;pointer.moved ||= Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>10;
+// A canceled gesture has no click; allow delayed touch clicks before the fallback.
+if(e.type==='pointercancel'){pointers.delete(e.pointerId);queueMicrotask(sync);}else pointer.timer=setTimeout(()=>{pointers.delete(e.pointerId);sync();},500);}
+queue.addEventListener('pointerup',releasePointer);queue.addEventListener('pointercancel',releasePointer);
+document.addEventListener('pointerup',releasePointer);document.addEventListener('pointercancel',releasePointer);
+queue.addEventListener('click',e=>{const pointer=pointers.get(e.pointerId) || [...pointers.values()].find(p=>p.released);
+if(!e.target.closest('button') && pointer?.touch && !pointer.moved){pinned=!pinned;hovered=false;if(!pinned && focused())document.activeElement.blur();}
+// Run after close-button click handlers, including swipe click suppression.
+queueMicrotask(()=>{for(const [id,p] of pointers)if(p.released){clearTimeout(p.timer);pointers.delete(id);}sync();});},{capture:true});
+document.addEventListener('pointerdown',e=>{if(!queue.contains(e.target)){pinned=false;hovered=false;if(focused())document.activeElement.blur();sync();}});
+queue.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||noHover.matches)return;hovered=true;sync();});queue.addEventListener('pointerleave',()=>{hovered=false;sync();});queue.addEventListener('focusin',sync);queue.addEventListener('focusout',()=>queueMicrotask(sync));
+queue.addEventListener('keydown',e=>{if(e.key==='Enter' && e.target===queue){e.preventDefault();pinned=true;sync();items[0]?.close.focus();}if(e.key==='Escape'){pinned=false;document.querySelector('.triggers button').focus();hovered=false;sync();}});
+setInterval(()=>{const now=performance.now(),elapsed=now-last;last=now;if(expanded()||document.hidden)return;items.slice().forEach(item=>{item.remaining-=elapsed;if(item.remaining<=0)remove(item);});},100);
+</script></body></html>

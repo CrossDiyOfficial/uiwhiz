@@ -1,0 +1,17 @@
+/* UIWhiz Lunar New Year skin — theme tokens (Pro asset of the Lunar New Year pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="lunar-new-year" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #33100e): --uiw-text #fdf3d8 ~= 15.5:1,
+   --uiw-text-muted #e3c9a0 ~= 10.8:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-lunarnewyear-red: #e63329;
+  --uiw-lunarnewyear-gold: #f2c14e;
+  --uiw-lunarnewyear-jade: #3fa34d;
+}
+:root[data-theme="lunar-new-year"] {
+  --uiw-bg: #33100e; --uiw-surface: #471714; --uiw-surface-2: #5f2019;
+  --uiw-text: #fdf3d8; --uiw-text-muted: #e3c9a0; --uiw-border: #7a3226;
+  --uiw-accent: #e63329; --uiw-accent-2: #f2c14e;
+  --uiw-success: #7dd956; --uiw-error: #ff9d8a;
+}

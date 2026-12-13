@@ -1,0 +1,17 @@
+/* UIWhiz New Year skin — theme tokens (Pro asset of the New Year pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="new-year" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0a1030): --uiw-text #f7f3e3 ~= 16.7:1,
+   --uiw-text-muted #c9c4a8 ~= 10.6:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-newyear-gold: #f2c14e;
+  --uiw-newyear-silver: #dfe6f5;
+  --uiw-newyear-red: #ff5d5d;
+}
+:root[data-theme="new-year"] {
+  --uiw-bg: #0a1030; --uiw-surface: #131c46; --uiw-surface-2: #1e2a5e;
+  --uiw-text: #f7f3e3; --uiw-text-muted: #c9c4a8; --uiw-border: #33407a;
+  --uiw-accent: #f2c14e; --uiw-accent-2: #ff5d5d;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

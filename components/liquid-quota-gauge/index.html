@@ -1,0 +1,112 @@
+<!--
+slug: liquid-quota-gauge
+category: agent-interface
+tier: pro
+series: special-shapes
+shape: N3
+source: original — liquid-level form is an in-house design (BoardUI usage limits are a category-level reference only; its visual form is unverified)
+license: GPL-3.0
+Parameters: Var | Label | Type | Range/Options | Default
+--uiw-accent | Liquid color | color | CSS color | default #0b5fff
+--uiw-accent-2 | Refill glow | color | CSS color | default #7c3aed
+--uiw-radius-lg | Card corners | range | 12–32px step 1 (px) | default 20px
+--uiw-duration | Wave speed | select | .2s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html><html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>liquid-quota-gauge · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.5 var(--uiw-font)}button,input{font:inherit}button{color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.6rem .85rem;cursor:pointer}button:hover{background:var(--uiw-surface-2);border-color:var(--uiw-accent)}button:active{box-shadow:inset 0 0 0 2px var(--uiw-accent)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem;background:var(--uiw-surface);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:.72rem;padding:.35rem .55rem}.toolbar [aria-pressed=true]{border-color:var(--uiw-accent);box-shadow:inset 0 -3px var(--uiw-accent)}main{min-width:0;min-height:calc(100vh - 64px);display:grid;place-items:center;padding:2rem 1rem}.card{width:min(100%,900px);min-width:0;padding:clamp(1rem,4vw,2.5rem);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);background:var(--uiw-surface);box-shadow:var(--uiw-shadow)}h1,h2,p{margin-top:0}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.08}.muted{color:var(--uiw-text-muted)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.quota{width:100%;max-width:720px;min-width:0}.gauge{position:relative;width:min(78vw,330px,100%);margin:1.5rem auto}.gauge svg{display:block;width:100%;height:auto;overflow:visible}.track{fill:none;stroke:var(--uiw-border);stroke-width:10}.rim{fill:none;stroke:var(--uiw-accent-2);stroke-width:3}.gauge:has(#liquid.low) .rim{stroke:var(--uiw-error)}#liquid{fill:var(--uiw-accent);transition:fill var(--uiw-duration) var(--uiw-easing)}#liquid.low{fill:var(--uiw-error)}#wave-group{fill:var(--uiw-accent);transform:translate(0,38%);transform-box:fill-box;transform-origin:center;transition:transform var(--uiw-duration) var(--uiw-easing);pointer-events:none}.low #wave-group{fill:var(--uiw-error)}.readout{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--uiw-surface);border-radius:50%;margin:22%;pointer-events:none}.readout strong{font-size:clamp(1.35rem,4vw,2rem)}.readout span{color:var(--uiw-text);font-size:.82rem}.controls{display:grid;grid-template-columns:auto 1fr auto;gap:.75rem;align-items:center}.controls label{font-weight:700}.controls input{accent-color:var(--uiw-accent);min-width:0}.controls button{white-space:nowrap}.quota.refilling #wave-group{filter:drop-shadow(0 0 10px var(--uiw-accent-2))}.quota.refilling #liquid{filter:drop-shadow(0 0 10px var(--uiw-accent-2))}@media(max-width:520px){.controls{grid-template-columns:minmax(0,1fr)}.controls label,.controls input,.controls button{grid-column:1;width:100%;min-width:0}}@media(prefers-reduced-transparency:reduce){.readout{background:var(--uiw-surface)}}</style></head><body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-choice="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-choice="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-choice="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-choice="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-choice="nord" aria-pressed="false">nord</button><button type="button" data-theme-choice="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-choice="dracula" aria-pressed="false">dracula</button><button type="button" id="contrast" aria-pressed="false">High contrast</button></nav><main><section class="card quota" id="quota-card" aria-labelledby="title"><div><p class="eyebrow">RESOURCE WINDOW / TOKEN BUDGET</p><h1 id="title">Keep the context flowing</h1><p class="muted">Remaining quota is shown as a living level.</p></div><div class="gauge" id="gauge" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-label="Remaining quota"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="clip"><circle cx="150" cy="150" r="108"/></clipPath></defs><circle class="track" cx="150" cy="150" r="112"/><g clip-path="url(#clip)"><rect id="liquid" x="30" y="30" width="240" height="240"/><g id="wave-group"><path id="wave" d="M20 150 C60 130 100 170 140 150 S220 130 280 150 V300 H20Z"/></g></g><circle class="rim" cx="150" cy="150" r="108"/></svg><div class="readout"><strong id="percent">62% remaining</strong><span id="tokens">6,200 / 10,000 tokens</span></div></div><div class="controls"><label for="usage">Usage <span id="usage-value">38%</span></label><input id="usage" type="range" min="0" max="100" value="38"><button type="button" id="refill">Refill</button></div></section></main><p id="live" class="sr" aria-live="polite" aria-atomic="true"></p><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Liquid color",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Refill glow",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Card corners",
+    "type": "range",
+    "min": 12,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Wave speed",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]
+</script><script>const root=document.documentElement,card=document.querySelector('#quota-card'),gauge=document.querySelector('#gauge'),liquid=document.querySelector('#liquid'),waveGroup=document.querySelector('#wave-group'),wave=document.querySelector('#wave'),percent=document.querySelector('#percent'),tokensEl=document.querySelector('#tokens'),usage=document.querySelector('#usage'),usageValue=document.querySelector('#usage-value'),refill=document.querySelector('#refill'),live=document.querySelector('#live'),rm=matchMedia('(prefers-reduced-motion: reduce)');let remaining=62,target=62,visual=62,frame=0,visible=false,hidden=document.hidden,version=0,lastBoil=0;const dur=()=>parseFloat(getComputedStyle(root).getPropertyValue('--uiw-duration'))||.35;function path(t,jitter,flat){const y=150+(jitter?Math.sin(t*.071)*3:0);wave.setAttribute('d',flat?'M20 150 H280 V300 H20Z':'M20 '+y.toFixed(1)+' C60 '+(y-20).toFixed(1)+' 100 '+(y+20).toFixed(1)+' 140 '+y.toFixed(1)+' S220 '+(y-20).toFixed(1)+' 280 '+y.toFixed(1)+' V300 H20Z')}function paint(t){const level=30+(100-visual)*2.4;const x=rm.matches?0:(t/1000)*(90/dur())%120;liquid.style.transform='translateY('+(level-30).toFixed(1)+'px)';waveGroup.style.transform='translate('+x.toFixed(1)+'px,'+(level-150).toFixed(1)+'px)';if(rm.matches)path(t,false,true);else if(remaining<15&&t-lastBoil>66){path(t,true,false);lastBoil=t}else if(remaining>=15)path(t,false,false)}function tick(t){frame=0;if(hidden||!visible)return;if(visual!==target&&!rm.matches){visual+=(target-visual)*Math.min(1,(t-(tick.last||t))/Math.max(100,dur()*1000*2));if(Math.abs(target-visual)<.1)visual=target}paint(t);tick.last=t;if(visual!==target||!rm.matches)frame=requestAnimationFrame(tick)}function gate(){cancelAnimationFrame(frame);frame=0;if(rm.matches){visual=target;updateReadout();paint(0);return}if(!hidden&&visible)frame=requestAnimationFrame(tick);else paint(0)}function updateReadout(){const n=Math.round(remaining);percent.textContent=n+'% remaining';tokensEl.textContent=Math.round(n*100).toLocaleString()+' / 10,000 tokens';gauge.setAttribute('aria-valuenow',String(n));usageValue.textContent=(100-n)+'%';liquid.classList.toggle('low',n<15);gauge.classList.toggle('low',n<15)}function announceAfterSettlement(text,v){let frames=0;const wait=()=>{if(v!==version)return;const active=typeof liquid.getAnimations==='function'&&liquid.getAnimations().some(a=>a.playState!=='finished'&&a.playState!=='idle');if(active||visual!==target){requestAnimationFrame(wait);return}if(frames++<2){requestAnimationFrame(wait);return}live.textContent=text};requestAnimationFrame(wait)}function setRemaining(next,reason){next=Math.max(0,Math.min(100,next));const was=remaining<15;remaining=next;target=next;version++;updateReadout();const is=next<15;if(was!==is){const v=version;announceAfterSettlement(is?'Quota low: '+Math.round(next)+'% remaining':'Quota recovered: '+Math.round(next)+'% remaining',v)}if(rm.matches)visual=target;if(reason==='refill'){card.classList.add('refilling');window.setTimeout(()=>card.classList.remove('refilling'),Math.max(220,dur()*1000*2))}if(rm.matches){visual=target;updateReadout();paint(0)}else gate()}usage.addEventListener('input',()=>setRemaining(100-Number(usage.value),'slider'));usage.addEventListener('keydown',e=>{if(e.key!=='PageUp'&&e.key!=='PageDown')return;e.preventDefault();const current=Number(usage.value),next=e.key==='PageUp'?Math.min(100,Math.floor(current/10)*10+10):Math.max(0,Math.ceil(current/10)*10-10);usage.value=String(next);setRemaining(100-next,'page-key')});refill.addEventListener('click',()=>{usage.value='0';setRemaining(100,'refill')});const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];function theme(t){if(!themes.includes(t))return;root.dataset.theme=t;document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===t)));paint(0)}function contrast(v){if(v===true||v==='high')root.dataset.contrast='high';else delete root.dataset.contrast;document.querySelector('#contrast').setAttribute('aria-pressed',String(root.dataset.contrast==='high'));paint(0)}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>theme(b.textContent)));document.querySelector('#contrast').addEventListener('click',()=>contrast(root.dataset.contrast!=='high'));window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')contrast(d.value);if(d.type==='uiw-vars'&&d.vars)for(const[k,v]of Object.entries(d.vars))if(/^--uiw-[a-z0-9-]+$/.test(k)&&['string','number'].includes(typeof v))root.style.setProperty(k,String(v));paint(0)});rm.addEventListener('change',gate);document.addEventListener('visibilitychange',()=>{hidden=document.hidden;gate()});new IntersectionObserver(es=>{visible=es.at(-1)?.isIntersecting||false;gate()}).observe(gauge);updateReadout();paint(0);</script></body></html>

@@ -1,0 +1,20 @@
+/* UIWhiz Christmas skin — theme tokens (Pro asset of the Christmas pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="christmas" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once. Components #66-#71 of the Christmas pack
+   carry this same block natively; earlier components need this file (or the
+   block copied in after their canonical token block).
+   Palette contrast (on --uiw-bg #12211a): --uiw-text #f6f0dd ~= 14.5:1,
+   --uiw-text-muted #cfc39f ~= 9.4:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-xmas-red: #e5484d;
+  --uiw-xmas-gold: #f2c14e;
+  --uiw-xmas-pine: #3fa34d;
+  --uiw-xmas-snow: #ffffff;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

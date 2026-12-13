@@ -1,0 +1,175 @@
+<!--
+slug: background-beams-hero
+category: backgrounds-lighting
+tier: pro
+source: original
+license: GPL-3.0
+adaptation: Original framework-free implementation for UIWhiz.
+dogfooding: UIWhiz standalone component preview.
+Parameters:
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-accent-2: color hex color, default #7c3aed — Accent 2
+  --uiw-blur: range 0..64 step 1 (px), default 16px — Blur
+  --uiw-duration: select .2s, .35s, .6s, default .35s — Duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>background-beams-hero · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button, input { font: inherit; }
+button, .action { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); padding: .65rem 1rem; border-radius: var(--uiw-radius); }
+button:hover, .action:hover { background: var(--uiw-surface-2); }
+button:active { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+button:disabled { cursor: wait; }
+button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+a { color: var(--uiw-text); text-underline-offset: .25em; }
+.toolbar { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem; background: var(--uiw-surface); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: .75rem; padding: .4rem .6rem; }
+.toolbar label { font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+main { min-height: calc(100svh - 100px); display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.demo { width: min(100%, 960px); }
+.eyebrow { color: var(--uiw-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { line-height: 1.1; letter-spacing: -.04em; }
+.muted { color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
+.decoration { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.hero { position: relative; isolation: isolate; min-height: 560px; padding: clamp(1.5rem,6vw,5rem); display: grid; align-content: center; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); }
+.lighting { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+.beams { width: 100%; height: 100%; filter: blur(calc(var(--uiw-blur) / 8)); }
+.beams path { fill: none; stroke-width: 3; stroke-dasharray: 120 650; animation: travel calc(var(--uiw-duration) * 16) linear infinite; }
+.beams path:nth-of-type(2) { animation-delay: calc(var(--uiw-duration) * -4); }
+.beams path:nth-of-type(3) { animation-delay: calc(var(--uiw-duration) * -8); }
+.beams path:nth-of-type(4) { animation-delay: calc(var(--uiw-duration) * -12); }
+.stop-a { stop-color: var(--uiw-accent); } .stop-b { stop-color: var(--uiw-accent-2); }
+.cones { display: none; filter: blur(var(--uiw-blur)); opacity: .55; background: conic-gradient(from 140deg at 0 0, transparent 0deg, var(--uiw-accent) 12deg, transparent 35deg), conic-gradient(from 185deg at 100% 0, transparent 0deg, var(--uiw-accent-2) 12deg, transparent 40deg); }
+.hero[data-variant="cones"] .beams { display: none; } .hero[data-variant="cones"] .cones { display: block; }
+.hero-copy { max-width: 660px; background: var(--uiw-bg); padding: 1.5rem; border-radius: var(--uiw-radius-lg); }
+.hero h1 { font-size: clamp(2.8rem,7vw,5.5rem); }
+.hero-copy button { border-color: var(--uiw-accent); }
+.variants { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+@keyframes travel { to { stroke-dashoffset: -770; } }
+@media(prefers-reduced-motion:reduce) { .hero .beams { display: none; } .hero .cones { display: block; } }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox"> High contrast</label></nav><main><section class="demo hero" data-variant="beams"><div class="lighting decoration" aria-hidden="true"><svg class="beams" viewBox="0 0 960 560" preserveAspectRatio="none"><defs><linearGradient id="beam-color"><stop class="stop-a"/><stop offset="1" class="stop-b"/></linearGradient></defs><g stroke="url(#beam-color)"><path d="M0 40C300 40 100 520 960 500"/><path d="M0 180C400 0 500 560 960 330"/><path d="M80 0C150 400 700 0 850 560"/><path d="M960 20C600 180 900 500 0 540"/></g></svg></div><div class="lighting cones decoration" aria-hidden="true"></div><div class="hero-copy"><p class="eyebrow">Ideas deserve a little light</p><h1>Make your next<br>move luminous.</h1><p class="muted">Bring focus to the moments that matter. A quiet stage for your most ambitious work.</p><button type="button" id="begin">Start creating</button><p id="hero-status" aria-live="polite" style="margin:1rem 0 0"></p></div><div class="variants" role="group" aria-label="Lighting variant"><button type="button" data-variant="beams" aria-pressed="true">Animated beams</button><button type="button" data-variant="cones" aria-pressed="false">Static cones</button></div></section></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Accent 2",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-blur",
+    "label": "Blur",
+    "type": "range",
+    "min": 0,
+    "max": 64,
+    "step": 1,
+    "unit": "px",
+    "default": "16px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ms = () => { const v = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return (parseFloat(v) || .35) * (v.endsWith('ms') ? 1 : 1000); };
+const settle = async (el) => { await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))); await Promise.allSettled(el.getAnimations({subtree:true}).filter(a => a.effect.getTiming().iterations !== Infinity).map(a => a.finished)); };
+const themeButtons = document.querySelectorAll('[data-set-theme]');
+function theme(value) { if (![...themeButtons].some(b => b.dataset.setTheme === value)) return; root.dataset.theme = value; themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === value))); }
+function contrast(value) { root.toggleAttribute('data-contrast', value); if (value) root.dataset.contrast = 'high'; document.querySelector('#contrast').checked = value; }
+themeButtons.forEach(b => b.addEventListener('click', () => theme(b.dataset.setTheme)));
+document.querySelector('#contrast').addEventListener('change', e => contrast(e.target.checked));
+window.addEventListener('message', e => { const d=e.data; if (!d || typeof d !== 'object') return; if (d.type === 'uiw-theme') theme(d.theme); if (d.type === 'uiw-contrast') contrast(d.value === 'high' || d.value === true); if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') { for (const [key,value] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(key) && ['string','number'].includes(typeof value)) root.style.setProperty(key,String(value)); window.dispatchEvent(new Event('uiw-vars-updated')); } });
+
+const hero=document.querySelector('.hero'), variants=[...document.querySelectorAll('.variants button')];
+function variant(value){hero.dataset.variant=value;variants.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.variant===value)));}
+variants.forEach(b=>b.addEventListener('click',()=>variant(motion.matches?'cones':b.dataset.variant)));
+function preference(){variant(motion.matches?'cones':'beams');} preference();motion.addEventListener('change',preference);
+document.querySelector('#begin').addEventListener('click',()=>{document.querySelector('#hero-status').textContent='Your creative workspace is ready.';});
+</script></body></html>

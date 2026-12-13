@@ -1,0 +1,198 @@
+<!--
+slug: fog-light-background
+category: backgrounds-lighting
+tier: pro
+series: glsl-backgrounds
+source: original — in-house WebGL2 shader; effect direction inspired by glsl-studies (MIT) studies, no code copied
+license: GPL-3.0
+--uiw-accent | Fog tint | color | CSS color | default #0b5fff
+--uiw-accent-2 | Light tint | color | CSS color | default #7c3aed
+--uiw-intensity | Effect intensity | range | 0-100% | default 60
+--uiw-density | Render scale | range | 25-100% | default 50
+--uiw-duration | Motion preset | select | .18s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fog-light-background · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); }
+button { font: inherit; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: 10px 14px; cursor: pointer; min-height: 44px; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+.toolbar { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; background: var(--uiw-bg); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: 12px; }
+.toolbar button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+.toolbar label { display: flex; align-items: center; gap: 6px; padding: 8px; }
+main { width: min(100% - 32px, 1000px); margin: 48px auto; }
+h1 { font-size: clamp(2rem,5vw,3.6rem); letter-spacing: -.045em; margin: 12px 0; }
+p { line-height: 1.6; }
+.eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+.stage { height: 620px; position: relative; overflow: hidden; border: 1px solid var(--uiw-border); border-radius: 24px; background: linear-gradient(160deg, var(--uiw-surface-2), var(--uiw-bg)); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.copy { position: relative; z-index: 2; width: min(90%,440px); margin: 36px; padding: 24px; background: var(--uiw-surface); border-radius: 20px; }
+@media(max-width:600px) { .copy { margin: 16px; padding: 20px; } .stage { height: 580px; } }
+</style></head><body>
+<div class="toolbar" role="group" aria-label="Theme"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox">High contrast</label></div>
+<main><section class="stage" aria-label="Fog Light Background demonstration"><canvas aria-hidden="true"></canvas><div class="copy"><div class="eyebrow">GLSL background / 03</div><h1>Light through fog.</h1><p>Layered volumetric-style fog with a soft light shaft. An atmospheric backdrop for showcases and memorial pages.</p><p>Rendered at half resolution by default; pauses offscreen and freezes under reduced motion.</p></div></section></main>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "Fog tint", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-accent-2", "label": "Light tint", "type": "color", "default": "#7c3aed"}, {"var": "--uiw-intensity", "label": "Effect intensity", "type": "range", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 60}, {"var": "--uiw-density", "label": "Render scale", "type": "range", "min": 25, "max": 100, "step": 5, "unit": "%", "default": 50}, {"var": "--uiw-duration", "label": "Motion preset", "type": "select", "options": [".18s", ".35s", ".6s"], "default": ".35s"}]</script>
+<script>
+const FRAG = "#version 300 es\nprecision highp float;\nuniform vec2 uRes; uniform float uTime; uniform float uIntensity;\nuniform vec3 uAccent; uniform vec3 uAccent2; uniform vec3 uBg; uniform vec3 uSurface;\nout vec4 fragColor;\nfloat hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\nfloat noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y); }\nfloat fbm(vec2 p){ float v = 0.0, a = 0.5; for(int i = 0; i < 4; i++){ v += a * noise(p); p = p * 2.03 + 17.3; a *= 0.5; } return v; }\n\nvoid main(){\n vec2 uv = gl_FragCoord.xy / uRes;\n vec2 p = uv; p.x *= uRes.x / uRes.y;\n float t = uTime;\n float fog1 = fbm(p * 2.4 + vec2(t * 0.016, 0.0));\n float fog2 = fbm(p * 4.6 + vec2(-t * 0.028, t * 0.006) + fog1 * 1.6);\n float fog = clamp(fog1 * 0.65 + fog2 * 0.55, 0.0, 1.0);\n vec2 sun = vec2(0.72 * uRes.x / uRes.y, 0.92);\n float d = length(p - sun);\n float glow = exp(-d * 2.6);\n float rays = pow(max(0.0, 1.0 - abs(atan(p.y - sun.y, p.x - sun.x) + 1.25) * 1.4), 3.0);\n rays *= 0.5 + 0.5 * noise(vec2(atan(p.y - sun.y, p.x - sun.x) * 6.0, t * 0.05));\n vec3 base = mix(uBg, uAccent, 0.20 + 0.25 * uIntensity);\n vec3 col = mix(base, mix(uSurface, uAccent2, 0.25), fog * (0.45 + 0.4 * uIntensity));\n col += glow * mix(uAccent, uSurface, 0.55) * (0.35 + 0.6 * uIntensity);\n col += rays * glow * 1.6 * uIntensity * mix(uSurface, uAccent, 0.4);\n col *= 0.78 + 0.22 * uv.y;\n fragColor = vec4(col, 1.0);\n}";
+
+const root = document.documentElement;
+const stage = document.querySelector('.stage');
+const canvas = stage.querySelector('canvas');
+const rm = matchMedia('(prefers-reduced-motion: reduce)');
+const themeButtons = [...document.querySelectorAll('[data-set-theme]')];
+const contrast = document.getElementById('contrast');
+function theme(value) {
+ if (!themeButtons.some(b => b.dataset.setTheme === value)) return;
+ root.dataset.theme = value;
+ themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === value)));
+ syncColors(); drawStatic();
+}
+function high(value) { if (value === true || value === 'high') root.dataset.contrast = 'high'; else delete root.dataset.contrast; contrast.checked = root.dataset.contrast === 'high'; syncColors(); drawStatic(); }
+themeButtons.forEach(b => b.addEventListener('click', () => theme(b.dataset.setTheme)));
+contrast.addEventListener('change', () => high(contrast.checked));
+window.addEventListener('message', e => {
+ const d = e.data; if (!d || typeof d !== 'object') return;
+ if (d.type === 'uiw-theme') theme(d.theme);
+ if (d.type === 'uiw-contrast') high(d.value);
+ if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') {
+  for (const [k, v] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(k) && (typeof v === 'string' || typeof v === 'number')) root.style.setProperty(k, String(v));
+  readParams(); syncColors(); resize(); drawStatic();
+ }
+});
+const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+let prog = null, uni = {}, scale = 0.5, density = 50, intensity = 0.6, speed = 1;
+function hexRgb(v) { const m = String(v).trim().match(/^#([0-9a-f]{6})$/i); if (!m) return [0.04, 0.37, 1]; const n = parseInt(m[1], 16); return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; }
+function cssVar(name) { return getComputedStyle(root).getPropertyValue(name); }
+function readParams() {
+ const d = parseFloat(cssVar('--uiw-density')); if (Number.isFinite(d)) density = Math.max(25, Math.min(100, d));
+ const i = parseFloat(cssVar('--uiw-intensity')); if (Number.isFinite(i)) intensity = Math.max(0, Math.min(100, i)) / 100;
+ const dur = cssVar('--uiw-duration').trim(); const s = parseFloat(dur) * (dur.endsWith('ms') ? 0.001 : 1);
+ speed = s > 0 ? 0.35 / s : 1;
+ scale = density / 100;
+}
+function syncColors() {
+ if (!gl || !prog) return;
+ gl.uniform3fv(uni.uAccent, hexRgb(cssVar('--uiw-accent')));
+ gl.uniform3fv(uni.uAccent2, hexRgb(cssVar('--uiw-accent-2')));
+ gl.uniform3fv(uni.uBg, hexRgb(cssVar('--uiw-bg')));
+ gl.uniform3fv(uni.uSurface, hexRgb(cssVar('--uiw-surface')));
+}
+function resize() {
+ if (!gl) return;
+ const r = stage.getBoundingClientRect();
+ const eff = scale * Math.min(window.devicePixelRatio || 1, 2);
+ canvas.width = Math.max(2, Math.round(r.width * eff));
+ canvas.height = Math.max(2, Math.round(r.height * eff));
+ gl.viewport(0, 0, canvas.width, canvas.height);
+}
+const VS = '#version 300 es\nlayout(location=0) in vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+let frame = 0, visible = false, start = performance.now(), lastT = 0, slowMs = 0;
+function render(t) {
+ if (!gl || !prog) return;
+ gl.uniform2f(uni.uRes, canvas.width, canvas.height);
+ gl.uniform1f(uni.uTime, t * speed);
+ gl.uniform1f(uni.uIntensity, intensity);
+ gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function drawStatic() { if (rm.matches || document.hidden || !visible) render(4.2); }
+function tick(now) {
+ frame = 0;
+ if (document.hidden || !visible || rm.matches) return;
+ const dt = now - lastT; lastT = now;
+ if (dt > 34 && dt < 250) { slowMs += dt; if (slowMs > 2000 && scale > 0.25) { scale = Math.max(0.25, scale - 0.15); slowMs = 0; resize(); } }
+ else slowMs = Math.max(0, slowMs - dt);
+ render((now - start) / 1000);
+ frame = requestAnimationFrame(tick);
+}
+function gate() {
+ cancelAnimationFrame(frame); frame = 0; lastT = performance.now();
+ if (rm.matches) { render(4.2); return; }
+ if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+}
+if (gl) {
+ const vs = compile(gl.VERTEX_SHADER, VS);
+ const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+ if (vs && fs) {
+  prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) prog = null;
+ }
+ if (prog) {
+  gl.useProgram(prog);
+  for (const n of ['uRes', 'uTime', 'uIntensity', 'uAccent', 'uAccent2', 'uBg', 'uSurface']) uni[n] = gl.getUniformLocation(prog, n);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  readParams(); resize(); syncColors(); render(4.2);
+ }
+}
+window.addEventListener('resize', () => { resize(); drawStatic(); });
+rm.addEventListener('change', gate);
+document.addEventListener('visibilitychange', gate);
+new IntersectionObserver(entries => { const e = [...entries].reverse().find(x => x.target === stage); if (e) { visible = e.isIntersecting; gate(); } }).observe(stage);
+</script></body></html>

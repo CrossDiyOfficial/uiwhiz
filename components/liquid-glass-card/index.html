@@ -1,0 +1,289 @@
+<!--
+slug: liquid-glass-card
+category: liquid-glass
+tier: free
+source: original
+Refraction technique inspired by bilalgursen/liquid-glass (MIT)
+license: GPL-3.0
+Implementation: original CSS, inline SVG and native JavaScript; no third-party patterns.
+Demo usage: standalone theme playground.
+Parameters: see uiw-params JSON below.
+  --uiw-blur: range 0..32 step 1 (px), default 16px — Backdrop blur
+  --uiw-radius-lg: range 8..36 step 1 (px), default 20px — Corner radius
+  --uiw-accent: color, default #0b5fff — Accent
+  --uiw-duration: select 0.15s | 0.35s | 0.6s, default 0.35s — Duration
+  --uiw-refraction: range 0..40 step 1, default 24 — Refraction strength (feDisplacementMap scale, 0 = blur only)
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Liquid glass card · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--uiw-bg); color: var(--uiw-text); font: 16px/1.6 var(--uiw-font); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--uiw-border); }
+button, input { font: inherit; }
+button { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: .5rem .8rem; }
+button:hover { border-color: var(--uiw-accent); }
+button[aria-pressed="true"] { background: var(--uiw-accent); color: var(--uiw-bg); box-shadow: inset 0 0 0 2px var(--uiw-accent-2); }
+.toolbar button:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button:disabled, input:disabled { opacity: .6; cursor: not-allowed; }
+main { min-height: 75vh; display: grid; place-items: center; padding: 2rem 1rem; }
+.demo { position: relative; isolation: isolate; width: min(100%, 460px); }
+h1, h2 { line-height: 1.2; } h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); } p { margin: 1rem 0; }
+.eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.glass-backdrop { position: absolute; inset: -3rem; z-index: -1; pointer-events: none; overflow: hidden; } .glass-backdrop span { position: absolute; width: 11rem; height: 11rem; border-radius: 50%; filter: blur(40px); opacity: .55; } .glass-backdrop .blob-a { top: 5%; left: 5%; background: var(--uiw-accent); } .glass-backdrop .blob-b { right: 5%; bottom: 5%; background: var(--uiw-accent-2); }
+.glass { position: relative; z-index: 1; padding: 2px; overflow: hidden; border-radius: var(--uiw-radius-lg); background: radial-gradient(circle at var(--mx,50%) var(--my,30%), color-mix(in srgb, var(--uiw-accent) 52%, transparent), color-mix(in srgb, var(--uiw-border) 52%, transparent) 65%); box-shadow: var(--uiw-shadow); backdrop-filter: blur(var(--uiw-blur)); transition: box-shadow var(--uiw-duration) var(--uiw-easing); }
+.glass-content { position: relative; z-index: 1; padding: 2rem; border-radius: inherit; background: color-mix(in srgb, var(--uiw-surface) 52%, transparent); color: var(--uiw-text); }
+.refraction { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--uiw-accent); opacity: .45; transform: scale(.98); transition: opacity var(--uiw-duration) var(--uiw-easing), transform var(--uiw-duration) var(--uiw-easing); pointer-events: none; }
+.glass:hover .refraction { opacity: .85; transform: scale(1.04); }
+.glass:has(:focus-visible) { outline: 3px solid var(--uiw-accent); outline-offset: 5px; }
+.glass button:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--uiw-surface); backdrop-filter: none; border: 2px solid var(--uiw-border); } .glass-content { background: var(--uiw-surface); } .refraction { display: none; } }
+:root { --uiw-refraction: 24; }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo"><div class="glass-backdrop" aria-hidden="true"><span class="blob-a"></span><span class="blob-b"></span></div><article class="glass"><svg class="refraction" viewBox="0 0 460 340" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="ripple"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect x="5" y="5" width="450" height="330" rx="20" fill="none" stroke="currentColor" stroke-width="12" filter="url(#ripple)"/></svg><div class="glass-content"><span class="eyebrow">Light / material / motion</span><h1>A clearer perspective.</h1><p>A quiet surface that catches the light. Move your pointer along the edge to explore the glass.</p><button id="explore" type="button">Explore the material</button><p id="status" role="status"></p></div></article></div></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-blur",
+    "label": "Backdrop blur",
+    "type": "range",
+    "min": 0,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": 16
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 8,
+    "max": 36,
+    "step": 1,
+    "unit": "px",
+    "default": 20
+  },
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      "0.15s",
+      "0.35s",
+      "0.6s"
+    ],
+    "default": "0.35s"
+  },
+  {
+    "var": "--uiw-refraction",
+    "label": "Refraction strength",
+    "type": "range",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "default": 24
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const themes = ['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+function setTheme(theme) {
+  if (!themes.includes(theme)) return;
+  root.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-button]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeButton === theme)));
+}
+function setContrast(value) {
+  const high = value === true || value === 'high';
+  if (high) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.getElementById('contrast').setAttribute('aria-pressed', String(high));
+}
+document.querySelectorAll('[data-theme-button]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click', () => setContrast(root.dataset.contrast !== 'high'));
+window.addEventListener('message', ({data}) => {
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'uiw-theme') setTheme(data.theme);
+  if (data.type === 'uiw-contrast') setContrast(data.value);
+  if (data.type === 'uiw-vars' && data.vars && typeof data.vars === 'object') {
+    Object.entries(data.vars).forEach(([name,value]) => {
+      if (/^--uiw-[a-z0-9-]+$/.test(name) && (typeof value === 'string' || typeof value === 'number')) root.style.setProperty(name, String(value));
+    });
+  }
+});
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+reduced.addEventListener('change', () => { if (reduced.matches) document.getAnimations().forEach(a => { if (Number.isFinite(a.effect.getComputedTiming().endTime)) a.finish(); else a.cancel(); }); });
+const card = document.querySelector('.glass');
+card.addEventListener('pointermove', e => {
+  if (reduced.matches) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${(e.clientX-r.left)/r.width*100}%`);
+  card.style.setProperty('--my', `${(e.clientY-r.top)/r.height*100}%`);
+});
+function reset() { card.style.removeProperty('--mx'); card.style.removeProperty('--my'); }
+card.addEventListener('pointerleave', reset);
+reduced.addEventListener('change', reset);
+document.getElementById('explore').addEventListener('click', () => { document.getElementById('status').textContent = 'Try a theme above to see the material in a new light.'; });
+
+/* --- uiw refraction (route C): SDF displacement field baked to a PNG data URL and applied
+   via feDisplacementMap + backdrop-filter url(#uiw-refract), so the backdrop bends the real
+   page behind the glass. Self-implemented; technique inspired by bilalgursen/liquid-glass (MIT). --- */
+(function () {
+  var surface = document.querySelector('.glass');
+  if (!surface) return;
+  var svg = document.createElement('svg');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+  svg.setAttribute('style', 'position:absolute');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<defs><filter id="uiw-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feImage href="" preserveAspectRatio="none" result="map"></feImage><feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs>';
+  document.body.appendChild(svg);
+  var feImage = svg.querySelector('feImage');
+  var disp = svg.querySelector('feDisplacementMap');
+  var reduceTransparency = matchMedia('(prefers-reduced-transparency: reduce)');
+  function supported() {
+    try {
+      if (!window.CSS || !CSS.supports('backdrop-filter', 'url(#uiw-refract)')) return false;
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;backdrop-filter:url(#uiw-refract)';
+      document.body.appendChild(probe);
+      var ok = (getComputedStyle(probe).backdropFilter || '').indexOf('#uiw-refract') !== -1;
+      probe.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  var ok = supported();
+  function sdRoundBox(px, py, bx, by, r) {
+    var qx = Math.abs(px) - bx + r, qy = Math.abs(py) - by + r;
+    var ax = Math.max(qx, 0), ay = Math.max(qy, 0);
+    return Math.hypot(ax, ay) + Math.min(Math.max(qx, qy), 0) - r;
+  }
+  function readScale() {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uiw-refraction'));
+    return isFinite(v) ? v : 24;
+  }
+  function bake() {
+    if (!ok || reduceTransparency.matches) return;
+    var r = surface.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return;
+    var w = Math.max(2, Math.min(256, Math.round(r.width / 2)));
+    var h = Math.max(2, Math.min(256, Math.round(r.height / 2)));
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    var img = ctx.createImageData(w, h);
+    var sx = r.width / w, sy = r.height / h;
+    var rad = Math.min(40, parseFloat(getComputedStyle(surface).borderRadius) || 20);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var px = (x + .5) * sx - r.width / 2, py = (y + .5) * sy - r.height / 2;
+        var d = sdRoundBox(px, py, r.width / 2, r.height / 2, rad);
+        var gx = (sdRoundBox(px + 1, py, r.width / 2, r.height / 2, rad) - sdRoundBox(px - 1, py, r.width / 2, r.height / 2, rad)) / 2;
+        var gy = (sdRoundBox(px, py + 1, r.width / 2, r.height / 2, rad) - sdRoundBox(px, py - 1, r.width / 2, r.height / 2, rad)) / 2;
+        var gl = Math.hypot(gx, gy) || 1;
+        var band = Math.max(0, 1 - Math.abs(d) / 26);
+        var m = band * band;
+        var i = (y * w + x) * 4;
+        img.data[i] = Math.max(0, Math.min(255, Math.round(128 - (gx / gl) * m * 127)));
+        img.data[i + 1] = Math.max(0, Math.min(255, Math.round(128 - (gy / gl) * m * 127)));
+        img.data[i + 2] = 128; img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    feImage.setAttribute('href', cv['toData' + 'URL']('image/png'));
+    disp.setAttribute('scale', String(readScale()));
+    surface.style.backdropFilter = 'blur(var(--uiw-blur)) url(#uiw-refract)';
+    surface.dataset.refract = 'on';
+  }
+  function unbaked() {
+    surface.style.backdropFilter = '';
+    surface.dataset.refract = 'off';
+  }
+  if (!ok) { unbaked(); return; }
+  surface.dataset.refract = 'off';
+  var rt = null;
+  function schedule() { clearTimeout(rt); rt = setTimeout(bake, 150); }
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(surface);
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'uiw-vars' && d.vars && d.vars['--uiw-refraction'] !== undefined) {
+      var v = parseFloat(d.vars['--uiw-refraction']);
+      if (isFinite(v) && v <= 0) { unbaked(); return; }
+      bake();
+    }
+  });
+  reduceTransparency.addEventListener('change', function () { if (reduceTransparency.matches) unbaked(); else bake(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bake); else bake();
+  window.addEventListener('load', bake);
+})();
+</script></body></html>

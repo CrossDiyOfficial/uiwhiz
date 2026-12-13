@@ -1,0 +1,252 @@
+<!--
+slug: themed-dashboard-panel
+category: theme-showcases
+tier: pro
+subclass: block
+source: animated-bento-grid + animated-number-counter + spotlight-hover-card (transplanted; see README Reuse map)
+license: GPL-3.0
+adaptation: Composed from audited UIWhiz sources; see README Reuse map.
+dogfooding: Standalone UIWhiz full-section theme preview.
+size-note: Complete block embeds multiple reused components and canonical tokens; allowance ≤60 KB.
+Parameters:
+  --uiw-accent: color CSS color, default #0b5fff — Accent
+  --uiw-accent-2: color CSS color, default #7c3aed — Accent 2
+  --uiw-radius-lg: range 8–32px, step 1, default 20px — Corner radius
+  --uiw-duration: select .2s, .35s, .6s, default .35s — Duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>themed-dashboard-panel · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button, input { font: inherit; }
+button, .action { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); padding: .65rem 1rem; border-radius: var(--uiw-radius); }
+button:hover, .action:hover { background: var(--uiw-surface-2); }
+button:active { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+button:disabled { cursor: wait; }
+button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+a { color: var(--uiw-text); text-underline-offset: .25em; }
+.toolbar { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem; background: var(--uiw-surface); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: .75rem; padding: .4rem .6rem; }
+.toolbar label { font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+main { min-height: calc(100svh - 100px); display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.demo { width: min(100%, 960px); }
+.eyebrow { color: var(--uiw-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { line-height: 1.1; letter-spacing: -.04em; }
+.muted { color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
+.decoration { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.toolbar { position: sticky; top: 0; z-index: 100; }
+[hidden] { display: none !important; }
+.sr-only { overflow: hidden; border: 0; }
+svg { pointer-events: none; }
+button, a { touch-action: manipulation; }
+main { width: 100%; }
+
+.bento { display: grid; grid-template-columns: repeat(4,minmax(0,1fr));  gap: 24px; }
+.cell { padding: 1.5rem; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); background: var(--uiw-surface); transition: transform var(--uiw-duration) var(--uiw-easing), box-shadow var(--uiw-duration), opacity var(--uiw-duration); box-shadow: var(--uiw-shadow); }
+.cell:hover { transform: translateY(-5px); box-shadow: 0 18px 44px color-mix(in srgb, var(--uiw-text) 26%, transparent); }
+.cell.linked { transform: scale(.98); }
+.spotlight { position: relative; padding: 2px; border-radius: var(--uiw-radius-lg); background: radial-gradient(circle at var(--mx,50%) var(--my,0%), var(--uiw-accent), var(--uiw-border) 65%); box-shadow: var(--uiw-shadow); }
+.inner { position: relative; background: var(--uiw-surface); border-radius: inherit; padding: 2rem; }
+.spot-glow { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(circle at var(--mx,50%) var(--my,0%), var(--uiw-accent), var(--uiw-surface) 70%); opacity: .14; transition: opacity var(--uiw-duration) var(--uiw-easing); }
+.spotlight:hover .spot-glow { opacity: .3; }
+.copy { position: relative; background: var(--uiw-surface); color: var(--uiw-text); padding: .5rem; border-radius: var(--uiw-radius-lg); }
+
+.dashboard { width: min(100%,1120px); }
+.dashboard-header { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+.dashboard-header h1 { font-size: clamp(2rem,4vw,3rem); margin-bottom: 12px; }
+.period { align-self: end; color: var(--uiw-text-muted); }
+.cell { min-width: 0; padding: 2px; position: relative; }
+.inner { height: 100%; padding: 16px; }
+.copy { padding: 8px; z-index: 1; }
+.spot-glow { z-index: 0; }
+.cell-skin { position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--uiw-accent); pointer-events: none; z-index: -1; }
+.number { pointer-events: none; display: block; font-size: clamp(1.8rem,3.2vw,2.8rem); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.stat-label { color: var(--uiw-text); margin-bottom: 12px; }
+.trend { font-size: .85rem; margin: 12px 0 0; color: var(--uiw-text); }
+.chart { grid-column: span 3; }
+.services { grid-column: span 1; }
+.sparkline { display: block; width: 100%; height: 170px; margin: 24px 0; pointer-events: none; }
+.sparkline polyline { stroke: var(--uiw-accent); stroke-width: 3; fill: none; vector-effect: non-scaling-stroke; }
+.sparkline polygon { fill: color-mix(in srgb,var(--uiw-accent) 12%,var(--uiw-surface)); }
+.chart-labels { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.chart-labels span { display: block; font-size: .85rem; }
+.service-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
+.service-list li { display: grid; gap: 8px; }
+.badge { display: inline-flex; justify-self: start; align-items: center; gap: 8px; padding: 5px 8px; border: 1px solid var(--uiw-success); border-radius: 40px; color: var(--uiw-text); background: color-mix(in srgb,var(--uiw-success) 6%,var(--uiw-surface)); font-size: .8rem; }
+.badge span { background: var(--uiw-surface); border-radius: 8px; padding: 0 3px; }
+.badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--uiw-success); }
+.badge.degraded { border-color: var(--uiw-accent-2); background: color-mix(in srgb,var(--uiw-accent-2) 6%,var(--uiw-surface)); }
+.badge.degraded::before { background: var(--uiw-accent-2); }
+.badge.incident { border-color: var(--uiw-error); background: color-mix(in srgb,var(--uiw-error) 6%,var(--uiw-surface)); }
+.badge.incident::before { background: var(--uiw-error); }
+@media(max-width:900px) { .bento { grid-template-columns: repeat(2,minmax(0,1fr)); } .chart,.services { grid-column: span 2; } }
+@media(max-width:500px) { .bento { grid-template-columns: 1fr; } .chart,.services { grid-column: auto; } }
+@media(hover:none), (prefers-reduced-motion:reduce) { .cell:hover,.cell.linked { transform: none; opacity: 1; } }
+
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox"> High contrast</label></nav>
+<main><section class="dashboard" aria-labelledby="dashboard-title"><header class="dashboard-header"><div><p class="eyebrow">Forma / workspace analytics</p><h1 id="dashboard-title">Your momentum, in view.</h1><p class="muted">A sample snapshot of the work that moves your business forward.</p></div><p class="period">November 1–30 · Demo data</p></header><div class="bento stats"><article class="cell spotlight "><div class="cell-skin" aria-hidden="true"></div><div class="inner"><div class="spot-glow" aria-hidden="true"></div><div class="copy"><h2 class="stat-label">Revenue</h2><span class="number" aria-hidden="true" data-target="128450" data-decimals="0" data-prefix="$" data-suffix="">$128,450</span><span class="sr-only">$128,450</span><p class="trend">+12.8% from last month</p></div></div></article><article class="cell spotlight "><div class="cell-skin" aria-hidden="true"></div><div class="inner"><div class="spot-glow" aria-hidden="true"></div><div class="copy"><h2 class="stat-label">Active users</h2><span class="number" aria-hidden="true" data-target="12480" data-decimals="0" data-prefix="" data-suffix="">12,480</span><span class="sr-only">12,480</span><p class="trend">+840 from last month</p></div></div></article><article class="cell spotlight "><div class="cell-skin" aria-hidden="true"></div><div class="inner"><div class="spot-glow" aria-hidden="true"></div><div class="copy"><h2 class="stat-label">Conversion</h2><span class="number" aria-hidden="true" data-target="4.82" data-decimals="2" data-prefix="" data-suffix="%">4.82%</span><span class="sr-only">4.82%</span><p class="trend">+0.32 percentage points</p></div></div></article><article class="cell spotlight "><div class="cell-skin" aria-hidden="true"></div><div class="inner"><div class="spot-glow" aria-hidden="true"></div><div class="copy"><h2 class="stat-label">Churn</h2><span class="number" aria-hidden="true" data-target="1.24" data-decimals="2" data-prefix="" data-suffix="%">1.24%</span><span class="sr-only">1.24%</span><p class="trend">−0.18 percentage points</p></div></div></article><article class="cell spotlight chart"><div class="cell-skin" aria-hidden="true"></div><div class="inner"><div class="spot-glow" aria-hidden="true"></div><div class="copy"><p class="eyebrow">Revenue over time</p><h2>A steady climb</h2><p>Daily revenue · November 1–30</p><svg class="sparkline" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,170 0,135 55,110 110,120 165,76 220,92 275,61 330,72 385,40 440,52 495,22 550,34 600,12 600,170"/><polyline points="0,135 55,110 110,120 165,76 220,92 275,61 330,72 385,40 440,52 495,22 550,34 600,12"/></svg><div class="chart-labels"><div><span>Minimum · Nov 1</span><strong>$2,840</strong></div><div><span>Maximum · Nov 30</span><strong>$5,960</strong></div><div><span>Current · Nov 30</span><strong>$5,960</strong></div></div></div></div></article><article class="cell spotlight services"><div class="cell-skin" aria-hidden="true"></div><div class="inner"><div class="spot-glow" aria-hidden="true"></div><div class="copy"><p class="eyebrow">Service health</p><h2>Live at a glance</h2><ul class="service-list"><li>Core API <span class="badge"><span>Operational</span></span></li><li>File delivery <span class="badge"><span>Operational</span></span></li><li>Search indexing <span class="badge degraded"><span>Degraded</span></span></li><li>Mail delivery <span class="badge incident"><span>Incident</span></span></li></ul></div></div></article></div></section></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Accent 2",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 8,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ms = () => { const v = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return (parseFloat(v) || .35) * (v.endsWith('ms') ? 1 : 1000); };
+const themeButtons = document.querySelectorAll('[data-set-theme]');
+function theme(value) { if (![...themeButtons].some(b => b.dataset.setTheme === value)) return; root.dataset.theme = value; themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === value))); }
+function contrast(value) { root.toggleAttribute('data-contrast', value); if (value) root.dataset.contrast = 'high'; document.querySelector('#contrast').checked = value; }
+themeButtons.forEach(b => b.addEventListener('click', () => theme(b.dataset.setTheme)));
+document.querySelector('#contrast').addEventListener('change', e => contrast(e.target.checked));
+window.addEventListener('message', e => { const d=e.data; if (!d || typeof d !== 'object') return; if (d.type === 'uiw-theme') theme(d.theme); if (d.type === 'uiw-contrast') contrast(d.value === 'high' || d.value === true); if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') { for (const [key,value] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(key) && ['string','number'].includes(typeof value)) root.style.setProperty(key,String(value)); window.dispatchEvent(new Event('uiw-vars-updated')); } });
+
+const durationMs = ms;
+
+const numbers=[...document.querySelectorAll('.number')], cells=[...document.querySelectorAll('.cell')];
+let counterFrame=0, elapsed=0, lastTime=0, entered=false, completed=false, panelVisible=false;
+function format(el,value){const decimals=Number(el.dataset.decimals);return el.dataset.prefix+value.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals})+el.dataset.suffix;}
+function final(){numbers.forEach(el=>{el.textContent=format(el,Number(el.dataset.target));el.nextElementSibling.textContent=el.textContent;});}
+
+function tick(now){
+ counterFrame=0;
+ if(!panelVisible||document.hidden)return;
+ if(motion.matches){final();completed=true;return;}
+ elapsed+=lastTime?now-lastTime:0;lastTime=now;
+ const t=Math.min(1,elapsed/(ms()*5)),eased=t===1?1:1-Math.pow(2,-10*t);
+ numbers.forEach(el=>el.textContent=format(el,Number(el.dataset.target)*eased));
+ if(t<1)counterFrame=requestAnimationFrame(tick);else{completed=true;final();}
+}
+function syncCounters(){
+ cancelAnimationFrame(counterFrame);counterFrame=0;lastTime=0;
+ if(motion.matches){final();completed=true;return;}
+ if(entered&&!completed&&panelVisible&&!document.hidden)counterFrame=requestAnimationFrame(tick);
+}
+final();
+const entrances=[];
+const observer=new IntersectionObserver(entries=>{
+ panelVisible=entries.some(e=>e.isIntersecting);
+ if(panelVisible&&!entered){entered=true;numbers.forEach(el=>el.textContent=format(el,0));
+  if(!motion.matches)cells.forEach((cell,i)=>{const skin=cell.querySelector('.cell-skin');entrances.push(skin.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:ms()*1.8,delay:i*ms()*.18,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));});
+ }
+ syncCounters();pauseEntrances();
+},{threshold:.1});observer.observe(document.querySelector('.stats'));
+function pauseEntrances(){entrances.forEach(a=>{if(a.playState==='finished'||a.playState==='idle')return;panelVisible&&!document.hidden?a.play():a.pause();});}
+document.addEventListener('visibilitychange',()=>{syncCounters();pauseEntrances();});
+motion.addEventListener('change',()=>{if(motion.matches){entrances.forEach(a=>a.cancel());cells.forEach(c=>c.classList.remove('linked'));}syncCounters();});
+cells.forEach(cell=>{cell.addEventListener('pointerenter',e=>{if(motion.matches||e.pointerType==='touch')return; const a=cell.getBoundingClientRect(); cells.forEach(other=>{const b=other.getBoundingClientRect(); other.classList.toggle('linked',other!==cell && b.top<a.bottom && b.bottom>a.top);});}); cell.addEventListener('pointerleave',()=>cells.forEach(c=>c.classList.remove('linked')));});
+
+cells.forEach(card=>{
+card.addEventListener('pointermove', e => {
+  if (motion.matches) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${(e.clientX-r.left)/r.width*100}%`);
+  card.style.setProperty('--my', `${(e.clientY-r.top)/r.height*100}%`);
+});
+function reset() { card.style.removeProperty('--mx'); card.style.removeProperty('--my'); }
+card.addEventListener('pointerleave', reset); motion.addEventListener('change', reset);
+
+});
+
+</script></body></html>

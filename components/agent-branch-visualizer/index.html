@@ -1,0 +1,398 @@
+<!--
+slug: agent-branch-visualizer
+category: agent-interface
+tier: pro
+series: ai-agent
+source: original — in-house implementation per BRIEF-CAT9; no third-party code
+license: GPL-3.0
+Parameters: see uiw-params JSON below.
+  --uiw-accent: color, default #0b5fff — First focus node color
+  --uiw-accent-2: color, default #7c3aed — Second focus node color
+  --uiw-radius-lg: range 8..28 step 1 (px), default 20px — Node corner radius
+  --uiw-duration: select .2s/.35s/.6s, default .35s — Entrance duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent Branch Visualizer · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--uiw-bg); color: var(--uiw-text); font: 16px/1.6 var(--uiw-font); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--uiw-border); }
+button, input { font: inherit; }
+button { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: .5rem .8rem; }
+button:hover { border-color: var(--uiw-accent); }
+button[aria-pressed="true"] { background: var(--uiw-accent); color: var(--uiw-bg); box-shadow: inset 0 0 0 2px var(--uiw-accent-2); }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+main { padding: 2rem 1rem 3rem; display: grid; place-items: center; }
+.demo { width: min(100%, 860px); }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.2; }
+.eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.demo-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.summary { color: var(--uiw-text-muted); font-size: .92rem; margin: .4rem 0 1rem; }
+.diagram { border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); background: var(--uiw-surface); padding: .6rem; overflow: auto; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.node { cursor: pointer; }
+.node rect { fill: var(--uiw-surface-2); stroke: var(--uiw-border); stroke-width: 1.5; }
+.node text { fill: var(--uiw-text); font-size: 12px; font-family: var(--uiw-font); }
+.node--focus-1 rect { stroke: var(--uiw-accent); stroke-width: 2.5; }
+.node--focus-2 rect { stroke: var(--uiw-accent-2); stroke-width: 2.5; }
+.node--checkpoint rect { stroke-dasharray: 5 3; }
+.node--rolled rect { opacity: .45; stroke-dasharray: 2 3; }
+.node--rolled text { opacity: .55; }
+.node--selected rect { stroke: var(--uiw-accent); stroke-width: 3; }
+.edge { fill: none; stroke: var(--uiw-text-muted); stroke-width: 1.5; }
+.lane-label { fill: var(--uiw-text-muted); font-size: 11px; font-family: var(--uiw-font); }
+.lane-band { fill: var(--uiw-surface-2); opacity: .35; }
+.more-node rect { fill: none; stroke: var(--uiw-text-muted); stroke-dasharray: 4 3; }
+.more-node text { fill: var(--uiw-text-muted); font-size: 12px; font-family: var(--uiw-font); }
+.panel { border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); background: var(--uiw-surface); padding: 1rem 1.1rem; margin-top: 1rem; }
+.panel h2 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.panel p { margin: .3rem 0; }
+.panel .actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .7rem; }
+.btn-danger { background: var(--uiw-error); color: var(--uiw-bg); border-color: transparent; font-weight: 700; }
+.readout { color: var(--uiw-text-muted); font-size: .9rem; margin-top: .8rem; min-height: 1.4em; }
+.table-wrap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" data-theme-button="christmas" aria-pressed="false">christmas</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo"><span class="eyebrow">AI Agent Interface · 88 · Pro</span><h1>Agent branch visualizer</h1><p>One engine for activity logs and checkpoints: parallel agent branches as swimlanes, git-style checkpoint nodes you can roll back to. Short static logs only — virtual scrolling is a later batch, not this one.</p>
+<div class="demo-actions"><button id="stress" type="button" aria-pressed="false">Stress: 15 nodes</button><button id="reset" type="button">Reset demo</button></div>
+<p class="summary" id="summary" role="status"></p>
+<div class="diagram"><svg id="svg" role="img" aria-label="Branch diagram"></svg></div>
+<div class="panel" id="panel"><h2 id="panel-title">Select a checkpoint</h2><p id="panel-body">Click a dashed checkpoint node in the diagram (or tab to it and press Enter) to inspect it and roll back.</p><div class="actions" id="panel-actions" hidden><button type="button" class="btn-danger" id="rollback">Roll back to this checkpoint</button></div><div class="actions" id="confirm-actions" hidden><span>Roll back to this checkpoint? Later nodes on this branch will be dimmed and tagged rolled back.</span><button type="button" class="btn-danger" id="confirm">Confirm rollback</button><button type="button" id="cancel">Cancel</button></div></div>
+<p class="readout" id="readout" aria-live="off"></p>
+<div class="table-wrap"><table class="uiw-data-table" id="datatable"><thead><tr><th>Item</th><th>Label</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+</div></main>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "First focus node color", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-accent-2", "label": "Second focus node color", "type": "color", "default": "#7c3aed"}, {"var": "--uiw-radius-lg", "label": "Node corner radius", "type": "range", "min": 8, "max": 28, "step": 1, "unit": "px", "default": 20}, {"var": "--uiw-duration", "label": "Entrance duration", "type": "select", "options": [".2s", ".35s", ".6s"], "default": ".35s"}]</script>
+<script type="application/json" id="uiw-data">{"nodes": [{"id": "n1", "label": "Plan trip", "branch": "main", "status": "done"}, {"id": "n2", "label": "Search flights", "branch": "main", "status": "done", "focus": true}, {"id": "n3", "label": "Checkpoint: fares", "branch": "main", "checkpoint": true, "status": "done"}, {"id": "n4", "label": "Book hotel", "branch": "main", "status": "done"}, {"id": "n5", "label": "Try budget stays", "branch": "feature", "status": "done"}, {"id": "n6", "label": "Compare options", "branch": "feature", "status": "running"}, {"id": "n7", "label": "Merge pick", "branch": "main", "status": "done"}], "edges": [{"from": "n1", "to": "n2"}, {"from": "n2", "to": "n3"}, {"from": "n3", "to": "n4"}, {"from": "n3", "to": "n5"}, {"from": "n5", "to": "n6"}, {"from": "n6", "to": "n7"}, {"from": "n4", "to": "n7"}]}</script>
+<script>
+const root = document.documentElement;
+const themes = ['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula','christmas'];
+function setTheme(theme) {
+  if (!themes.includes(theme)) return;
+  root.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-button]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeButton === theme)));
+}
+function setContrast(value) {
+  const high = value === true || value === 'high';
+  if (high) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.getElementById('contrast').setAttribute('aria-pressed', String(high));
+}
+document.querySelectorAll('[data-theme-button]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click', () => setContrast(root.dataset.contrast !== 'high'));
+window.addEventListener('message', ({data}) => {
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'uiw-theme') setTheme(data.theme);
+  if (data.type === 'uiw-contrast') setContrast(data.value);
+  if (data.type === 'uiw-vars' && data.vars && typeof data.vars === 'object') {
+    Object.entries(data.vars).forEach(([name, value]) => {
+      if (/^--uiw-[a-z0-9-]+$/.test(name) && (typeof value === 'string' || typeof value === 'number')) root.style.setProperty(name, String(value));
+    });
+  }
+  if (data.type === 'uiw-data' && typeof window.__uiwApplyData === 'function') window.__uiwApplyData(data.data);
+});
+const CAPS = { maxNodes: 12, maxEdges: 16, maxBranches: 4, maxFocus: 2, svgBudget: 220 };
+const svg = document.getElementById('svg');
+const NS = svg.namespaceURI;
+const summaryEl = document.getElementById('summary');
+const readoutEl = document.getElementById('readout');
+const tableBody = document.querySelector('#datatable tbody');
+const panelTitle = document.getElementById('panel-title');
+const panelBody = document.getElementById('panel-body');
+const panelActions = document.getElementById('panel-actions');
+const confirmActions = document.getElementById('confirm-actions');
+const live = document.getElementById('live');
+let lastValid = null;
+let rolledBack = new Set();
+let selectedId = null;
+let liveVersion = 0;
+function announce(text) {
+  const v = ++liveVersion;
+  requestAnimationFrame(() => { if (v === liveVersion) live.textContent = text; });
+}
+function trunc(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function el(name, attrs, parent) {
+  const n = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function valid(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.nodes) || !Array.isArray(data.edges)) return false;
+  const ids = new Set();
+  for (const n of data.nodes) {
+    if (!n || typeof n.id !== 'string' || typeof n.label !== 'string' || ids.has(n.id)) return false;
+    ids.add(n.id);
+  }
+  for (const e of data.edges) {
+    if (!e || typeof e.from !== 'string' || typeof e.to !== 'string') return false;
+  }
+  return true;
+}
+function layout(data) {
+  const nodes = data.nodes;
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const depth = new Map(nodes.map(n => [n.id, 0]));
+  for (let i = 0; i < 12; i++) {
+    for (const e of data.edges) {
+      if (!byId.has(e.from) || !byId.has(e.to)) continue;
+      const d = depth.get(e.from) + 1;
+      if (d > depth.get(e.to)) depth.set(e.to, d);
+    }
+  }
+  const branches = [];
+  for (const n of nodes) { const b = n.branch || 'main'; if (!branches.includes(b)) branches.push(b); }
+  const laneH = 76;
+  const stack = new Map();
+  const pos = new Map();
+  for (const n of nodes) {
+    const b = branches.indexOf(n.branch || 'main');
+    const col = depth.get(n.id);
+    const key = b + ':' + col;
+    const s = stack.get(key) || 0;
+    stack.set(key, s + 1);
+    pos.set(n.id, { x: 24 + col * 190, y: 34 + b * laneH + s * 56, w: 150, h: 44, lane: b, col });
+  }
+  const maxCol = Math.max(0, ...Array.from(depth.values()));
+  const width = 24 + (maxCol + 1) * 190 + 24;
+  const height = 34 + branches.length * laneH + 30;
+  return { byId, depth, branches, pos, width, height, laneH };
+}
+function render(data) {
+  const shownNodes = data.nodes.slice(0, CAPS.maxNodes);
+  const shownEdges = data.edges.filter(e => shownNodes.some(n => n.id === e.from) && shownNodes.some(n => n.id === e.to)).slice(0, CAPS.maxEdges);
+  const omitted = (data.nodes.length - shownNodes.length) + (data.edges.length - shownEdges.length);
+  const L = layout({ nodes: shownNodes, edges: shownEdges });
+  svg.setAttribute('viewBox', `0 0 ${L.width} ${L.height}`);
+  svg.innerHTML = '';
+  const defs = el('defs', {}, svg);
+  const marker = el('marker', { id: 'uiw-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+  el('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: 'var(--uiw-text-muted)' }, marker);
+  L.branches.slice(0, CAPS.maxBranches).forEach((b, i) => {
+    el('rect', { class: 'lane-band', x: 8, y: 24 + i * L.laneH, width: L.width - 16, height: L.laneH - 8, rx: 10 }, svg);
+    const t = el('text', { class: 'lane-label', x: 16, y: 24 + i * L.laneH + 16 }, svg);
+    t.textContent = 'branch: ' + b;
+  });
+  for (const e of shownEdges) {
+    const a = L.pos.get(e.from), b = L.pos.get(e.to);
+    if (!a || !b) continue;
+    const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2;
+    const mx = (x1 + x2) / 2;
+    el('path', { class: 'edge', d: `M ${x1} ${y1} H ${mx} V ${y2} H ${x2}`, 'marker-end': 'url(#uiw-arrow)' }, svg);
+  }
+  let focusSeen = 0;
+  for (const n of shownNodes) {
+    const p = L.pos.get(n.id);
+    const g = el('g', { class: 'node', tabindex: '0', role: 'button', 'aria-label': `${n.label} — ${n.checkpoint ? 'checkpoint, ' : ''}${n.branch || 'main'} branch${rolledBack.has(n.id) ? ', rolled back' : ''}`, 'data-node': n.id }, svg);
+    if (n.focus === true && focusSeen < CAPS.maxFocus) { g.classList.add(focusSeen === 0 ? 'node--focus-1' : 'node--focus-2'); focusSeen++; }
+    if (n.checkpoint) g.classList.add('node--checkpoint');
+    if (rolledBack.has(n.id)) g.classList.add('node--rolled');
+    if (selectedId === n.id) g.classList.add('node--selected');
+    el('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: 10 }, g);
+    const t = el('text', { x: p.x + 10, y: p.y + 27 }, g);
+    t.textContent = trunc(n.label, 14);
+    if (n.checkpoint) {
+      const dot = el('circle', { cx: p.x + p.w - 14, cy: p.y + 12, r: 4, fill: 'var(--uiw-accent)' }, g);
+      dot.setAttribute('aria-hidden', 'true');
+    }
+    const pick = () => selectNode(n.id);
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  }
+  if (omitted > 0) {
+    const y = 34 + L.branches.length * L.laneH - 6;
+    const g = el('g', { class: 'more-node' }, svg);
+    el('rect', { x: 24, y, width: 150, height: 34, rx: 8 }, g);
+    const t = el('text', { x: 34, y: y + 22 }, g);
+    t.textContent = `+${omitted} more`;
+  }
+  // Enforce CAPS.svgBudget: trim drawn edges, then nodes, until within budget.
+  // (With the node/edge caps above this never triggers; the guard makes the
+  // declared budget a real constraint rather than documentation.)
+  let guard = 0;
+  while (svg.querySelectorAll('*').length > CAPS.svgBudget && guard++ < 100) {
+    const edges = svg.querySelectorAll('.edge');
+    if (edges.length) { edges[edges.length - 1].remove(); continue; }
+    const nodes = svg.querySelectorAll('.node');
+    if (nodes.length) { nodes[nodes.length - 1].remove(); continue; }
+    break;
+  }
+  const checkpoints = shownNodes.filter(n => n.checkpoint).length;
+  const rb = shownNodes.filter(n => rolledBack.has(n.id)).length;
+  summaryEl.textContent = `Branch view, ${shownNodes.length} of ${data.nodes.length} nodes, ${Math.min(L.branches.length, CAPS.maxBranches)} branches, ${checkpoints} checkpoint${checkpoints === 1 ? '' : 's'}${rb ? `, ${rb} rolled back` : ''}${omitted ? `, +${omitted} more` : ''}`;
+  svg.setAttribute('aria-label', summaryEl.textContent);
+  tableBody.innerHTML = '';
+  for (const n of data.nodes) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>node</td><td></td><td>${(n.branch || 'main')} / ${n.checkpoint ? 'checkpoint' : 'step'} / ${n.status || ''}</td>`;
+    tr.children[1].textContent = n.label;
+    tableBody.appendChild(tr);
+  }
+  for (const e of data.edges) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>edge</td><td></td><td>${e.from} → ${e.to}</td>`;
+    tr.children[1].textContent = (e.label || '');
+    tableBody.appendChild(tr);
+  }
+}
+function selectNode(id) {
+  const n = lastValid.nodes.find(x => x.id === id);
+  if (!n) return;
+  selectedId = id;
+  confirmActions.hidden = true;
+  if (n.checkpoint) {
+    panelTitle.textContent = 'Checkpoint: ' + n.label;
+    panelBody.textContent = rolledBack.has(id)
+      ? 'This checkpoint was rolled back to. Later nodes on its branch are dimmed.'
+      : 'Rolling back restores the agent to this point. Later nodes on this branch will be dimmed and tagged rolled back.';
+    panelActions.hidden = false;
+  } else {
+    panelTitle.textContent = n.label;
+    panelBody.textContent = `Step on the ${n.branch || 'main'} branch, status ${n.status || 'unknown'}. Only checkpoint nodes can be rolled back to.`;
+    panelActions.hidden = true;
+  }
+  readoutEl.textContent = `${n.label} — ${n.checkpoint ? 'checkpoint, ' : ''}${n.branch || 'main'} branch`;
+  render(lastValid);
+}
+document.getElementById('rollback').addEventListener('click', () => {
+  panelActions.hidden = true;
+  confirmActions.hidden = false;
+  document.getElementById('confirm').focus();
+});
+document.getElementById('cancel').addEventListener('click', () => {
+  confirmActions.hidden = true;
+  panelActions.hidden = false;
+  document.getElementById('rollback').focus();
+});
+document.getElementById('confirm').addEventListener('click', () => {
+  const n = lastValid.nodes.find(x => x.id === selectedId);
+  if (!n) return;
+  const branch = n.branch || 'main';
+  const seen = new Set([n.id]);
+  const queue = [n.id];
+  const byFrom = new Map();
+  for (const e of lastValid.edges) {
+    if (!byFrom.has(e.from)) byFrom.set(e.from, []);
+    byFrom.get(e.from).push(e.to);
+  }
+  while (queue.length) {
+    const cur = queue.shift();
+    for (const nxt of byFrom.get(cur) || []) {
+      const target = lastValid.nodes.find(x => x.id === nxt);
+      if (!target || (target.branch || 'main') !== branch) continue;
+      if (!seen.has(nxt)) { seen.add(nxt); queue.push(nxt); }
+    }
+  }
+  seen.forEach(id => rolledBack.add(id));
+  confirmActions.hidden = true;
+  panelActions.hidden = true;
+  panelTitle.textContent = 'Checkpoint: ' + n.label;
+  panelBody.textContent = 'Rolled back. ' + (seen.size - 1) + ' later node(s) on this branch are dimmed.';
+  announce(`Rolled back to ${n.label}. ${seen.size - 1} later nodes marked rolled back.`);
+  render(lastValid);
+});
+function applyData(data) {
+  if (!valid(data)) return false;
+  lastValid = data;
+  rolledBack = new Set();
+  selectedId = null;
+  panelTitle.textContent = 'Select a checkpoint';
+  panelBody.textContent = 'Click a dashed checkpoint node in the diagram (or tab to it and press Enter) to inspect it and roll back.';
+  panelActions.hidden = true;
+  confirmActions.hidden = true;
+  render(data);
+  return true;
+}
+const defaultData = JSON.parse(document.getElementById('uiw-data').textContent);
+applyData(defaultData);
+const stressNodes = Array.from({ length: 15 }, (_, i) => ({ id: 's' + i, label: 'Step ' + (i + 1), branch: i < 8 ? 'main' : 'feature', checkpoint: i === 4, status: 'done' }));
+const stressEdges = Array.from({ length: 14 }, (_, i) => ({ from: 's' + i, to: 's' + (i + 1) })).concat(Array.from({ length: 6 }, (_, i) => ({ from: 's' + i, to: 's' + (i + 8) })));
+const stressData = { nodes: stressNodes, edges: stressEdges };
+document.getElementById('stress').addEventListener('click', (e) => {
+  const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', String(on));
+  applyData(on ? stressData : defaultData);
+  announce(on ? 'Showing 15 nodes, truncated to 12' : 'Back to 7 nodes');
+});
+document.getElementById('reset').addEventListener('click', () => {
+  document.getElementById('stress').setAttribute('aria-pressed', 'false');
+  applyData(defaultData);
+  announce('Demo reset');
+});
+const branch = { setData: applyData, getData: () => lastValid };
+document.querySelector('.demo').__uiwBranch = branch;
+window.__uiwApplyData = applyData;
+window.__uiwBranch = branch;
+</script></body></html>

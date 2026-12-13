@@ -1,0 +1,18 @@
+/* UIWhiz Día de Muertos skin — theme tokens (Pro asset of the Día de Muertos pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="dia-de-muertos" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #1e0b26): --uiw-text #fdf3e3 ~= 16.9:1,
+   --uiw-text-muted #dec39a ~= 10.9:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-diademuertos-marigold: #f59e0c;
+  --uiw-diademuertos-gold: #f2c14e;
+  --uiw-diademuertos-pink: #ff5c8a;
+  --uiw-diademuertos-teal: #2ec4b6;
+}
+:root[data-theme="dia-de-muertos"] {
+  --uiw-bg: #1e0b26; --uiw-surface: #2c1238; --uiw-surface-2: #3d1a4c;
+  --uiw-text: #fdf3e3; --uiw-text-muted: #dec39a; --uiw-border: #572a6e;
+  --uiw-accent: #f2762e; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

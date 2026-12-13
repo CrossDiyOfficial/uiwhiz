@@ -1,0 +1,174 @@
+<!--
+slug: ai-thinking-capsule
+category: mobile-interactions
+tier: free
+series: mobile-interactions
+source: original — in-house implementation per BRIEF-MOBILE; no third-party code
+license: GPL-3.0
+Parameters: see uiw-params JSON below.
+  --uiw-accent: color, default #0b5fff — Accent color
+  --uiw-radius: range 0..20 step 1 (px), default 12px — Corner radius
+  --uiw-duration: select .2s | .35s | .6s, default .35s — Motion duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Thinking Capsule · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--uiw-bg); color: var(--uiw-text); font: 16px/1.6 var(--uiw-font); }
+:root { --uiw-spring: cubic-bezier(.34, 1.4, .44, 1); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--uiw-border); }
+button, input { font: inherit; }
+button { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: .5rem .8rem; }
+button:hover { border-color: var(--uiw-accent); }
+button[aria-pressed="true"] { background: var(--uiw-accent); color: var(--uiw-bg); box-shadow: inset 0 0 0 2px var(--uiw-accent-2); }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+main { padding: 2rem 1rem 3rem; display: grid; place-items: center; }
+.demo { width: min(100%, 680px); }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.2; }
+.eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.capsule { display: flex; align-items: center; gap: .75rem; border: 1px solid var(--uiw-border); background: var(--uiw-surface); border-radius: 999px; padding: .7rem 1.1rem; width: fit-content; max-width: 100%; box-shadow: var(--uiw-shadow); }
+.capsule .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--uiw-accent); animation: capsule-pulse calc(var(--uiw-duration) * 3.4) ease-in-out infinite; flex: none; }
+@keyframes capsule-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .55; } }
+.capsule .label { font-weight: 700; white-space: nowrap; }
+.capsule .shimmer { flex: 1; min-width: 48px; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--uiw-surface-2) 0%, var(--uiw-accent-2) 50%, var(--uiw-surface-2) 100%); background-size: 200% 100%; animation: capsule-flow calc(var(--uiw-duration) * 4.5) linear infinite; }
+@keyframes capsule-flow { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.capsule[data-stage="3"] .dot { animation: none; background: var(--uiw-success); }
+.capsule[data-stage="3"] .shimmer { animation: none; background: var(--uiw-success); }
+.stage-dots { display: flex; gap: .4rem; margin-top: 1rem; }
+.stage-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--uiw-surface-2); border: 1px solid var(--uiw-border); }
+.stage-dots span[aria-current="true"] { background: var(--uiw-accent); border-color: var(--uiw-accent); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.stage-meta { color: var(--uiw-text-muted); font-size: .9rem; margin-top: .75rem; }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" data-theme-button="christmas" aria-pressed="false">christmas</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo"><span class="eyebrow">Mobile Interactions · 95 · Free</span><h1>AI thinking capsule</h1><p>A reasoning-stage capsule that flips through the stages of an AI reply: thinking, searching, drafting, done.</p>
+<div class="capsule" id="capsule" data-stage="0"><span class="dot" aria-hidden="true"></span><span class="label" id="capsule-label">Thinking</span><span class="shimmer" aria-hidden="true"></span></div>
+<div class="stage-dots" id="stage-dots" aria-hidden="true"><span aria-current="true"></span><span aria-current="false"></span><span aria-current="false"></span><span aria-current="false"></span></div>
+<p class="stage-meta"><span id="capsule-status" aria-live="polite">Stage 1 of 4: Thinking</span></p>
+<div class="controls"><button type="button" id="capsule-prev">Previous stage</button><button type="button" id="capsule-next">Next stage</button><button type="button" id="capsule-auto" aria-pressed="false">Auto-play</button></div></div></main>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "Accent color", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-radius", "label": "Corner radius", "type": "range", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 12}, {"var": "--uiw-duration", "label": "Motion duration", "type": "select", "options": [".2s", ".35s", ".6s"], "default": ".35s"}]</script>
+<script>
+const capsuleStages = ['Thinking', 'Searching', 'Drafting', 'Done'];
+let capsuleStage = 0; let capsuleTimer = null;
+const capsuleEl = document.getElementById('capsule');
+function capsuleSet(i) {
+  capsuleStage = (i + capsuleStages.length) % capsuleStages.length;
+  capsuleEl.dataset.stage = String(capsuleStage);
+  document.getElementById('capsule-label').textContent = capsuleStages[capsuleStage];
+  document.getElementById('capsule-status').textContent = 'Stage ' + (capsuleStage + 1) + ' of 4: ' + capsuleStages[capsuleStage];
+  document.querySelectorAll('#stage-dots span').forEach((d, j) => d.setAttribute('aria-current', String(j === capsuleStage)));
+}
+document.getElementById('capsule-prev').addEventListener('click', () => capsuleSet(capsuleStage - 1));
+document.getElementById('capsule-next').addEventListener('click', () => capsuleSet(capsuleStage + 1));
+document.getElementById('capsule-auto').addEventListener('click', (e) => {
+  const btn = e.currentTarget;
+  if (capsuleTimer) { clearInterval(capsuleTimer); capsuleTimer = null; btn.setAttribute('aria-pressed', 'false'); return; }
+  btn.setAttribute('aria-pressed', 'true');
+  if (capsuleStage >= capsuleStages.length - 1) capsuleSet(0);
+  capsuleTimer = setInterval(() => {
+    if (capsuleStage >= capsuleStages.length - 1) { clearInterval(capsuleTimer); capsuleTimer = null; btn.setAttribute('aria-pressed', 'false'); return; }
+    capsuleSet(capsuleStage + 1);
+  }, 1600);
+});
+</script>
+<script>
+const root = document.documentElement;
+const themes = ['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula','christmas'];
+function setTheme(theme) {
+  if (!themes.includes(theme)) return;
+  root.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-button]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeButton === theme)));
+}
+function setContrast(value) {
+  const high = value === true || value === 'high';
+  if (high) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.getElementById('contrast').setAttribute('aria-pressed', String(high));
+}
+document.querySelectorAll('[data-theme-button]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click', () => setContrast(root.dataset.contrast !== 'high'));
+window.addEventListener('message', ({data}) => {
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'uiw-theme') setTheme(data.theme);
+  if (data.type === 'uiw-contrast') setContrast(data.value);
+  if (data.type === 'uiw-vars' && data.vars && typeof data.vars === 'object') {
+    Object.entries(data.vars).forEach(([name, value]) => {
+      if (/^--uiw-[a-z0-9-]+$/.test(name) && (typeof value === 'string' || typeof value === 'number')) root.style.setProperty(name, String(value));
+    });
+  }
+  if (data.type === 'uiw-data' && typeof window.__uiwApplyData === 'function') window.__uiwApplyData(data.data);
+});
+</script>
+</body></html>

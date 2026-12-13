@@ -1,0 +1,132 @@
+<!--
+slug: liquid-mesh-shader-bg
+category: backgrounds-lighting
+tier: pro
+source: original
+license: GPL-3.0
+adaptation: Original framework-free implementation for UIWhiz.
+dogfooding: Standalone UIWhiz theme and parameter preview.
+Parameters:
+  --uiw-accent: color hex color, default #0b5fff — Primary mesh color
+  --uiw-accent-2: color hex color, default #7c3aed — Secondary mesh color
+  --uiw-duration: select .2s/.35s/.6s, default .35s — Flow speed preset
+  --uiw-radius-lg: range 0..36 step 1 (px), default 20px — Stage radius
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>liquid-mesh-shader-bg · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--uiw-bg);color:var(--uiw-text);font-family:var(--uiw-font);line-height:1.5}button,input{font:inherit}button{color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);cursor:pointer;padding:.62rem .9rem}button:hover{background:var(--uiw-surface-2);border-color:var(--uiw-accent)}button:active{box-shadow:inset 0 0 0 2px var(--uiw-accent)}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding:.75rem 1rem;background:var(--uiw-surface);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:.72rem;padding:.35rem .55rem}.toolbar button[aria-pressed="true"]{border-color:var(--uiw-accent);box-shadow:inset 0 -3px var(--uiw-accent)}main{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:clamp(1rem,4vw,4rem)}.demo{width:min(100%,980px)}.eyebrow{color:var(--uiw-text-muted);font-size:.73rem;font-weight:750;letter-spacing:.15em;text-transform:uppercase}h1,h2{line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(2rem,6vw,4.4rem)}h1,h2,p{margin-top:0}.muted{color:var(--uiw-text-muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}.decoration{pointer-events:none}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.mesh-stage{position:relative;isolation:isolate;min-height:580px;overflow:hidden;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);background:radial-gradient(circle at 18% 18%,var(--uiw-accent),transparent 48%),radial-gradient(circle at 82% 28%,var(--uiw-accent-2),transparent 50%),radial-gradient(circle at 50% 92%,var(--uiw-surface-2),var(--uiw-bg) 64%);box-shadow:var(--uiw-shadow)}.mesh-stage.fallback{background:radial-gradient(circle at 18% 18%,var(--uiw-accent),transparent 48%),radial-gradient(circle at 82% 28%,var(--uiw-accent-2),transparent 50%),radial-gradient(circle at 50% 92%,var(--uiw-surface-2),var(--uiw-bg) 64%)}.mesh-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}.mesh-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--uiw-bg) 86%,transparent),color-mix(in srgb,var(--uiw-bg) 42%,transparent),color-mix(in srgb,var(--uiw-bg) 74%,transparent));pointer-events:none}.mesh-content{position:relative;z-index:2;display:flex;min-height:580px;max-width:650px;flex-direction:column;justify-content:center;padding:clamp(1.5rem,7vw,6rem)}.mesh-content h1{margin-bottom:1rem}.mesh-content p{max-width:48ch}.mesh-content button{align-self:flex-start;margin-top:1rem;transition:transform var(--uiw-duration) var(--uiw-easing),border-color var(--uiw-duration);border-color:var(--uiw-accent);background:var(--uiw-surface)}.mesh-status{min-height:1.5em;color:var(--uiw-text-muted)}@media(max-width:600px){.mesh-stage,.mesh-content{min-height:520px}}
+</style></head>
+<body>
+<nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" id="contrast-toggle" aria-pressed="false">High contrast</button></nav><main><section class="demo mesh-stage" id="mesh-stage" aria-labelledby="mesh-title"><canvas class="mesh-canvas" id="mesh-canvas" aria-hidden="true"></canvas><div class="mesh-scrim decoration" aria-hidden="true"></div><div class="mesh-content"><p class="eyebrow">WebGL2 silk field</p><h1 id="mesh-title">Shape the atmosphere.</h1><p>Move across the stage to pull the color field into a quiet orbit. The shader reads the active theme palette.</p><button type="button" id="mesh-cta">Enter the field</button><p id="mesh-status" class="mesh-status"></p><div id="mesh-live" class="sr-only" aria-live="polite"></div></div></section></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Accent 2",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Radius Lg",
+    "type": "range",
+    "min": 0,
+    "max": 36,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  }
+]
+</script>
+<script>
+const root=document.documentElement,themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'],reduceMotion=matchMedia('(prefers-reduced-motion: reduce)'),frame=()=>new Promise(r=>requestAnimationFrame(r));function setTheme(v){if(!themes.includes(v))return;root.dataset.theme=v;document.querySelectorAll('[data-theme-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeButton===v)));document.dispatchEvent(new CustomEvent('uiw-theme-change',{detail:{theme:v}}))}function setContrast(v){if(v==='high'||v===true)root.dataset.contrast='high';else delete root.dataset.contrast;document.querySelector('#contrast-toggle').setAttribute('aria-pressed',String(root.dataset.contrast==='high'));document.dispatchEvent(new Event('uiw-theme-change'))}document.querySelectorAll('[data-theme-button]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeButton)));document.querySelector('#contrast-toggle').addEventListener('click',()=>setContrast(root.dataset.contrast!=='high'));window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')setTheme(d.theme);if(d.type==='uiw-contrast')setContrast(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object'){for(const[k,v]of Object.entries(d.vars))if(/^--uiw-[a-z0-9-]+$/.test(k)&&['string','number'].includes(typeof v))root.style.setProperty(k,String(v));window.dispatchEvent(new Event('uiw-vars-updated'))}});const stage=document.querySelector('#mesh-stage'),canvas=document.querySelector('#mesh-canvas'),cta=document.querySelector('#mesh-cta'),status=document.querySelector('#mesh-status');let gl,prog,buf,raf=0,visible=true,pageVisible=!document.hidden,staticFrame=false,contextLost=false,pointer={x:.5,y:.5},target={x:.5,y:.5},start=performance.now(),elapsed=0,announcementVersion=0;const colorCanvas=document.createElement('canvas');colorCanvas.width=colorCanvas.height=1;const colorContext=colorCanvas.getContext('2d',{willReadFrequently:true}),colorCache=new Map();
+function normalizeColor(value){if(colorCache.has(value))return colorCache.get(value);colorContext.clearRect(0,0,1,1);colorContext.fillStyle='#000000';colorContext.fillStyle=value;colorContext.fillRect(0,0,1,1);const pixel=colorContext.getImageData(0,0,1,1).data,result=Array.from(pixel).slice(0,3).map(channel=>channel/255);colorCache.set(value,result);return result}
+function color(n){return normalizeColor(getComputedStyle(root).getPropertyValue(n).trim())}function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x}function resize(){const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));canvas.style.width=r.width+'px';canvas.style.height=r.height+'px'}function init(){gl=canvas.getContext('webgl2',{alpha:true,antialias:true});if(!gl){stage.classList.add('fallback');contextLost=true;return false}const vs=`#version 300 es\nin vec2 p;out vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`,fs=`#version 300 es\nprecision highp float;uniform float t;uniform vec2 pointer;uniform vec3 a,b,c;in vec2 uv;out vec4 color;float wave(vec2 q){float d=distance(q,pointer);return sin(q.x*8.+t*.7+sin(q.y*6.+t))*0.025*exp(-d*8.);}void main(){vec2 q=uv;float w=wave(q);q+=vec2(w,-w);float n=.5+.5*sin(q.x*5.+sin(q.y*4.+t*.35)*1.8)+.5+.5*cos(q.y*6.+t*.25+q.x*3.);n/=2.;vec3 x=mix(a,b,n);x=mix(x,c,.5+.5*sin(q.x*3.+q.y*4.+t*.18));color=vec4(x,1.);}`;prog=gl.createProgram();const vertex=sh(gl.VERTEX_SHADER,vs),fragment=sh(gl.FRAGMENT_SHADER,fs);gl.attachShader(prog,vertex);gl.attachShader(prog,fragment);gl.linkProgram(prog);gl.deleteShader(vertex);gl.deleteShader(fragment);if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){gl.deleteProgram(prog);prog=null;gl=null;contextLost=true;stage.classList.add('fallback');return false}buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);resize();return true}function render(now){raf=0;if(!gl||!visible||!pageVisible)return;const speedValue=getComputedStyle(root).getPropertyValue('--uiw-duration').trim(),flowSpeed=speedValue==='.2s'?2:speedValue==='.6s'?.5:1;elapsed+=Math.max(0,now-start)/1000*flowSpeed;start=now;pointer.x+=(target.x-pointer.x)*.12;pointer.y+=(target.y-pointer.y)*.12;gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(prog);gl.uniform1f(gl.getUniformLocation(prog,'t'),staticFrame?0:elapsed);gl.uniform2f(gl.getUniformLocation(prog,'pointer'),staticFrame?.5:pointer.x,staticFrame?.5:1-pointer.y);[color('--uiw-accent'),color('--uiw-accent-2'),color('--uiw-surface-2')].forEach((v,i)=>gl.uniform3fv(gl.getUniformLocation(prog,['a','b','c'][i]),v));gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!staticFrame)raf=requestAnimationFrame(render)}function draw(){if(gl&&!raf&&visible&&pageVisible)raf=requestAnimationFrame(render)}function updateTheme(){if(contextLost)return;draw()}function setPointer(e){if(staticFrame)return;const r=stage.getBoundingClientRect();target.x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));target.y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));draw()}stage.addEventListener('pointermove',setPointer);stage.addEventListener('pointerleave',()=>{target.x=.5;target.y=.5});cta.addEventListener('click',async()=>{const token=++announcementVersion;status.textContent='The field is ready.';while(stage.getAnimations({subtree:true}).some(a=>(a.playState==='running'||a.pending)&&a.effect.getTiming().iterations!==Infinity))await frame();await frame();if(token===announcementVersion)document.querySelector('#mesh-live').textContent=status.textContent});document.addEventListener('uiw-theme-change',updateTheme);window.addEventListener('uiw-vars-updated',updateTheme);window.addEventListener('resize',()=>{resize();draw()});function pause(){if(raf)cancelAnimationFrame(raf);raf=0;start=performance.now()}
+document.addEventListener('visibilitychange',()=>{pageVisible=!document.hidden;pause();if(pageVisible&&visible)draw()});
+new IntersectionObserver(es=>{const next=es[0].isIntersecting;if(next===visible)return;visible=next;pause();if(visible&&pageVisible)draw()}).observe(stage);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();contextLost=true;gl=null;stage.classList.add('fallback');pause()});staticFrame=reduceMotion.matches;if(!init())staticFrame=true;reduceMotion.addEventListener('change',()=>{staticFrame=reduceMotion.matches;pause();draw()});draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!--
+slug: scramble-decode-text
+category: text-animations
+tier: free
+source: original
+license: GPL-3.0
+Implementation: original native HTML, CSS and JavaScript.
+Dogfooding: standalone UIWhiz theme and parameter preview.
+Parameters:
+  --uiw-accent-2: color Hex color, default #7c3aed — Accent 2
+  --uiw-accent: color Hex color, default #0b5fff — Accent
+  --uiw-duration: select 0.15s/0.35s/0.6s, default 0.35s — Duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scramble-decode-text · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); line-height: 1.6; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button, input { font: inherit; color: var(--uiw-text); }
+button { cursor: pointer; border: 1px solid var(--uiw-border); background: var(--uiw-surface); padding: .65rem 1rem; border-radius: var(--uiw-radius); transition: border-color var(--uiw-duration), background var(--uiw-duration); }
+button:hover { border-color: var(--uiw-accent); background: var(--uiw-surface-2); }
+button:active { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+button:disabled, input:disabled { opacity: .6; cursor: not-allowed; }
+button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+.primary { border: 2px solid var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); font-weight: 650; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--uiw-border); background: var(--uiw-bg); position: relative; z-index: 2; }
+.toolbar button { font-size: .75rem; padding: .4rem .65rem; }
+main { min-height: calc(100vh - 100px); display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.stage { width: min(100%, 1000px); min-height: 520px; display: grid; place-items: center; position: relative; isolation: isolate; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); overflow: hidden; padding: clamp(1.25rem, 5vw, 4rem); }
+.content { position: relative; max-width: 580px; padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); }
+.eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+h1 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.08; letter-spacing: -.045em; margin: 1rem 0; }
+h2 { line-height: 1.2; }
+p { max-width: 52ch; }
+.status { min-height: 1.6em; font-size: .9rem; }
+input { min-width: 0; width: 100%; padding: .8rem; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); background: var(--uiw-surface); }
+input:focus-visible { border-color: var(--uiw-accent); }
+label { display: block; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.decode { min-height: 2.2em; font-family: ui-monospace, monospace; font-size: clamp(1.8rem, 4.5vw, 3.6rem); }
+.glyph { color: var(--uiw-accent-2); }
+.settled { color: var(--uiw-text); }
+</style>
+<body>
+<nav class="toolbar" aria-label="Demo appearance"><button type="button" data-choice="native-auto" aria-pressed="false">native-auto</button><button type="button" data-choice="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-choice="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-choice="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-choice="nord" aria-pressed="false">nord</button><button type="button" data-choice="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-choice="dracula" aria-pressed="false">dracula</button><button type="button" data-contrast-toggle aria-pressed="false">High contrast</button></nav>
+<main><section class="content"><span class="eyebrow">03 / Signal from noise</span><h1 class="decode" aria-label="Make it meaningful."><span id="decoded" aria-hidden="true">Make it meaningful.</span></h1><p>Every idea begins as a possibility. Give it a moment to become clear.</p><button class="primary" id="replay">Replay decode</button></section></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent-2",
+    "label": "Accent 2",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      "0.15s",
+      "0.35s",
+      "0.6s"
+    ],
+    "default": "0.35s"
+  }
+]</script>
+<script>
+
+const root = document.documentElement;
+const themes = ['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const durationMs = () => { const s = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return (parseFloat(s) || .35) * (s.endsWith('ms') ? 1 : 1000); };
+function setTheme(theme, source) {
+  if (!themes.includes(theme)) return;
+  root.dataset.theme = theme;
+  document.querySelectorAll('[data-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.choice === theme)));
+  document.dispatchEvent(new CustomEvent('themechange', {detail:{theme,source}}));
+}
+function setContrast(value) {
+  if (value === 'high' || value === true) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.querySelectorAll('[data-contrast-toggle]').forEach(b => b.setAttribute('aria-pressed', String(root.dataset.contrast === 'high')));
+}
+document.querySelectorAll('[data-choice]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.choice, b)));
+document.querySelectorAll('[data-contrast-toggle]').forEach(b => b.addEventListener('click', () => setContrast(root.dataset.contrast !== 'high')));
+window.addEventListener('message', ({data}) => {
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'uiw-theme') setTheme(data.theme);
+  if (data.type === 'uiw-contrast') setContrast(data.value);
+  if (data.type === 'uiw-vars' && data.vars && typeof data.vars === 'object') Object.entries(data.vars).forEach(([k,v]) => {
+    if (/^--uiw-[a-z0-9-]+$/.test(k) && (typeof v === 'string' || typeof v === 'number')) root.style.setProperty(k, String(v));
+  });
+});
+motion.addEventListener('change', () => { if (motion.matches) document.getAnimations().forEach(a => a.cancel()); });
+setTheme(root.dataset.theme);
+
+const finalText = 'Make it meaningful.';
+const target = document.querySelector('#decoded');
+let timer;
+function finish() { clearInterval(timer); target.textContent = finalText; }
+function replay() {
+  finish(); if (motion.matches) return;
+  let tick = 0;
+  const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*+?';
+  function frame() {
+    target.replaceChildren();
+    [...finalText].forEach((char, i) => { const span = document.createElement('span'); const settled = i < Math.floor(tick / 3); span.className = settled ? 'settled' : 'glyph'; span.textContent = settled || char === ' ' ? char : glyphs[Math.floor(Math.random() * glyphs.length)]; target.append(span); });
+    if (++tick > finalText.length * 3) finish();
+  }
+  frame(); timer = setInterval(frame, durationMs() / 8);
+}
+document.querySelector('#replay').onclick = replay;
+motion.addEventListener('change', () => { if (motion.matches) finish(); });
+replay();
+
+</script>
+</body>
+</html>

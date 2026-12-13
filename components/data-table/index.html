@@ -1,0 +1,177 @@
+<!--
+slug: data-table
+category: cards-containers
+tier: pro
+series: enterprise-basics
+source: original — in-house implementation for enterprise basics batch 2; no third-party code
+license: GPL-3.0
+Parameters: see uiw-params JSON below.
+  --uiw-accent: color, default #0b5fff — Accent color
+  --uiw-radius-lg: range 8..48 step 1 (px), default 20px — Card corner radius
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data table · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.55 var(--uiw-font)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem;border-bottom:1px solid var(--uiw-border)}
+button,input,select,textarea{font:inherit;color:var(--uiw-text)}
+button{cursor:pointer;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.5rem .8rem;transition:border-color var(--uiw-duration) var(--uiw-easing),background var(--uiw-duration) var(--uiw-easing)}
+button:hover{border-color:var(--uiw-accent)}button:disabled{opacity:.45;cursor:not-allowed}
+button[aria-pressed="true"]{background:var(--uiw-accent);color:var(--uiw-bg)}
+:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}
+main{padding:2rem 1rem 3rem;display:grid;place-items:start center}.demo{width:min(100%,760px)}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.2;margin:.3rem 0}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--uiw-text-muted)}
+.lede{color:var(--uiw-text-muted)}.card{background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);box-shadow:var(--uiw-shadow);padding:1.1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input,select{background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.55rem .7rem}
+input[aria-invalid="true"]{border-color:var(--uiw-error);box-shadow:0 0 0 2px var(--uiw-error)}
+label{font-weight:600}.hint{color:var(--uiw-text-muted);font-size:.88rem}
+.primary{background:var(--uiw-accent);color:var(--uiw-bg);border-color:transparent;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-bottom:.8rem}.controls label{display:grid;gap:.25rem}
+.wrap{overflow:auto;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg)}
+table{width:100%;border-collapse:collapse;background:var(--uiw-surface);min-width:560px}
+th,td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid var(--uiw-border)}
+th{background:var(--uiw-surface-2)}th button{border:0;background:transparent;padding:.2rem;font-weight:700}
+tr[aria-selected="true"] td{background:var(--uiw-surface-2)}
+.pill{padding:.1rem .55rem;border-radius:999px;border:1px solid var(--uiw-border);font-size:.8rem;font-weight:700}
+.foot{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-top:.8rem}
+ </style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" data-theme-button="christmas" aria-pressed="false">christmas</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo"><span class="eyebrow">Enterprise Basics · 104 · Pro</span><h1>Data table</h1><p class="lede">Sortable, filterable enterprise table with row selection and paging — the workhorse grid, zero dependencies.</p>
+
+<div class="card">
+ <div class="controls">
+  <label>Search <input id="q" type="search" placeholder="Customer or order" autocomplete="off"></label>
+  <label>Status <select id="status"><option value="">All statuses</option><option>Paid</option><option>Pending</option><option>Refunded</option></select></label>
+  <span class="hint" id="selcount" role="status">0 selected</span>
+ </div>
+ <div class="wrap"><table aria-label="Orders">
+  <thead><tr>
+   <th scope="col"><input id="all" type="checkbox" aria-label="Select all rows on this page"></th>
+   <th scope="col" aria-sort="none" data-th="name"><button type="button" data-sort="name">Customer <span aria-hidden="true">↕</span></button></th>
+   <th scope="col">Order</th><th scope="col">Status</th>
+   <th scope="col" aria-sort="none" data-th="amount"><button type="button" data-sort="amount">Amount <span aria-hidden="true">↕</span></button></th>
+   <th scope="col" aria-sort="none" data-th="date"><button type="button" data-sort="date">Date <span aria-hidden="true">↕</span></button></th>
+  </tr></thead><tbody id="rows"></tbody></table></div>
+ <p id="empty" class="hint" hidden>No orders match the current filter.</p>
+ <div class="foot"><span class="hint" id="range"></span>
+  <span><button type="button" id="prev">Previous</button> <span id="pageinfo" aria-label="Current page"></span> <button type="button" id="next">Next</button></span></div>
+</div>
+ 
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+</div></main>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "Accent color", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-radius-lg", "label": "Card corner radius", "type": "range", "min": 8, "max": 48, "step": 1, "unit": "px", "default": 20}]</script>
+<script>
+const root=document.documentElement;
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula','christmas'];
+function setTheme(t){if(!themes.includes(t))return;root.dataset.theme=t;document.querySelectorAll('[data-theme-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeButton===t)));}
+function setContrast(v){const h=v===true||v==='high';if(h)root.dataset.contrast='high';else delete root.dataset.contrast;document.getElementById('contrast').setAttribute('aria-pressed',String(h));}
+document.querySelectorAll('[data-theme-button]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click',()=>setContrast(root.dataset.contrast!=='high'));
+window.addEventListener('message',({data})=>{if(!data||typeof data!=='object')return;
+ if(data.type==='uiw-theme')setTheme(data.theme);
+ if(data.type==='uiw-contrast')setContrast(data.value);
+ if(data.type==='uiw-vars'&&data.vars&&typeof data.vars==='object'){Object.entries(data.vars).forEach(([n,v])=>{if(/^--uiw-[a-z0-9-]+$/.test(n)&&(typeof v==='string'||typeof v==='number'))root.style.setProperty(n,String(v));});}});
+const live=document.getElementById('live');const say=m=>{live.textContent=m;};
+
+const DATA=[['Ava Chen','ORD-1042','Paid',1280,'2026-12-02'],['Ben Ortiz','ORD-1041','Pending',340,'2026-12-01'],['Cora Lin','ORD-1040','Paid',96,'2026-11-30'],['Dan Meyer','ORD-1039','Refunded',512,'2026-11-29'],['Eli Novak','ORD-1038','Paid',2048,'2026-11-28'],['Fay Ahmed','ORD-1037','Pending',77,'2026-11-27'],['Gus Weber','ORD-1036','Paid',640,'2026-11-26'],['Hana Sato','ORD-1035','Paid',289,'2026-11-25'],['Ivy Brooks','ORD-1034','Pending',1500,'2026-11-24'],['Jay Park','ORD-1033','Paid',58,'2026-11-23'],['Kira Moss','ORD-1032','Refunded',430,'2026-11-22'],['Leo Fischer','ORD-1031','Paid',990,'2026-11-21'],['Mia Rossi','ORD-1030','Pending',215,'2026-11-20'],['Noah Grant','ORD-1029','Paid',730,'2026-11-19'],['Ola Berg','ORD-1028','Paid',164,'2026-11-18'],['Pam Diaz','ORD-1027','Pending',88,'2026-11-17'],['Quinn Reed','ORD-1026','Paid',1120,'2026-11-16'],['Ruth Cole','ORD-1025','Paid',305,'2026-11-15']]
+ .map((r,i)=>({id:i,name:r[0],order:r[1],status:r[2],amount:r[3],date:r[4]}));
+const PAGE=6;let page=1,sortKey=null,sortDir=1;const selected=new Set();
+const $=id=>document.getElementById(id);
+function filtered(){const q=$('q').value.trim().toLowerCase(),s=$('status').value;
+ let rows=DATA.filter(r=>(!s||r.status===s)&&(!q||(r.name+' '+r.order).toLowerCase().includes(q)));
+ if(sortKey)rows=[...rows].sort((a,b)=>(a[sortKey]>b[sortKey]?1:a[sortKey]<b[sortKey]?-1:0)*sortDir);
+ return rows;}
+function render(){const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/PAGE));page=Math.min(page,pages);
+ const slice=rows.slice((page-1)*PAGE,page*PAGE);
+ $('rows').innerHTML=slice.map(r=>`<tr aria-selected="${selected.has(r.id)}"><td><input type="checkbox" data-row="${r.id}" ${selected.has(r.id)?'checked':''} aria-label="Select order ${r.order}"></td><td>${r.name}</td><td>${r.order}</td><td><span class="pill">${r.status}</span></td><td>$${r.amount.toLocaleString()}</td><td>${r.date}</td></tr>`).join('');
+ $('empty').hidden=rows.length>0;
+ $('range').textContent=rows.length?`Showing ${(page-1)*PAGE+1}–${Math.min(page*PAGE,rows.length)} of ${rows.length}`:'0 results';
+ $('pageinfo').textContent=`Page ${page} of ${pages}`;
+ $('prev').disabled=page<=1;$('next').disabled=page>=pages;
+ $('selcount').textContent=selected.size+' selected';
+ const onPage=slice.filter(r=>selected.has(r.id)).length;
+ $('all').checked=slice.length>0&&onPage===slice.length;$('all').indeterminate=onPage>0&&onPage<slice.length;
+ document.querySelectorAll('[data-th]').forEach(th=>th.setAttribute('aria-sort',th.dataset.th===sortKey?(sortDir===1?'ascending':'descending'):'none'));
+ document.querySelectorAll('[data-row]').forEach(cb=>cb.addEventListener('change',()=>{const id=+cb.dataset.row;cb.checked?selected.add(id):selected.delete(id);render();say(selected.size+' rows selected');}));}
+document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1;}render();say('Sorted by '+k+' '+(sortDir===1?'ascending':'descending'));}));
+$('q').addEventListener('input',()=>{page=1;render();});
+$('status').addEventListener('change',()=>{page=1;render();});
+$('prev').addEventListener('click',()=>{page--;render();});
+$('next').addEventListener('click',()=>{page++;render();});
+$('all').addEventListener('change',e=>{filtered().slice((page-1)*PAGE,page*PAGE).forEach(r=>e.target.checked?selected.add(r.id):selected.delete(r.id));render();});
+render();
+window.__uiwDataTable={selected:()=>[...selected],page:()=>page,sort:k=>{sortKey=k;render();}};
+ </script></body></html>

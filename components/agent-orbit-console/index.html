@@ -1,0 +1,112 @@
+<!--
+slug: agent-orbit-console
+category: agent-interface
+tier: pro
+series: special-shapes
+shape: N1
+source: original — radial orbit layout and pulse mechanics are in-house designs (BoardUI multi-agent workspace is a category-level reference only; its layout is NOT reproduced)
+license: GPL-3.0
+Parameters: Var | Label | Type | Range/Options | Default
+--uiw-accent | Core and pulse color | color | CSS color | default #0b5fff
+--uiw-accent-2 | Busy glow | color | CSS color | default #7c3aed
+--uiw-radius-lg | Panel corners | range | 12–32px step 1 (px) | default 20px
+--uiw-duration | Orbit speed | select | .2s/.35s/.6s | default .35s
+-->
+<!DOCTYPE html><html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>agent-orbit-console · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.5 var(--uiw-font)}button,input{font:inherit}button{color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.6rem .85rem;cursor:pointer}button:hover{background:var(--uiw-surface-2);border-color:var(--uiw-accent)}button:active{box-shadow:inset 0 0 0 2px var(--uiw-accent)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem;background:var(--uiw-surface);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:.72rem;padding:.35rem .55rem}.toolbar [aria-pressed=true]{border-color:var(--uiw-accent);box-shadow:inset 0 -3px var(--uiw-accent)}main{min-width:0;min-height:calc(100vh - 64px);display:grid;place-items:center;padding:2rem 1rem}.card{width:min(100%,900px);min-width:0;padding:clamp(1rem,4vw,2.5rem);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);background:var(--uiw-surface);box-shadow:var(--uiw-shadow)}h1,h2,p{margin-top:0}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.08}.muted{color:var(--uiw-text-muted)}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.console{position:relative;max-width:1050px;min-width:0}.head{display:flex;justify-content:space-between;gap:1rem;align-items:end}.views{margin-top:1rem}.stage{position:relative;aspect-ratio:640/560;max-width:640px;width:100%;margin:auto;container-type:inline-size;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--uiw-accent) 17%,var(--uiw-surface)),var(--uiw-surface) 55%);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);overflow:hidden}.rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.rings circle{fill:none;stroke:var(--uiw-border);stroke-dasharray:3 8;opacity:.8}.rings .busy-segment{stroke:var(--uiw-accent-2);stroke-dasharray:26 160;filter:drop-shadow(0 0 5px var(--uiw-accent-2));opacity:1}.core{position:absolute;left:50%;top:50%;width:clamp(48px,13.75cqw,88px);height:clamp(48px,13.75cqw,88px);transform:translate(-50%,-50%);display:grid;place-content:center;text-align:center;border:2px solid var(--uiw-accent);border-radius:50%;background:var(--uiw-surface);box-shadow:0 0 0 10px color-mix(in srgb,var(--uiw-accent) 12%,transparent),0 0 28px color-mix(in srgb,var(--uiw-accent) 30%,transparent);z-index:2}.core b{font-size:1.5rem}.core span{font-size:.7rem;color:var(--uiw-text-muted)}#nodes{position:absolute;inset:0;z-index:3}.node{position:absolute;left:50%;top:50%;width:2.9em;height:2.9em;transform:translate(-50%,-50%);padding:0;border-radius:50%;background:var(--uiw-surface);display:grid;place-content:center;font-size:clamp(10px,2.6cqw,20px);line-height:1;font-weight:800;transition:border-color var(--uiw-duration),box-shadow var(--uiw-duration)}.node[data-status=busy]{border-color:var(--uiw-accent-2);box-shadow:0 0 0 5px color-mix(in srgb,var(--uiw-accent-2) 24%,transparent)}.node i{position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--uiw-success);border:2px solid var(--uiw-surface)}.node[data-status=busy] i{background:var(--uiw-accent-2)}.pulse{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--uiw-accent);pointer-events:none;z-index:1}.list-view{display:none;width:100%;min-width:0;margin-top:1rem;overflow:auto}.stage[data-view=list]{display:none}.stage[data-view=list]+.list-view{display:block}.stage[data-view=list]~.list-view table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere}.list-view th,.list-view td{min-width:0;padding:.65rem;text-align:left;border-bottom:1px solid var(--uiw-border)}.panel{position:relative;width:min(100%,640px);margin:1rem auto 0;padding:1rem;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);background:var(--uiw-surface);box-shadow:var(--uiw-shadow);z-index:5}.panel .close{float:right;padding:.25rem .5rem}.panel progress{width:100%;accent-color:var(--uiw-accent)}@media(max-width:700px){.head{display:block}.switch{margin-top:1rem}.stage{height:auto}}@media(prefers-reduced-motion:reduce){.pulse{display:none}}@media(prefers-reduced-transparency:reduce){.stage{background:var(--uiw-surface)}.core{box-shadow:0 0 0 3px var(--uiw-border)}.panel{box-shadow:none}}</style></head><body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-choice="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-choice="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-choice="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-choice="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-choice="nord" aria-pressed="false">nord</button><button type="button" data-theme-choice="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-choice="dracula" aria-pressed="false">dracula</button><button type="button" id="contrast" aria-pressed="false">High contrast</button></nav><main><section class="card console" aria-labelledby="title"><div class="head"><div><p class="eyebrow">ORBITAL OPERATIONS / TASK 24</p><h1 id="title">Release signal map</h1><p class="muted">Six specialist agents coordinating one delivery path.</p></div><div class="row switch" aria-label="Console view"><button type="button" data-view="orbit" aria-pressed="true">Orbit</button><button type="button" data-view="list" aria-pressed="false">List</button></div></div><div class="views"><div class="stage" id="stage" data-view="orbit"><svg class="rings" viewBox="0 0 640 560" aria-hidden="true"><circle cx="320" cy="280" r="92"/><circle cx="320" cy="280" r="160"/><circle cx="320" cy="280" r="228"/><circle class="busy-segment" cx="320" cy="280" r="92"/><circle class="busy-segment" cx="320" cy="280" r="160"/></svg><div class="core" aria-label="Release signal map task"><b>RSM</b><span>coordinating</span></div><div id="nodes"></div><div class="pulse-field" aria-hidden="true"><i class="pulse"></i><i class="pulse"></i></div></div><div class="list-view"><table><caption class="sr">Agent status list</caption><thead><tr><th>Agent</th><th>Role</th><th>Status</th><th>Progress</th></tr></thead><tbody id="agent-list"></tbody></table></div></div><aside class="panel" id="panel" hidden aria-labelledby="panel-title"><button class="close" id="close-panel" type="button" aria-label="Close agent details">×</button><h2 id="panel-title" tabindex="-1"></h2><p id="panel-role" class="muted"></p><p id="panel-task"></p><p id="panel-status"></p><progress id="panel-progress" max="100"></progress><span id="panel-progress-text"></span></aside></section></main><p id="live" class="sr" aria-live="polite" aria-atomic="true"></p><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Core and pulse color",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-accent-2",
+    "label": "Busy glow",
+    "type": "color",
+    "default": "#7c3aed"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Panel corners",
+    "type": "range",
+    "min": 12,
+    "max": 32,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Orbit speed",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]
+</script><script>const root=document.documentElement,stage=document.querySelector('#stage'),nodesEl=document.querySelector('#nodes'),listEl=document.querySelector('#agent-list'),panel=document.querySelector('#panel'),panelTitle=document.querySelector('#panel-title'),panelRole=document.querySelector('#panel-role'),panelTask=document.querySelector('#panel-task'),panelStatus=document.querySelector('#panel-status'),panelProgress=document.querySelector('#panel-progress'),panelProgressText=document.querySelector('#panel-progress-text'),live=document.querySelector('#live'),rm=matchMedia('(prefers-reduced-motion: reduce)'),data=[{name:'Nova',initials:'NO',role:'Planner',task:'Sequence the release',status:'busy',progress:72,ring:1,angle:-90},{name:'Kite',initials:'KI',role:'Researcher',task:'Check source signals',status:'busy',progress:58,ring:2,angle:-30},{name:'Mica',initials:'MI',role:'Builder',task:'Assemble the patch',status:'ready',progress:44,ring:3,angle:30},{name:'Sol',initials:'SO',role:'Tester',task:'Run the boundary suite',status:'ready',progress:81,ring:1,angle:90},{name:'Vale',initials:'VA',role:'Reviewer',task:'Review visual diffs',status:'idle',progress:36,ring:2,angle:150},{name:'Echo',initials:'EC',role:'Reporter',task:'Prepare the handoff',status:'idle',progress:24,ring:3,angle:210}];let chips=[],pulses=[...document.querySelectorAll('.pulse')],phase=0,frame=0,announceFrame=0,visible=false,hidden=document.hidden,paused=false,selected=null,origin=null,view='orbit',version=0;const radii=[0,92,160,228],ringSpeeds=[0,.00023,.00017,.00012],hovered=new Set,focused=new Set;const duration=()=>parseFloat(getComputedStyle(root).getPropertyValue('--uiw-duration'))||.35;function updatePause(){const next=hovered.size>0||focused.size>0;if(next!==paused){paused=next;gate()}}function nodePosition(d,t){const a=(d.angle+(rm.matches?0:t*ringSpeeds[d.ring]*60*(.35/duration())))%360*Math.PI/180,r=radii[d.ring];return {x:r*Math.cos(a),y:r*Math.sin(a)}}function position(t){const scale=Math.min(1,(stage.clientWidth||640)/640);chips.forEach((b,i)=>{const p=nodePosition(data[i],t);b.style.transform='translate(-50%,-50%) translate('+p.x*scale+'px,'+p.y*scale+'px)'});pulses.forEach((p,i)=>{const d=data[(i+Math.floor(t/5000))%data.length],n=nodePosition(d,t),q=(t%5000)/5000,x=i%2?n.x*(1-q):n.x*q,y=i%2?n.y*(1-q):n.y*q;p.style.transform='translate(-50%,-50%) translate('+x*scale+'px,'+y*scale+'px)'})}function renderNodes(){nodesEl.replaceChildren();chips=[];data.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='node';b.dataset.status=d.status;b.dataset.index=i;b.innerHTML='<span>'+d.initials+'</span><i aria-hidden="true"></i>';b.setAttribute('aria-label',d.name+' agent, '+d.status);b.addEventListener('click',()=>open(i,b));b.addEventListener('pointerenter',()=>{hovered.add(i);updatePause()});b.addEventListener('pointerleave',()=>{hovered.delete(i);updatePause()});b.addEventListener('focus',()=>{focused.add(i);updatePause()});b.addEventListener('blur',()=>{focused.delete(i);updatePause()});nodesEl.append(b);chips.push(b)});listEl.replaceChildren();data.forEach((d,i)=>{const tr=document.createElement('tr');tr.innerHTML='<th scope="row"><button type="button" data-list-index="'+i+'">'+d.name+'</button></th><td>'+d.role+'</td><td>'+d.status+'</td><td>'+d.progress+'%</td>';const button=tr.querySelector('button');button.addEventListener('click',()=>open(i,button));listEl.append(tr)})}function tick(t){frame=0;if(hidden||!visible||rm.matches||paused)return;position(t);phase=t;frame=requestAnimationFrame(tick)}function gate(){cancelAnimationFrame(frame);frame=0;if(rm.matches){position(0);pulses.forEach(p=>p.style.transform='translate(-50%,-50%) translate(0,0)');return}if(!hidden&&visible&&!paused&&view==='orbit')frame=requestAnimationFrame(tick)}function announce(text,v){const started=performance.now(),settle=rm.matches?0:duration()*1000;const wait=()=>{if(v!==version)return;const active=typeof panel.getAnimations==='function'&&panel.getAnimations().some(a=>a.playState!=='finished'&&a.playState!=='idle');if(active||performance.now()-started<settle){announceFrame=requestAnimationFrame(wait);return}announceFrame=requestAnimationFrame(()=>{if(v===version)announceFrame=requestAnimationFrame(()=>{if(v===version)live.textContent=text})})};announceFrame=requestAnimationFrame(wait)}function open(i,source){selected=i;origin=source||chips[i];const d=data[i];panel.hidden=false;panelTitle.textContent=d.name+' / '+d.role;panelRole.textContent=d.role;panelTask.textContent=d.task;panelStatus.textContent='Status: '+d.status;panelProgress.value=d.progress;panelProgressText.textContent=d.progress+'% complete';version++;const v=version;announce(d.name+' details open',v)}function close(){if(selected===null)return;const returnTo=origin||chips[selected];selected=null;origin=null;panel.hidden=true;version++;if(returnTo)returnTo.focus();const v=version;announce('Agent details closed',v)}function setView(v){if(v!=='orbit'&&v!=='list')return;view=v;stage.dataset.view=v;document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));if(v==='orbit')gate();else{cancelAnimationFrame(frame);frame=0}}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));document.querySelector('#close-panel').addEventListener('click',close);const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];function theme(t){if(!themes.includes(t))return;root.dataset.theme=t;document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===t)))}function contrast(v){if(v===true||v==='high')root.dataset.contrast='high';else delete root.dataset.contrast;document.querySelector('#contrast').setAttribute('aria-pressed',String(root.dataset.contrast==='high'))}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>theme(b.textContent)));document.querySelector('#contrast').addEventListener('click',()=>contrast(root.dataset.contrast!=='high'));window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')contrast(d.value);if(d.type==='uiw-vars'&&d.vars)for(const[k,v]of Object.entries(d.vars))if(/^--uiw-[a-z0-9-]+$/.test(k)&&['string','number'].includes(typeof v))root.style.setProperty(k,String(v));});rm.addEventListener('change',gate);document.addEventListener('visibilitychange',()=>{hidden=document.hidden;gate()});new IntersectionObserver(es=>{visible=es.at(-1)?.isIntersecting||false;gate()}).observe(stage);renderNodes();position(0);</script></body></html>

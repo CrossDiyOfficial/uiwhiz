@@ -1,0 +1,17 @@
+/* UIWhiz St Patrick’s Day skin — theme tokens (Pro asset of the St Patrick’s Day pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="st-patricks" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #0d2417): --uiw-text #f2f7e8 ~= 15.0:1,
+   --uiw-text-muted #bfd6ae ~= 10.5:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-stpatricks-green: #3fa34d;
+  --uiw-stpatricks-emerald: #2fbf71;
+  --uiw-stpatricks-gold: #f2c14e;
+}
+:root[data-theme="st-patricks"] {
+  --uiw-bg: #0d2417; --uiw-surface: #14331f; --uiw-surface-2: #1d4529;
+  --uiw-text: #f2f7e8; --uiw-text-muted: #bfd6ae; --uiw-border: #2f5c3a;
+  --uiw-accent: #3fa34d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}

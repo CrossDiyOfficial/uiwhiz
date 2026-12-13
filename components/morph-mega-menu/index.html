@@ -1,0 +1,159 @@
+<!--
+slug: morph-mega-menu
+category: navigation-menus
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; demo use: UIWhiz preview.
+Parameters:
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-radius-lg: range 8..28 step 1 (px), default 20px — Menu corners
+  --uiw-duration: select .18s, .35s, .6s, default .35s — Motion duration
+  --uiw-shadow: color hex color, default #16191d — Shadow color
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>morph-mega-menu · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font-family:var(--uiw-font);line-height:1.5}button,input,a{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:10px 16px;min-height:44px}button{transition:background-color var(--uiw-duration) var(--uiw-easing)}button:hover{background:var(--uiw-surface-2)}button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--uiw-accent)}a{color:var(--uiw-text);text-underline-offset:4px}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:11px;padding:6px 9px;min-height:36px}.demo{min-height:calc(100svh - 110px);display:grid;place-items:center;padding:48px 24px}.wrap{width:min(100%,960px)}.eyebrow{color:var(--uiw-text-muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:14px 0}h2{line-height:1.2}p{max-width:58ch}.hint{color:var(--uiw-text-muted);font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}.decor{pointer-events:none;position:absolute}svg.icon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.nav-demo{min-height:620px;padding:32px 24px}.nav{position:relative;max-width:1000px;margin:auto;border-bottom:1px solid var(--uiw-border);padding:16px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:750;margin-right:auto;text-decoration:none}.nav-buttons{display:flex;gap:6px}.nav-buttons button{border:0;font-size:14px;padding:10px}.nav-buttons button[aria-expanded="true"]{background:var(--uiw-surface-2);box-shadow:inset 0 -2px var(--uiw-accent)}.menu-panel{position:absolute;top:calc(100% + 12px);left:0;max-width:100%;isolation:isolate;z-index:3}.menu-bg{inset:0;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);box-shadow: var(--uiw-shadow);z-index:-1;transform-origin:0 0}.menu-content{padding:22px;display:grid;grid-template-columns:1fr 170px;gap:22px}.menu-links{display:grid;gap:8px}.menu-links a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:10px;border-radius:10px;min-height:44px;background:var(--uiw-surface)}.menu-links a:hover{background:var(--uiw-surface-2)}.feature{padding:14px;background:var(--uiw-surface-2);border-radius:12px;font-size:13px}.feature strong{display:block;font-size:18px;margin-bottom:10px}.nav-copy{max-width:1000px;margin:300px auto 0}.nav-copy h1{max-width:650px}.nav-result{min-height:24px}@media(max-width:600px){.nav-demo{padding:22px 16px}.nav{gap:10px}.brand{width:60%}.nav-buttons{order:3;width:100%;justify-content:space-between}.menu-content{grid-template-columns:1fr;padding:16px;gap:12px}.feature{font-size:12px}.feature strong{font-size:15px;margin-bottom:3px}.menu-links{gap:3px}.menu-links a{padding:8px}.nav-copy{margin-top:410px}}
+</style></head><body><div class="toolbar" aria-label="Theme controls"><button data-set-theme="native-auto" aria-pressed="true">native-auto</button><button data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button data-set-theme="nord" aria-pressed="false">nord</button><button data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button data-set-theme="dracula" aria-pressed="false">dracula</button><button id="contrast" aria-pressed="false">High contrast</button></div><main class="nav-demo"><nav class="nav" aria-label="Demo navigation"><a class="brand" href="#home">uiwhiz /</a><div class="nav-buttons"><button data-menu="Products" aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel">Products</button><button data-menu="Solutions" aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel">Solutions</button><button data-menu="Company" aria-expanded="false" aria-haspopup="true" aria-controls="mega-panel">Company</button></div><a href="#pricing">Pricing</a><section id="mega-panel" class="menu-panel" aria-label="Navigation links" hidden><div class="decor menu-bg" aria-hidden="true"></div><div class="menu-content"></div></section></nav><section class="nav-copy" id="home"><div class="eyebrow">Explore the possibilities</div><h1>Good navigation makes space for discovery.</h1><p class="hint">Hover with a mouse. Tap to pin. Use arrow keys between the categories, then Tab into the links.</p><p class="nav-result" id="pricing">Choose a destination to preview it here.</p></section></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Menu corners",
+    "type": "range",
+    "default": "20px",
+    "min": 8,
+    "max": 28,
+    "step": 1,
+    "unit": "px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion duration",
+    "type": "select",
+    "default": ".35s",
+    "options": [
+      ".18s",
+      ".35s",
+      ".6s"
+    ]
+  },
+  {
+    "var": "--uiw-shadow",
+    "label": "Shadow color",
+    "type": "color",
+    "default": "#16191d"
+  }
+]</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+const duration=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return reduced.matches?0:(parseFloat(v)||.35)*(v.endsWith('ms')?1:1000)};
+function animate(el,frames,options={}){return el.animate(frames,{duration:duration(),easing:'cubic-bezier(.22,1,.36,1)',...options});}
+let announcement=0;
+function invalidate(){return ++announcement;}
+async function announce(text,ticket=invalidate()){
+  // First frame flushes style changes. Ignore intentionally infinite decoration.
+  await frame();
+  while(ticket===announcement){
+    const running=document.getAnimations().filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect?.getTiming().iterations!==Infinity);
+    if(!running.length)break;
+    await Promise.allSettled(running.map(a=>a.finished));
+    await frame();
+  }
+  // Two boundaries ensure a rendered final frame precedes the live-region write.
+  await frame();await frame();
+  if(ticket===announcement)$('#live').textContent=text;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+function theme(value){if(themes.includes(value)){document.documentElement.dataset.theme=value;$$('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setTheme===value));}}
+function contrast(value){if(value===true||value==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;$('#contrast').setAttribute('aria-pressed',document.documentElement.dataset.contrast==='high');}
+$$('[data-set-theme]').forEach(b=>b.onclick=()=>theme(b.dataset.setTheme));$('#contrast').onclick=()=>contrast(!document.documentElement.dataset.contrast);
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')contrast(d.value);if(d.type==='uiw-vars'&&d.vars){Object.entries(d.vars).forEach(([key,value])=>{if(/^--uiw-[a-z0-9-]+$/.test(key))document.documentElement.style.setProperty(key,String(value));});window.dispatchEvent(new Event('uiw-vars-updated'));}});
+// A color override is promoted to the full box-shadow token; the canonical default stays intact.
+function shadowColor(){ const raw=document.documentElement.style.getPropertyValue('--uiw-shadow').trim(); if(raw && CSS.supports('color',raw))document.documentElement.style.setProperty('--uiw-shadow',`0 12px 32px color-mix(in srgb, ${raw} 18%, transparent)`); }
+window.addEventListener('uiw-vars-updated',shadowColor);
+reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>{if(a.effect?.getTiming().iterations!==Infinity)a.finish();});});
+
+const nav=$('.nav'),panel=$('.menu-panel'),skin=$('.menu-bg'),content=$('.menu-content'),triggers=$$('[data-menu]');let active=null,pinned=false,pressed=false,pendingClose=false;
+const menus={Products:{width:570,links:['Components','Theme studio','Motion lab','Rebuild packs'],title:'Built to feel better',text:'Explore a considered library of tiny interactions.'},Solutions:{width:510,links:['For designers','For developers','For teams'],title:'One shared language',text:'From the first prototype to the final release.'},Company:{width:460,links:['Our story','Journal','Careers'],title:'A small, curious team',text:'Making useful things with a little more care.'}};
+function open(name,pin=false){if(pressed&&active&&active!==name)return;pinned=pin||pinned;if(active===name)return;const before=skin.getBoundingClientRect();skin.getAnimations().forEach(a=>a.cancel());content.getAnimations().forEach(a=>a.cancel());active=name;panel.hidden=false;panel.style.width=Math.min(menus[name].width,nav.clientWidth)+'px';content.innerHTML='<div class="menu-links">'+menus[name].links.map((name,i)=>`<a href="#destination-${i}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8m-4-4v8"/></svg><span>${name}</span></a>`).join('')+`</div><aside class="feature"><strong>${menus[name].title}</strong>${menus[name].text}</aside>`;triggers.forEach(b=>b.setAttribute('aria-expanded',b.dataset.menu===name));const after=skin.getBoundingClientRect();if(before.width&&before.height)animate(skin,[{transform:`scale(${before.width/after.width},${before.height/after.height})`},{transform:'scale(1,1)'}]);else animate(skin,[{opacity:0},{opacity:1}]);}
+function close(){if(pressed){pendingClose=true;return;}active=null;pinned=false;pendingClose=false;panel.hidden=true;triggers.forEach(b=>b.setAttribute('aria-expanded','false'));}
+triggers.forEach((b,i)=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pinned&&!pressed)open(b.dataset.menu);});b.onclick=()=>{if(active===b.dataset.menu&&pinned)close();else open(b.dataset.menu,true);};b.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const index=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;triggers[index].focus();if(active)open(triggers[index].dataset.menu,true);}if(e.key==='ArrowDown'){e.preventDefault();open(b.dataset.menu,true);$('.menu-links a').focus();}};});
+nav.addEventListener('pointerdown',()=>{pressed=true;pendingClose=false;});document.addEventListener('pointerup',()=>{pressed=false;setTimeout(()=>{if(pendingClose&&!nav.contains(document.activeElement))close();},0);});document.addEventListener('pointercancel',()=>{pressed=false;pendingClose=false;});
+nav.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!pinned&&!pressed)close();});nav.addEventListener('focusout',()=>{setTimeout(()=>{if(!nav.contains(document.activeElement))close();},0);});nav.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=triggers.find(b=>b.dataset.menu===active);pressed=false;close();b?.focus();}});document.addEventListener('pointerdown',e=>{if(!nav.contains(e.target))close();});
+content.addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;e.preventDefault();$('#pricing').textContent='Opened: '+link.textContent;const b=triggers.find(b=>b.dataset.menu===active);close();b?.focus();});
+addEventListener('resize',()=>{if(active&&!pressed)panel.style.width=Math.min(menus[active].width,nav.clientWidth)+'px';});
+</script></body></html>

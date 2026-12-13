@@ -1,0 +1,149 @@
+<!--
+slug: spotlight-search-input
+category: inputs-feedback
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; demo use: UIWhiz preview.
+Parameters:
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-radius: range 4..24 step 1 (px), default 12px — Search corners
+  --uiw-duration: select .18s, .35s, .6s, default .35s — Motion duration
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>spotlight-search-input · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font-family:var(--uiw-font);line-height:1.5}button,input,a{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;color:var(--uiw-text);background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:10px 16px;min-height:44px}button{transition:background-color var(--uiw-duration) var(--uiw-easing)}button:hover{background:var(--uiw-surface-2)}button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--uiw-accent)}a{color:var(--uiw-text);text-underline-offset:4px}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.toolbar button{font-size:11px;padding:6px 9px;min-height:36px}.demo{min-height:calc(100svh - 110px);display:grid;place-items:center;padding:48px 24px}.wrap{width:min(100%,960px)}.eyebrow{color:var(--uiw-text-muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(28px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:14px 0}h2{line-height:1.2}p{max-width:58ch}.hint{color:var(--uiw-text-muted);font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0}.decor{pointer-events:none;position:absolute}svg.icon{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.search-wrap{width:min(100%,560px);margin:38px 0;position:relative}.search-box{position:relative;display:flex;align-items:center;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);background:var(--uiw-surface);padding:8px 12px;gap:12px}.search-box:focus-within{border-color:var(--uiw-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--uiw-accent) 15%,transparent)}.search-box input{width:100%;min-width:0;border:0;border-radius:var(--uiw-radius);padding:12px 4px;background:var(--uiw-surface);color:var(--uiw-text)}kbd{white-space:nowrap;background:var(--uiw-surface-2);border:1px solid var(--uiw-border);border-radius:6px;padding:4px 6px;font-size:12px}.suggestions{position:absolute;top:calc(100% + 12px);left:0;right:0;z-index:3;isolation:isolate}.search-bg{inset:0;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);box-shadow:var(--uiw-shadow);transform-origin:top;z-index:-1}.suggestions ul{list-style:none;padding:8px;margin:0;max-height:340px;overflow-y:auto;scrollbar-gutter:stable}.suggestions li{padding:10px 12px;min-height:44px;border-radius:var(--uiw-radius);cursor:pointer;font-size:14px}.suggestions li[aria-selected="true"]{background:var(--uiw-surface-2);box-shadow:inset 3px 0 var(--uiw-accent)}.suggestions li:hover{background:var(--uiw-surface-2)}.suggestions li.empty{cursor:default;color:var(--uiw-text-muted)}.search-label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}.search-result{margin-top:390px;padding:16px;border-left:3px solid var(--uiw-accent);background:var(--uiw-surface)}
+</style></head><body><div class="toolbar" aria-label="Theme controls"><button data-set-theme="native-auto" aria-pressed="true">native-auto</button><button data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button data-set-theme="nord" aria-pressed="false">nord</button><button data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button data-set-theme="dracula" aria-pressed="false">dracula</button><button id="contrast" aria-pressed="false">High contrast</button></div><main class="demo"><div class="wrap"><div class="eyebrow">Find your next building block</div><h1>Less searching. More creating.</h1><div class="search-wrap"><label class="search-label" for="search">Search components</label><div class="search-box"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off" placeholder="Try glass, card, or menu"><kbd aria-hidden="true">⌘ K</kbd></div><div class="suggestions" hidden><div class="decor search-bg" aria-hidden="true"></div><ul id="suggestions" role="listbox" aria-label="Components"></ul></div></div><p id="selection" class="search-result">Your next idea is one component away.</p></div></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-radius",
+    "label": "Search corners",
+    "type": "range",
+    "default": "12px",
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "unit": "px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion duration",
+    "type": "select",
+    "default": ".35s",
+    "options": [
+      ".18s",
+      ".35s",
+      ".6s"
+    ]
+  }
+]</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+const duration=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return reduced.matches?0:(parseFloat(v)||.35)*(v.endsWith('ms')?1:1000)};
+function animate(el,frames,options={}){return el.animate(frames,{duration:duration(),easing:'cubic-bezier(.22,1,.36,1)',...options});}
+let announcement=0;
+function invalidate(){return ++announcement;}
+async function announce(text,ticket=invalidate()){
+  // First frame flushes style changes. Ignore intentionally infinite decoration.
+  await frame();
+  while(ticket===announcement){
+    const running=($('.search-wrap')?.getAnimations({subtree:true})??[]).filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect?.getTiming().iterations!==Infinity);
+    if(!running.length)break;
+    await Promise.allSettled(running.map(a=>a.finished));
+    await frame();
+  }
+  // Two boundaries ensure a rendered final frame precedes the live-region write.
+  await frame();await frame();
+  if(ticket===announcement)$('#live').textContent=text;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+function theme(value){if(themes.includes(value)){document.documentElement.dataset.theme=value;$$('[data-set-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setTheme===value));}}
+function contrast(value){if(value===true||value==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;$('#contrast').setAttribute('aria-pressed',document.documentElement.dataset.contrast==='high');}
+$$('[data-set-theme]').forEach(b=>b.onclick=()=>theme(b.dataset.setTheme));$('#contrast').onclick=()=>contrast(!document.documentElement.dataset.contrast);
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme')theme(d.theme);if(d.type==='uiw-contrast')contrast(d.value);if(d.type==='uiw-vars'&&d.vars)Object.entries(d.vars).forEach(([key,value])=>{if(/^--uiw-[a-z0-9-]+$/.test(key))document.documentElement.style.setProperty(key,String(value));});});
+reduced.addEventListener('change',()=>{if(reduced.matches)document.getAnimations().forEach(a=>{if(a.effect?.getTiming().iterations!==Infinity)a.finish();});});
+
+const items=['Dynamic Island Morph','Liquid Glass Popover','Precision Damped Dial','Pricing Tier Cards','Draggable Card Stack','Morph Mega Menu','Spotlight Search Input','Magnetic Particle Field','Liquid Glass Card','Command Palette K'];
+const input=$('#search'),dropdown=$('.suggestions'),list=$('#suggestions');let matches=[],active=-1,typed='',open=false;
+function highlight(){[...list.querySelectorAll('[role="option"]')].forEach((el,i)=>el.setAttribute('aria-selected',i===active));if(active>=0){input.setAttribute('aria-activedescendant','option-'+active);$('#option-'+active).scrollIntoView({block:'nearest'});}else input.removeAttribute('aria-activedescendant');}
+function show(){invalidate();const was=open;open=true;dropdown.hidden=false;input.setAttribute('aria-expanded','true');matches=items.filter(name=>name.toLowerCase().includes(input.value.toLowerCase()));active=-1;list.innerHTML=matches.length?matches.map((name,i)=>`<li id="option-${i}" role="option" aria-selected="false" data-index="${i}">${name}</li>`).join(''):'<li class="empty" role="presentation">No matches</li>';highlight();if(!was)animate($('.search-bg'),[{opacity:0,transform:'scaleY(.85)'},{opacity:1,transform:'scaleY(1)'}]);}
+function hide(){open=false;dropdown.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');}
+function select(index){const name=matches[index];if(!name)return;input.value=name;typed=name;hide();$('#selection').textContent='Selected: '+name;input.focus({preventScroll:true});hide();announce('Selected: '+name);}
+input.addEventListener('focus',()=>{typed=input.value;show();});input.addEventListener('input',()=>{typed=input.value;show();});input.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!open)show();if(matches.length){active=active<0?(e.key==='ArrowDown'?0:matches.length-1):(active+(e.key==='ArrowDown'?1:matches.length-1)+matches.length)%matches.length;highlight();}}if(e.key==='Enter'&&open&&active>=0){e.preventDefault();select(active);}if(e.key==='Escape'){e.preventDefault();invalidate();input.value=typed;hide();}});
+// Prevent mouse focus transfer; touch selection closes only on click, never blur.
+list.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();});list.addEventListener('click',e=>{const option=e.target.closest('[data-index]');if(option)select(Number(option.dataset.index));});document.addEventListener('click',e=>{if(!$('.search-wrap').contains(e.target))hide();});document.addEventListener('focusin',e=>{if(!$('.search-wrap').contains(e.target))hide();});document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus();if(!open)show();}});
+</script></body></html>

@@ -1,0 +1,136 @@
+<!--
+slug: before-after-compare
+category: cards-containers
+tier: pro
+source: original
+license: GPL-3.0
+Original zero-dependency implementation; inline SVG landscapes with a pointer- and keyboard-controlled comparison slider.
+Parameters:
+  --uiw-accent: color CSS color, default #0b5fff — Accent
+  --uiw-radius-lg: range 0..28 step 1 (px), default 20px — Corner radius
+  --uiw-duration: select .2s / .35s / .6s, default .35s — Motion preset
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>before-after-compare · UIWhiz</title><style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style><style>
+*{box-sizing:border-box}body{margin:0;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.55 var(--uiw-font)}button,input,a{font:inherit}button,a,input{color:var(--uiw-text)}button{cursor:pointer;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:8px;padding:9px 13px}button:hover{background:var(--uiw-surface-2)}:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}button[aria-pressed="true"]{box-shadow:inset 0 -3px var(--uiw-accent)}.themes{position:sticky;top:0;z-index:100;display:flex;gap:6px;flex-wrap:wrap;padding:12px;background:var(--uiw-bg);border-bottom:1px solid var(--uiw-border)}.themes button{font-size:12px;padding:5px 8px}main{max-width:1100px;margin:auto;padding:48px 24px;min-height:80vh;display:grid;align-content:center;gap:24px}h1{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:0}p{margin:0}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--uiw-text-muted)}.hint{color:var(--uiw-text-muted);font-size:14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}[hidden]{display:none!important}svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}.glass-backdrop{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(125deg,transparent 0 24px,color-mix(in srgb,var(--uiw-accent) 24%,transparent) 25px 28px),radial-gradient(ellipse at 20% 30%,color-mix(in srgb,var(--uiw-accent-2) 45%,transparent),transparent 65%);border-radius:24px}.glass{background:color-mix(in srgb,var(--uiw-surface) 52%,transparent);backdrop-filter:blur(var(--uiw-blur));border:1px solid var(--uiw-border)}@media(prefers-reduced-transparency:reduce){.glass{background:var(--uiw-surface);backdrop-filter:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:600px){main{padding:28px 16px}.themes{gap:4px}}
+.scene{width:100%;height:100%;display:block}.sky{fill:var(--uiw-surface-2)}.sun{fill:var(--uiw-accent-2)}.far{fill:color-mix(in srgb,var(--uiw-accent) 45%,var(--uiw-surface))}.near{fill:var(--uiw-accent)}.water{fill:color-mix(in srgb,var(--uiw-accent-2) 65%,var(--uiw-bg))}.compare{position:relative;height:400px;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);touch-action:none;--pos:50%;margin:10px 22px}.layer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}.before .sun{fill:var(--uiw-text-muted)}.before .far{fill:var(--uiw-border)}.before .near{fill:var(--uiw-text-muted)}.before .water{fill:var(--uiw-surface-2)}.after{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}.split{position:absolute;left:var(--pos);top:0;height:100%;width:2px;background:var(--uiw-accent);transform:translateX(-50%);z-index:2}.handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--uiw-accent);border-radius:50%;background:var(--uiw-surface);cursor:ew-resize;transition:box-shadow var(--uiw-duration) var(--uiw-easing)}.handle:hover{box-shadow:0 0 0 7px color-mix(in srgb,var(--uiw-accent) 22%,transparent)}.label{position:absolute;top:16px;padding:5px 10px;background:var(--uiw-surface);border-radius:6px;pointer-events:none}.label.left{left:16px}.label.right{right:16px}@media(max-width:600px){.compare{height:320px}}
+</style></head><body><div class="themes" aria-label="Demo appearance"></div><main><p class="eyebrow">UIWhiz / cards containers</p><h1>One landscape. A different light.</h1><div class="compare"><div class="layer before" aria-hidden="true"><svg class="scene " viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="sky" width="600" height="400"/><circle class="sun" cx="440" cy="100" r="48"/><path class="far" d="M0 280 150 100 310 290 450 175 600 300V400H0Z"/><path class="near" d="M0 330 200 220 350 340 500 255 600 310V400H0Z"/><path class="water" d="M0 350Q180 310 320 360T600 350V400H0Z"/></svg></div><div class="layer after" aria-hidden="true"><svg class="scene " viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="sky" width="600" height="400"/><circle class="sun" cx="440" cy="100" r="48"/><path class="far" d="M0 280 150 100 310 290 450 175 600 300V400H0Z"/><path class="near" d="M0 330 200 220 350 340 500 255 600 310V400H0Z"/><path class="water" d="M0 350Q180 310 320 360T600 350V400H0Z"/></svg></div><span class="label left" aria-hidden="true">After</span><span class="label right" aria-hidden="true">Before</span><div class="split"><div class="handle" role="slider" tabindex="0" aria-label="After image revealed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent shown"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></div></div></div><p class="hint">Drag anywhere. Arrow keys adjust 2%; hold Shift for 10%. Home and End show the extremes.</p></main><div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div><script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Corner radius",
+    "type": "range",
+    "min": 0,
+    "max": 28,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Motion preset",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  }
+]</script><script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frame=()=>new Promise(r=>requestAnimationFrame(r));
+const duration=()=>{const s=getComputedStyle(document.documentElement).getPropertyValue('--uiw-duration').trim();return parseFloat(s)*(s.endsWith('ms')?1:1000)||350};
+let stateVersion=0;
+function invalidate(){return ++stateVersion}
+async function announce(message,version=invalidate()){
+ await frame();
+ while(version===stateVersion){const running=$('main').getAnimations({subtree:true}).filter(a=>a.playState!=='finished'&&a.playState!=='idle'&&a.effect.getTiming().iterations!==Infinity);if(!running.length)break;await frame()}
+ await frame();
+ if(version===stateVersion&&!dragging&&$('#live'))$('#live').textContent=typeof message==='function'?message():message;
+}
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula'];
+for(const theme of themes){const b=document.createElement('button');b.textContent=theme;b.onclick=()=>{document.documentElement.dataset.theme=theme};$('.themes').append(b)}
+const contrast=document.createElement('button');contrast.textContent='High contrast';contrast.setAttribute('aria-pressed','false');$('.themes').append(contrast);
+function setContrast(v){if(v===true||v==='high')document.documentElement.dataset.contrast='high';else delete document.documentElement.dataset.contrast;contrast.setAttribute('aria-pressed',String(document.documentElement.dataset.contrast==='high'))}
+contrast.onclick=()=>setContrast(document.documentElement.dataset.contrast!=='high');
+addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object')return;if(d.type==='uiw-theme'&&themes.includes(d.theme))document.documentElement.dataset.theme=d.theme;if(d.type==='uiw-contrast')setContrast(d.value);if(d.type==='uiw-vars'&&d.vars&&typeof d.vars==='object')for(const [k,v]of Object.entries(d.vars)){if(!/^--uiw-[a-z0-9-]+$/.test(k)||typeof v!=='string')continue;const value=k==='--uiw-shadow'&&CSS.supports('color',v)?`0 18px 40px color-mix(in srgb, ${v} 18%, transparent)`:v;document.documentElement.style.setProperty(k,value)}});
+
+const stage=$('.compare'),handle=$('.handle');let value=50,dragging=false,activePointer=null,keyTimer;
+function setValue(v){invalidate();value=Math.max(0,Math.min(100,v));stage.style.setProperty('--pos',value+'%');handle.setAttribute('aria-valuenow',String(Math.round(value)));handle.setAttribute('aria-valuetext',Math.round(value)+' percent shown')}
+function fromPointer(e){const r=stage.getBoundingClientRect();setValue((e.clientX-r.left)/r.width*100)}
+stage.onpointerdown=e=>{if(e.button!==0||activePointer!==null)return;e.preventDefault();activePointer=e.pointerId;clearTimeout(keyTimer);dragging=true;invalidate();stage.setPointerCapture(e.pointerId);handle.focus({preventScroll:true});fromPointer(e)};
+stage.onpointermove=e=>{if(dragging&&e.pointerId===activePointer)fromPointer(e)};
+function release(e){if(!dragging||e.pointerId!==activePointer)return;dragging=false;activePointer=null;clearTimeout(keyTimer);announce(()=>Math.round(value)+' percent shown')}
+stage.onpointerup=release;stage.onpointercancel=release;stage.onlostpointercapture=release;
+handle.onkeydown=e=>{let next=value;if(e.key==='ArrowLeft')next-=e.shiftKey?10:2;else if(e.key==='ArrowRight')next+=e.shiftKey?10:2;else if(e.key==='Home')next=0;else if(e.key==='End')next=100;else return;e.preventDefault();setValue(next);clearTimeout(keyTimer);const version=stateVersion;keyTimer=setTimeout(()=>{if(!dragging)announce(()=>Math.round(value)+' percent shown',version)},180)};
+
+</script></body></html>

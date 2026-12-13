@@ -1,0 +1,104 @@
+# UIWhiz — AI-Friendly UI Motion Component Library
+
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+
+**125 production-ready UI motion components**, fully open source under
+[GPL-3.0](LICENSE). No paid tiers, no license keys — the whole library is
+free to use, study, modify, and redistribute under the GPL.
+
+Built for independent developers and AI coding workflows: every component is
+a **single self-contained HTML file with zero dependencies** (≤30 KB) that
+you — or your AI coding agent — can copy into any project and adapt.
+
+## Why "AI-friendly"
+
+- **Single-file, zero-dependency components** — one `index.html` per
+  component, no build step, no framework lock-in.
+- **Design tokens as the single source of truth** — every component reads
+  `--uiw-*` CSS variables; the full token set lives in
+  [`design-tokens.yaml`](design-tokens.yaml) (machine-readable) and
+  [`site/assets/tokens.css`](site/assets/tokens.css).
+- **Machine-readable specs** — [`docs/DESIGN.md`](docs/DESIGN.md) and
+  [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) document the design system
+  and interaction rules in a form AI agents can consume directly.
+- **Unified data contract** — each component declares its parameters in a
+  `uiw-params` block and accepts theme/contrast/variant input through a
+  consistent `postMessage` + CSS-variable interface.
+- **Self-verifying** — `node tests/validate-component.mjs` runs the full
+  validator suite (contrast ≥4.5:1, reduced-motion, single-file and
+  zero-dependency checks) across all 125 components; theme packs are
+  checked by `node tests/validate-themes.mjs` (168 checks).
+- **AI Agent interface category** — 24 components purpose-built for agent
+  UIs: approval gates, tool-call rows, reasoning trails, trace views,
+  run-cost meters, parallel-agent boards, model pickers, and more.
+
+## What's inside
+
+| Category | Components |
+| --- | ---: |
+| AI Agent interface | 24 |
+| Liquid glass | 16 |
+| Cards & containers | 16 |
+| Inputs & feedback | 15 |
+| Backgrounds & lighting (incl. WebGL2 shaders) | 11 |
+| Navigation & menus | 10 |
+| Buttons & toggles | 7 |
+| Promotions | 6 |
+| Mobile interactions | 6 |
+| Text animations | 5 |
+| Charts & diagrams | 5 |
+| Theme showcases | 4 |
+| **Total** | **125** |
+
+Plus **21 holiday theme packs** in [`themes/`](themes/) (Christmas, Lunar
+New Year, Hanami, Día de Muertos, Oktoberfest, …) with a machine-readable
+calendar in `themes/holidays.json`, and 7 theme families (Native Auto,
+Glass Tinted, Monochrome Pro, Catppuccin, Nord, Gruvbox, Dracula) plus a
+high-contrast mode. Every component respects `prefers-reduced-motion` and
+reduced-transparency settings.
+
+Components are battle-tested in real production sites before they land
+here, and the library is **actively maintained** — new components and
+refinements ship continuously.
+
+## In production
+
+These components aren't demos — they run in production on our own live
+sites, where they're tested with real traffic before landing here:
+
+- **[GameWebHub](https://gamewebhub.com)** — a multilingual browser-games
+  portal (8 languages) built on this library's tokens, navigation, cards,
+  and WebGL backgrounds.
+- **[TheToolWhiz](https://thetoolwhiz.com)** — a multilingual online-tools
+  site (8 languages, 240+ tools) using the same component set, theme
+  families, and holiday packs.
+
+## Quick start
+
+Open any component directly in a browser:
+
+```bash
+open components/elastic-sliding-tabs/index.html
+```
+
+Or copy the file into your project and override the `--uiw-*` variables to
+match your brand. To retheme everything at once, drop in
+`site/assets/tokens.css` and switch the `data-theme` attribute.
+
+Run the validators:
+
+```bash
+node tests/validate-component.mjs   # all 125 components
+node tests/validate-themes.mjs      # 21 holiday packs, 168 checks
+```
+
+## Roadmap
+
+- MCP server and Agent Skill distribution packages (in development)
+- More agent-interface and enterprise components
+- Additional holiday packs and theme families
+
+## License
+
+[GPL-3.0](LICENSE) © CrossDIY. If you distribute modified versions, keep
+them under the same license.

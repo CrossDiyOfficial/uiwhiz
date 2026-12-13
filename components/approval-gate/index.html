@@ -1,0 +1,298 @@
+<!--
+slug: approval-gate
+category: agent-interface
+tier: pro
+series: ai-agent
+source: original — in-house implementation per BRIEF-CAT9; no third-party code
+license: GPL-3.0
+Parameters: see uiw-params JSON below.
+  --uiw-accent: color, default #0b5fff — Accent color
+  --uiw-radius-lg: range 8..48 step 1 (px), default 20px — Card corner radius
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Approval Gate · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--uiw-bg); color: var(--uiw-text); font: 16px/1.6 var(--uiw-font); }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem; border-bottom: 1px solid var(--uiw-border); }
+button, input { font: inherit; }
+button { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius); padding: .5rem .8rem; }
+button:hover { border-color: var(--uiw-accent); }
+button[aria-pressed="true"] { background: var(--uiw-accent); color: var(--uiw-bg); box-shadow: inset 0 0 0 2px var(--uiw-accent-2); }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+main { padding: 2rem 1rem 3rem; display: grid; place-items: center; }
+.demo { width: min(100%, 680px); }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.2; }
+.eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.gate { display: grid; gap: 1rem; }
+.queue { display: flex; flex-wrap: wrap; gap: .5rem; }
+.queue button { padding: .4rem .7rem; font-size: .9rem; }
+.queue button[aria-current="true"] { background: var(--uiw-accent); color: var(--uiw-bg); border-color: var(--uiw-accent); font-weight: 700; }
+.card { border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); background: var(--uiw-surface); padding: 1.1rem 1.2rem; box-shadow: var(--uiw-shadow); }
+.card h2 { margin: 0 0 .2rem; font-size: 1.15rem; }
+.agent { color: var(--uiw-text-muted); font-size: .9rem; margin: 0 0 .6rem; }
+.chip { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #ffffff; }
+.chip--high { background: var(--uiw-error); }
+.chip--medium { background: #92400e; }
+.chip--low { background: var(--uiw-success); }
+.card pre { margin: .8rem 0; padding: .6rem; background: var(--uiw-surface-2); border-radius: calc(var(--uiw-radius-lg) * .5); overflow: auto; font-size: .82rem; max-height: 160px; }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.btn-approve { background: var(--uiw-success); color: var(--uiw-bg); border-color: transparent; font-weight: 700; }
+.btn-reject { background: var(--uiw-error); color: var(--uiw-bg); border-color: transparent; font-weight: 700; }
+.hint { color: var(--uiw-text-muted); font-size: .85rem; margin: 0; }
+.toast { display: none; align-items: center; gap: .8rem; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); background: var(--uiw-surface-2); padding: .7rem 1rem; }
+.toast.show { display: flex; }
+.toast p { margin: 0; flex: 1; }
+.log { border-top: 1px solid var(--uiw-border); padding-top: .8rem; }
+.log h2 { font-size: 1rem; margin: 0 0 .4rem; }
+.log ul { margin: 0; padding-left: 1.2rem; }
+.log li { font-size: .92rem; }
+.empty-note { color: var(--uiw-text-muted); }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" data-theme-button="christmas" aria-pressed="false">christmas</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo" id="gate" data-undo-ms="5000"><span class="eyebrow">AI Agent Interface · 86 · Pro</span><h1>Approval gate</h1><p>One active request at a time, with the rest waiting in a queue rail. Approve or reject with the buttons or the Y / N keys; every decision can be undone for a few seconds.</p>
+<div class="gate">
+<div class="queue" id="queue" role="list" aria-label="Pending requests"></div>
+<article class="card" id="card" aria-labelledby="req-title">
+<h2 id="req-title"></h2>
+<p class="agent" id="req-agent"></p>
+<p><span class="chip" id="req-risk"></span></p>
+<pre id="req-params"></pre>
+<div class="actions"><button type="button" class="btn-approve" id="approve">Approve <kbd>Y</kbd></button><button type="button" class="btn-reject" id="reject">Reject <kbd>N</kbd></button></div>
+</article>
+<div class="toast" id="toast" role="status"><p id="toast-text"></p><button type="button" id="undo">Undo</button></div>
+<p class="hint">Keys: Y approve · N reject · ↑ / ↓ move through the queue.</p>
+<section class="log" aria-label="Decision log"><h2>Decision log</h2><ul id="log"></ul><p class="empty-note" id="log-empty">No decisions yet.</p></section>
+</div>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+</div></main>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "Accent color", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-radius-lg", "label": "Card corner radius", "type": "range", "min": 8, "max": 48, "step": 1, "unit": "px", "default": 20}]</script>
+<script>
+const root = document.documentElement;
+const themes = ['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula','christmas'];
+function setTheme(theme) {
+  if (!themes.includes(theme)) return;
+  root.dataset.theme = theme;
+  document.querySelectorAll('[data-theme-button]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeButton === theme)));
+}
+function setContrast(value) {
+  const high = value === true || value === 'high';
+  if (high) root.dataset.contrast = 'high'; else delete root.dataset.contrast;
+  document.getElementById('contrast').setAttribute('aria-pressed', String(high));
+}
+document.querySelectorAll('[data-theme-button]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click', () => setContrast(root.dataset.contrast !== 'high'));
+window.addEventListener('message', ({data}) => {
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'uiw-theme') setTheme(data.theme);
+  if (data.type === 'uiw-contrast') setContrast(data.value);
+  if (data.type === 'uiw-vars' && data.vars && typeof data.vars === 'object') {
+    Object.entries(data.vars).forEach(([name, value]) => {
+      if (/^--uiw-[a-z0-9-]+$/.test(name) && (typeof value === 'string' || typeof value === 'number')) root.style.setProperty(name, String(value));
+    });
+  }
+});
+const REQUESTS = [
+  { id: 'r1', agent: 'Research agent', title: 'Publish summary to the team wiki', risk: 'low', params: { action: 'wiki.publish', page: 'Q4 findings', edits: 3 } },
+  { id: 'r2', agent: 'Billing agent', title: 'Refund $42.00 to order #8814', risk: 'medium', params: { action: 'billing.refund', order: 8814, amount: 42.00, currency: 'USD' } },
+  { id: 'r3', agent: 'Deploy agent', title: 'Deploy checkout service to production', risk: 'high', params: { action: 'deploy.release', service: 'checkout', version: '2.14.0', region: 'us-east' } },
+];
+const gate = document.getElementById('gate');
+const queueEl = document.getElementById('queue');
+const card = document.getElementById('card');
+const titleEl = document.getElementById('req-title');
+const agentEl = document.getElementById('req-agent');
+const riskEl = document.getElementById('req-risk');
+const paramsEl = document.getElementById('req-params');
+const approveBtn = document.getElementById('approve');
+const rejectBtn = document.getElementById('reject');
+const toast = document.getElementById('toast');
+const toastText = document.getElementById('toast-text');
+const undoBtn = document.getElementById('undo');
+const logEl = document.getElementById('log');
+const logEmpty = document.getElementById('log-empty');
+const live = document.getElementById('live');
+let pending = REQUESTS.map(r => ({ ...r }));
+let activeId = pending.length ? pending[0].id : null;
+let undoTimer = null;
+let undoInterval = null;
+let lastDecision = null;
+function undoMs() { const v = Number(gate.dataset.undoMs); return Number.isFinite(v) && v > 0 ? v : 5000; }
+function stopUndoClock() { clearTimeout(undoTimer); clearInterval(undoInterval); undoTimer = null; undoInterval = null; }
+function renderQueue() {
+  queueEl.innerHTML = '';
+  pending.forEach((r) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = r.title;
+    b.setAttribute('aria-current', String(r.id === activeId));
+    b.addEventListener('click', () => { activeId = r.id; renderAll(false); });
+    queueEl.appendChild(b);
+  });
+}
+function renderCard() {
+  const r = pending.find(x => x.id === activeId);
+  if (!r) {
+    titleEl.textContent = 'All requests decided';
+    agentEl.textContent = 'The queue is empty. New approval requests will appear here.';
+    riskEl.hidden = true;
+    paramsEl.textContent = '';
+    approveBtn.disabled = true;
+    rejectBtn.disabled = true;
+    return;
+  }
+  approveBtn.disabled = false;
+  rejectBtn.disabled = false;
+  riskEl.hidden = false;
+  titleEl.textContent = r.title;
+  agentEl.textContent = 'Requested by ' + r.agent;
+  riskEl.textContent = 'Risk: ' + r.risk;
+  riskEl.className = 'chip chip--' + r.risk;
+  paramsEl.textContent = JSON.stringify(r.params, null, 2);
+}
+function renderAll(focusApprove) {
+  renderQueue();
+  renderCard();
+  if (focusApprove && !approveBtn.disabled) approveBtn.focus();
+}
+function decide(kind) {
+  const r = pending.find(x => x.id === activeId);
+  if (!r || toast.classList.contains('show')) return;
+  pending = pending.filter(x => x.id !== r.id);
+  lastDecision = { request: r, kind, at: new Date() };
+  const label = kind === 'approve' ? 'Approved' : 'Rejected';
+  const deadline = Date.now() + undoMs();
+  const showRemaining = () => {
+    const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    toastText.textContent = `${label}: ${r.title} — ${left}s left to undo.`;
+  };
+  showRemaining();
+  toast.classList.add('show');
+  live.textContent = `${label} ${r.title}. Undo available.`;
+  undoBtn.focus();
+  stopUndoClock();
+  undoInterval = setInterval(showRemaining, 1000);
+  undoTimer = setTimeout(commitDecision, undoMs());
+  const next = pending[0];
+  activeId = next ? next.id : null;
+  renderQueue();
+  renderCard();
+}
+function commitDecision() {
+  if (!lastDecision) return;
+  stopUndoClock();
+  toast.classList.remove('show');
+  const { request, kind } = lastDecision;
+  lastDecision = null;
+  const li = document.createElement('li');
+  li.textContent = `${kind === 'approve' ? 'Approved' : 'Rejected'} — ${request.title} (${request.agent})`;
+  logEl.appendChild(li);
+  logEmpty.hidden = true;
+  live.textContent = `Decision recorded: ${kind} ${request.title}`;
+  renderAll(true);
+}
+undoBtn.addEventListener('click', () => {
+  if (!lastDecision) return;
+  stopUndoClock();
+  const { request } = lastDecision;
+  lastDecision = null;
+  toast.classList.remove('show');
+  pending.unshift(request);
+  activeId = request.id;
+  live.textContent = `Undid decision on ${request.title}; request is pending again.`;
+  renderAll(true);
+});
+approveBtn.addEventListener('click', () => decide('approve'));
+rejectBtn.addEventListener('click', () => decide('reject'));
+gate.addEventListener('keydown', (e) => {
+  if (toast.classList.contains('show')) return;
+  if (e.key === 'y' || e.key === 'Y') { e.preventDefault(); decide('approve'); }
+  else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); decide('reject'); }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!pending.length) return;
+    e.preventDefault();
+    const i = pending.findIndex(x => x.id === activeId);
+    const next = e.key === 'ArrowDown' ? (i + 1) % pending.length : (i - 1 + pending.length) % pending.length;
+    activeId = pending[next].id;
+    renderAll(false);
+    live.textContent = 'Active request: ' + pending[next].title;
+  }
+});
+renderAll(false);
+const approvalGate = { decide, pending: () => pending.map(r => r.id), log: () => Array.from(logEl.children).map(li => li.textContent) };
+document.querySelector('.demo').__uiwApprovalGate = approvalGate;
+window.__uiwApprovalGate = approvalGate;
+</script></body></html>

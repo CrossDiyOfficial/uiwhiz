@@ -1,0 +1,184 @@
+<!--
+slug: animated-bento-grid
+category: cards-containers
+tier: pro
+source: original
+license: GPL-3.0
+adaptation: Original framework-free implementation for UIWhiz.
+dogfooding: UIWhiz standalone component preview.
+Parameters:
+  --uiw-radius-lg: range 8..36 step 1 (px), default 20px — Radius Lg
+  --uiw-accent: color hex color, default #0b5fff — Accent
+  --uiw-duration: select .2s, .35s, .6s, default .35s — Duration
+  --uiw-shadow: color hex color, default #000000 — Shadow
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>animated-bento-grid · UIWhiz</title>
+<style>
+/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--uiw-bg); color: var(--uiw-text); font-family: var(--uiw-font); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--uiw-accent-2); outline-offset: 3px; }
+button, input { font: inherit; }
+button, .action { cursor: pointer; color: var(--uiw-text); background: var(--uiw-surface); border: 1px solid var(--uiw-border); padding: .65rem 1rem; border-radius: var(--uiw-radius); }
+button:hover, .action:hover { background: var(--uiw-surface-2); }
+button:active { box-shadow: inset 0 0 0 2px var(--uiw-accent); }
+button:disabled { cursor: wait; }
+button[aria-pressed="true"] { border-color: var(--uiw-accent); box-shadow: inset 0 -3px var(--uiw-accent); }
+a { color: var(--uiw-text); text-underline-offset: .25em; }
+.toolbar { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem; background: var(--uiw-surface); border-bottom: 1px solid var(--uiw-border); }
+.toolbar button { font-size: .75rem; padding: .4rem .6rem; }
+.toolbar label { font-size: .85rem; display: flex; align-items: center; gap: .4rem; }
+main { min-height: calc(100svh - 100px); display: grid; place-items: center; padding: clamp(1rem, 4vw, 4rem); }
+.demo { width: min(100%, 960px); }
+.eyebrow { color: var(--uiw-text-muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .16em; }
+h1, h2, p { margin-top: 0; }
+h1, h2 { line-height: 1.1; letter-spacing: -.04em; }
+.muted { color: var(--uiw-text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
+.decoration { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.bento { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-areas: "feature feature stat" "feature feature chart" "wide wide art"; gap: 1rem; }
+.cell { padding: 1.5rem; border: 1px solid var(--uiw-border); border-radius: var(--uiw-radius-lg); background: var(--uiw-surface); transition: transform var(--uiw-duration) var(--uiw-easing), box-shadow var(--uiw-duration), opacity var(--uiw-duration); box-shadow: var(--uiw-shadow); }
+.cell:hover { transform: translateY(-5px); box-shadow: 0 18px 44px color-mix(in srgb, var(--uiw-text) 26%, transparent); }
+.cell.linked { transform: scale(.98); opacity: .85; }
+.feature { grid-area: feature; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 330px; }
+.feature h2 { font-size: clamp(2.3rem,5vw,4rem); }
+.feature button { border-color: var(--uiw-accent); }
+.stat { grid-area: stat; } .chart { grid-area: chart; } .wide { grid-area: wide; } .art { grid-area: art; }
+.stat strong { font-size: 2.8rem; }
+.bars { height: 85px; display: flex; gap: 8px; align-items: end; } .bars div { flex: 1; background: var(--uiw-accent); border-radius: 4px; }
+.badge { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .7rem; border: 1px solid var(--uiw-border); border-radius: 40px; }
+.badge::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--uiw-success); }
+.art { background: linear-gradient(135deg, var(--uiw-accent), var(--uiw-accent-2)); display: grid; place-items: center; }
+.art svg { width: 100%; max-width: 180px; height: 100px; stroke: var(--uiw-surface); fill: none; stroke-width: 2; }
+@media(max-width:700px) { .bento { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "feature feature" "stat chart" "wide wide" "art art"; } }
+@media(prefers-reduced-motion:reduce) { .cell:hover, .cell.linked { transform: none; opacity: 1; } }
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-set-theme="native-auto" aria-pressed="true">native-auto</button><button type="button" data-set-theme="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-set-theme="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-set-theme="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-set-theme="nord" aria-pressed="false">nord</button><button type="button" data-set-theme="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-set-theme="dracula" aria-pressed="false">dracula</button><label><input id="contrast" type="checkbox"> High contrast</label></nav><main><section class="demo"><p class="eyebrow">Built for momentum</p><h1>Your next chapter, in view.</h1><div class="bento"><article class="cell feature"><div><p class="eyebrow">The workspace</p><h2>Room for<br>big ideas.</h2><p class="muted">A flexible home for the details that make your product yours.</p></div><button type="button" id="explore">Explore workspace</button></article><article class="cell stat"><p class="muted">Weekly growth</p><strong>24%</strong></article><article class="cell chart"><p>Steady progress</p><div class="bars" role="img" aria-label="Activity rises over four weeks"><div style="height:30%"></div><div style="height:55%"></div><div style="height:45%"></div><div style="height:90%"></div></div></article><article class="cell wide"><span class="badge">All systems ready</span><h2 style="margin-top:2rem">Less friction.<br>More flow.</h2><p class="muted">Keep your team close and your next milestone closer. Small steps add up.</p><p id="workspace" aria-live="polite">Your workspace is ready to explore.</p></article><div class="cell art" role="img" aria-label="Abstract connected orbital paths"><svg viewBox="0 0 180 100" aria-hidden="true"><ellipse cx="90" cy="50" rx="80" ry="25"/><ellipse cx="90" cy="50" rx="25" ry="45"/><path d="M10 50h160 M90 5v90"/></svg></div></div></section></main>
+<script type="application/json" id="uiw-params">[
+  {
+    "var": "--uiw-radius-lg",
+    "label": "Radius Lg",
+    "type": "range",
+    "min": 8,
+    "max": 36,
+    "step": 1,
+    "unit": "px",
+    "default": "20px"
+  },
+  {
+    "var": "--uiw-accent",
+    "label": "Accent",
+    "type": "color",
+    "default": "#0b5fff"
+  },
+  {
+    "var": "--uiw-duration",
+    "label": "Duration",
+    "type": "select",
+    "options": [
+      ".2s",
+      ".35s",
+      ".6s"
+    ],
+    "default": ".35s"
+  },
+  {
+    "var": "--uiw-shadow",
+    "label": "Shadow",
+    "type": "color",
+    "default": "#000000"
+  }
+]</script>
+<script>
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ms = () => { const v = getComputedStyle(root).getPropertyValue('--uiw-duration').trim(); return (parseFloat(v) || .35) * (v.endsWith('ms') ? 1 : 1000); };
+const settle = async (el) => {
+  const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+  do {
+    await Promise.allSettled(el.getAnimations({subtree:true}).filter(a => a.pending || a.playState === 'running').map(a => a.finished));
+    await frame();
+  } while (el.getAnimations({subtree:true}).some(a => a.pending || a.playState === 'running'));
+};
+const themeButtons = document.querySelectorAll('[data-set-theme]');
+function theme(value) { if (![...themeButtons].some(b => b.dataset.setTheme === value)) return; root.dataset.theme = value; themeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === value))); }
+function contrast(value) { root.toggleAttribute('data-contrast', value); if (value) root.dataset.contrast = 'high'; document.querySelector('#contrast').checked = value; }
+themeButtons.forEach(b => b.addEventListener('click', () => theme(b.dataset.setTheme)));
+document.querySelector('#contrast').addEventListener('change', e => contrast(e.target.checked));
+window.addEventListener('message', e => { const d=e.data; if (!d || typeof d !== 'object') return; if (d.type === 'uiw-theme') theme(d.theme); if (d.type === 'uiw-contrast') contrast(d.value === 'high' || d.value === true); if (d.type === 'uiw-vars' && d.vars && typeof d.vars === 'object') { for (const [key,value] of Object.entries(d.vars)) if (/^--uiw-[a-z0-9-]+$/.test(key) && ['string','number'].includes(typeof value)) root.style.setProperty(key,String(value)); window.dispatchEvent(new Event('uiw-vars-updated')); } });
+
+const cells=[...document.querySelectorAll('.cell')];
+// A color override is promoted to the full box-shadow token; the canonical default stays intact.
+function shadowColor(){ const raw=root.style.getPropertyValue('--uiw-shadow').trim(); if(raw && CSS.supports('color',raw))root.style.setProperty('--uiw-shadow',`0 12px 32px color-mix(in srgb, ${raw} 18%, transparent)`); }
+window.addEventListener('uiw-vars-updated',shadowColor);
+const entrances=motion.matches ? [] : cells.map((cell,i)=>cell.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],{duration:ms()*1.8,delay:i*ms()*.18,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+motion.addEventListener('change',()=>{if(motion.matches)entrances.forEach(a=>a.cancel());});
+cells.forEach(cell=>{cell.addEventListener('pointerenter',()=>{ const a=cell.getBoundingClientRect(); cells.forEach(other=>{const b=other.getBoundingClientRect(); other.classList.toggle('linked',other!==cell && b.top<a.bottom && b.bottom>a.top);});}); cell.addEventListener('pointerleave',()=>cells.forEach(c=>c.classList.remove('linked')));});
+document.querySelector('#explore').addEventListener('click',async()=>{await settle(document.querySelector('.bento')); document.querySelector('#workspace').textContent='Workspace opened. Your next milestone is ready.';});
+</script></body></html>

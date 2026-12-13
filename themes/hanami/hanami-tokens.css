@@ -1,0 +1,17 @@
+/* UIWhiz Hanami (Cherry Blossom) skin — theme tokens (Pro asset of the Hanami (Cherry Blossom) pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="hanami" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #fdf3f5): --uiw-text #40262e ~= 12.6:1,
+   --uiw-text-muted #75525f ~= 6.2:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-hanami-sakura: #f7a8b8;
+  --uiw-hanami-pink: #e56b9f;
+  --uiw-hanami-bark: #8a5a44;
+}
+:root[data-theme="hanami"] {
+  --uiw-bg: #fdf3f5; --uiw-surface: #ffffff; --uiw-surface-2: #f9e2e8;
+  --uiw-text: #40262e; --uiw-text-muted: #75525f; --uiw-border: #eccdd6;
+  --uiw-accent: #e56b9f; --uiw-accent-2: #f2a7c3;
+  --uiw-success: #2e7d32; --uiw-error: #c81e1e;
+}

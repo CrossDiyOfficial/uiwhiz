@@ -1,0 +1,18 @@
+/* UIWhiz São João / Festas Juninas skin — theme tokens (Pro asset of the São João / Festas Juninas pack).
+   Integration: include this file AFTER the canonical UIWhiz tokens, then set
+   data-theme="sao-joao" on <html>. Every component that reads the shared
+   --uiw-* tokens re-skins at once.
+   Palette contrast (on --uiw-bg #241233): --uiw-text #fdf3e0 ~= 15.8:1,
+   --uiw-text-muted #dec9a8 ~= 10.8:1 — above the 4.5:1 house minimum. */
+:root {
+  --uiw-saojoao-orange: #f2762e;
+  --uiw-saojoao-pink: #ff5c8a;
+  --uiw-saojoao-green: #3fa34d;
+  --uiw-saojoao-blue: #6cb2ff;
+}
+:root[data-theme="sao-joao"] {
+  --uiw-bg: #241233; --uiw-surface: #331a47; --uiw-surface-2: #452259;
+  --uiw-text: #fdf3e0; --uiw-text-muted: #dec9a8; --uiw-border: #5c3578;
+  --uiw-accent: #f2762e; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
