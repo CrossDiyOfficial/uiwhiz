@@ -90,7 +90,7 @@ for (const slug of process.argv.slice(2)) {
     if (!h.includes(slug)) err(slug, 'header missing slug');
     if (!/category:/i.test(h)) err(slug, 'header missing category:');
     if (!/tier:\s*(free|pro)/i.test(h)) err(slug, 'header missing tier:');
-    if (!/source:/i.test(h) || !/MIT|GSAP/i.test(h)) err(slug, 'header missing source/license');
+    if (!/source:/i.test(h) || !/MIT|GSAP|GPL-3.0/i.test(h)) err(slug, 'header missing source/license');
     else ok(slug, 'header comment complete');
 
     let registryOk = true;
