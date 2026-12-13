@@ -1,0 +1,523 @@
+{
+  "locale": "ko",
+  "status": "machine-translated, pending native review",
+  "categories": {
+    "AI Agent Interface": "AI 에이전트 인터페이스",
+    "Backgrounds & Lighting": "배경 및 조명",
+    "Buttons & Toggles": "버튼 및 토글",
+    "Cards & Containers": "카드 및 컨테이너",
+    "Charts & Diagrams": "차트 및 다이어그램",
+    "Enterprise Basics": "엔터프라이즈 기본",
+    "Inputs & Feedback": "입력 및 피드백",
+    "Liquid Glass": "리퀴드 글래스",
+    "Mobile Interactions": "모바일 인터랙션",
+    "Navigation & Menus": "내비게이션 및 메뉴",
+    "Promotions": "프로모션",
+    "Site Essentials": "사이트 필수 요소",
+    "Special Shapes": "특수 형태",
+    "Text Animations": "텍스트 애니메이션",
+    "Theme Showcases": "테마 쇼케이스"
+  },
+  "components": {
+    "liquid-glass-card": {
+      "name": "리퀴드 글래스 카드",
+      "summary": "포인터를 따라가는 스페큘러 가장자리가 있는 굴절 유리 표면."
+    },
+    "liquid-segmented-pill": {
+      "name": "리퀴드 세그먼트 필",
+      "summary": "스프링처럼 미끄러지는 인디케이터가 있는 접근성 탭 4개."
+    },
+    "liquid-floating-dock": {
+      "name": "리퀴드 플로팅 독",
+      "summary": "근접 확대와 부드럽게 일그러지는 유리 광택이 있는 플로팅 데스크톱 런처."
+    },
+    "dynamic-island-morph": {
+      "name": "다이내믹 아일랜드 모프",
+      "summary": "조용한 시간, 알림, 음악, 카운트다운 사이를 오가는 유리 섬."
+    },
+    "liquid-orbital-lens": {
+      "name": "리퀴드 오비탈 렌즈",
+      "summary": "세밀한 내장 장면 위에서 드래그할 수 있는 자체 제작 WebGL2 돋보기."
+    },
+    "liquid-glass-popover": {
+      "name": "리퀴드 글래스 팝오버",
+      "summary": "물방울 등장 효과와 믿을 수 있는 포커스 처리를 갖춘 고정·앵커 유리 팝오버."
+    },
+    "liquid-floating-toolbar": {
+      "name": "리퀴드 플로팅 툴바",
+      "summary": "조금의 선명함. 조금의 강조."
+    },
+    "liquid-glass-modal": {
+      "name": "리퀴드 글래스 모달",
+      "summary": "반투명하고 부드럽게 굴절되는 표면의 네이티브 모달 대화상자."
+    },
+    "specular-border-button": {
+      "name": "스페큘러 보더 버튼",
+      "summary": "가장자리를 따라 이동하는 광선과 정적 액센트 폴백."
+    },
+    "spring-glass-toggle": {
+      "name": "스프링 글래스 토글",
+      "summary": "탄력 있게 튀고 눌리는 노브가 있는 유리 스위치."
+    },
+    "magnetic-cta-button": {
+      "name": "마그네틱 CTA 버튼",
+      "summary": "가까운 포인터를 부드럽게 따라가며 라벨이 반대로 패럴랙스되는 행동 유도 버튼."
+    },
+    "morph-submit-button": {
+      "name": "모프 제출 버튼",
+      "summary": "전송 중, 성공, 오류 상태를 거치는 제출 컨트롤."
+    },
+    "precision-damped-dial": {
+      "name": "정밀 감쇠 다이얼",
+      "summary": "각도 드래그, 디텐트, 완전한 슬라이더 키보드 시맨틱을 갖춘 촉감 회전 컨트롤."
+    },
+    "spotlight-hover-card": {
+      "name": "스포트라이트 호버 카드",
+      "summary": "포인터를 따라가며 카드 표면과 가장자리를 비추는 스포트라이트."
+    },
+    "tilt-parallax-card": {
+      "name": "틸트 패럴랙스 카드",
+      "summary": "반대 방향 반사광과 부드러운 복귀를 갖춘 절제된 3D 카드."
+    },
+    "animated-bento-grid": {
+      "name": "애니메이션 벤토 그리드",
+      "summary": "비대칭 반응형 벤토 그리드 속 연결된 콘텐츠 셀 5개."
+    },
+    "pricing-tier-cards": {
+      "name": "가격 티어 카드",
+      "summary": "안정적인 가격 행, 결제 주기 스위치, 흐르는 추천 테두리가 있는 가격 티어 3개."
+    },
+    "draggable-card-stack": {
+      "name": "드래그 가능한 카드 스택",
+      "summary": "포인터 기반 회전, 스프링 릴리스, 접근성 순환 경로가 있는 카드 4장 덱."
+    },
+    "expanding-flex-gallery": {
+      "name": "확장 플렉스 갤러리",
+      "summary": "자신을 잃을 수 있는 다섯 곳."
+    },
+    "before-after-compare": {
+      "name": "전후 비교",
+      "summary": "하나의 풍경. 다른 빛."
+    },
+    "elastic-sliding-tabs": {
+      "name": "엘라스틱 슬라이딩 탭",
+      "summary": "스프링처럼 미끄러지는 인디케이터가 있는 접근성 탭 4개."
+    },
+    "scroll-morph-navbar": {
+      "name": "스크롤 모프 내비게이션 바",
+      "summary": "스크롤 시 플로팅 유리 캡슐로 안착하는 아티클 내비게이션 바."
+    },
+    "command-palette-k": {
+      "name": "커맨드 팔레트 ⌘K",
+      "summary": "완전한 키보드 내비게이션을 갖춘 검색 가능한 네이티브 커맨드 대화상자."
+    },
+    "morph-mega-menu": {
+      "name": "모프 메가 메뉴",
+      "summary": "링크를 안정적이고 탭 가능하게 유지하면서 배경이 변형되는 공유 내비게이션 패널."
+    },
+    "collapsible-glass-sidebar": {
+      "name": "접이식 글래스 사이드바",
+      "summary": "생각할 여유가 있는 작업 공간."
+    },
+    "radial-context-menu": {
+      "name": "방사형 컨텍스트 메뉴",
+      "summary": "키보드 로빙 포커스와 터치에 안전한 컨트롤이 있는 부채꼴 빠른 작업 메뉴."
+    },
+    "glass-breadcrumb-trail": {
+      "name": "글래스 브레드크럼 트레일",
+      "summary": "모든 길에는 자리가 있다."
+    },
+    "floating-glow-input": {
+      "name": "플로팅 글로우 입력",
+      "summary": "플로팅 라벨과 포커스 글로우, 접근성 오류 데모."
+    },
+    "spotlight-search-input": {
+      "name": "스포트라이트 검색 입력",
+      "summary": "필터링된 제안과 믿을 수 있는 터치 선택을 갖춘 키보드 우선 스포트라이트 검색."
+    },
+    "animated-otp-input": {
+      "name": "애니메이션 OTP 입력",
+      "summary": "붙여넣기 분배와 애니메이션 피드백이 있는 접근성 숫자 칸 6개."
+    },
+    "stackable-toast-queue": {
+      "name": "쌓을 수 있는 토스트 큐",
+      "summary": "일시정지 가능하고 컴팩트한 깊이 스택과 확장 목록이 있는 알림 큐."
+    },
+    "magnetic-vernier-scrubber": {
+      "name": "마그네틱 버니어 스크러버",
+      "summary": "더 세밀한 지점을 찾으세요."
+    },
+    "animated-tag-combobox": {
+      "name": "애니메이션 태그 콤보박스",
+      "summary": "나만의 별자리를 만드세요."
+    },
+    "dropzone-upload-card": {
+      "name": "드롭존 업로드 카드",
+      "summary": "실제 로컬 파일명과 시뮬레이션 진행률을 갖춘 키보드 접근성 파일 드롭존."
+    },
+    "pulse-dot-grid-bg": {
+      "name": "펄스 도트 그리드 배경",
+      "summary": "포인터 주변에서 밝아지는 맥동하는 점 필드."
+    },
+    "aurora-mesh-bg": {
+      "name": "오로라 메시 배경",
+      "summary": "부드럽게 떠다니는 오로라 블롭 3개가 읽기 쉬운 전경을 감싼다."
+    },
+    "background-beams-hero": {
+      "name": "배경 빔 히어로",
+      "summary": "이동하는 SVG 빛줄기 또는 정적 모서리 원뿔로 감싼 읽기 쉬운 히어로."
+    },
+    "magnetic-particle-field": {
+      "name": "마그네틱 파티클 필드",
+      "summary": "자기 반발, 테마 인식 색상, 가시성 인식 렌더링이 있는 풀블리드 파티클 히어로."
+    },
+    "liquid-mesh-shader-bg": {
+      "name": "리퀴드 메시 셰이더 배경",
+      "summary": "테마에서 파생된 색상과 포인터 교란이 있는 WebGL2 실크-유체 메시 배경."
+    },
+    "scramble-decode-text": {
+      "name": "스크램블 디코드 텍스트",
+      "summary": "무작위 글리프에서 한 글자씩 풀리는 헤드라인."
+    },
+    "split-spring-headline": {
+      "name": "스프링 분할 헤드라인",
+      "summary": "단어 안전하고 이중 언어이며 스프링 레터링이 엇갈리는 헤드라인."
+    },
+    "rotating-word-flipper": {
+      "name": "회전 단어 플리퍼",
+      "summary": "당신과 함께 움직이는 언어."
+    },
+    "scroll-reveal-paragraph": {
+      "name": "스크롤 리빌 문단",
+      "summary": "읽기 선을 지날 때 단어가 점진적으로 켜지는 스크롤 가능한 읽기 무대."
+    },
+    "animated-number-counter": {
+      "name": "애니메이션 숫자 카운터",
+      "summary": "보일 때 카운트 업하고 다시 재생되는 서식 통계 3개."
+    },
+    "theme-family-switcher": {
+      "name": "테마 패밀리 스위처",
+      "summary": "원형 테마 리빌이 있는 팔레트 패밀리 7개, 하나의 사용 가능한 인터페이스."
+    },
+    "themed-hero-showcase": {
+      "name": "테마 히어로 쇼케이스",
+      "summary": "안착한 유리 내비게이션 바, 스프링 헤드라인, 마그네틱 기본 액션, 토큰 색상 빔이 있는 SaaS 히어로."
+    },
+    "themed-dashboard-panel": {
+      "name": "테마 대시보드 패널",
+      "summary": "서식 있는 등장 카운터, 스포트라이트 벤토 그리드, 스파크라인, 라벨 있는 서비스 상태를 결합한 완전한 분석 섹션."
+    },
+    "themed-glass-auth-card": {
+      "name": "테마 글래스 인증 카드",
+      "summary": "가장자리가 빛나는 유리 카드, 플로팅 라벨, 비밀번호 표시, 시뮬레이션 모프 제출 흐름이 있는 데모 전용 로그인/가입 섹션."
+    },
+    "orbit-ring-deck": {
+      "name": "오빗 링 덱",
+      "summary": "드래그 가능한 원통형 캐러셀 위 유리 카드 8개."
+    },
+    "voxel-wave-field": {
+      "name": "복셀 웨이브 필드",
+      "summary": "모서리 파도와 포인터 잔물결이 있는 아이소메트릭 복셀 풍경."
+    },
+    "helix-steps": {
+      "name": "헬릭스 스텝",
+      "summary": "나선을 따라 배열된 5단계 결제 진행 인디케이터."
+    },
+    "glass-keys-grid": {
+      "name": "글래스 키 그리드",
+      "summary": "독점 토글 선택이 있는 촉감 유리 목적지 키 6개."
+    },
+    "gravity-well-field": {
+      "name": "중력 우물 필드",
+      "summary": "궤도 포획, 타원 궤적, 대기 시 리사주 순찰이 있는 떠다니는 필드."
+    },
+    "metaball-ink-reveal": {
+      "name": "메타볼 잉크 리빌",
+      "summary": "솟아오르며 합쳐지는 잉크 방울 아래에서 교환되는 그라데이션 풍경 2개."
+    },
+    "pixel-dissolve-card": {
+      "name": "픽셀 디졸브 카드",
+      "summary": "둥근 점 커버가 시드 노이즈로 녹아내리고 왼쪽 가장자리에서 재조립된다."
+    },
+    "point-cloud-morph": {
+      "name": "포인트 클라우드 모프",
+      "summary": "둥근 점 은하가 NOVA, 별 윤곽, UIW로 모인다."
+    },
+    "generating-orb": {
+      "name": "생성 오브",
+      "summary": "천천히 도는 필라멘트와 차분한 크리스털 마감이 있는 상태형 빛 오브."
+    },
+    "agent-orbit-console": {
+      "name": "에이전트 오빗 콘솔",
+      "summary": "하나의 릴리스 코어 주변에 에이전트 상태 6개를 공간화하는 방사형 커맨드 콘솔."
+    },
+    "waveform-composer": {
+      "name": "파형 컴포저",
+      "summary": "시뮬레이션 음성 입력을 전사로 바꾸는 커맨드 컴포저."
+    },
+    "liquid-quota-gauge": {
+      "name": "리퀴드 쿼터 게이지",
+      "summary": "액체 수위, 경고 끓음, 리필 글로우가 있는 원형 잔여 쿼터 미터."
+    },
+    "editorial-data-chart": {
+      "name": "에디토리얼 데이터 차트",
+      "summary": "하나의 데이터셋을 막대와 선 사이에서 전환하는 컴팩트 에디토리얼 차트."
+    },
+    "flow-diagram-card": {
+      "name": "플로 다이어그램 카드",
+      "summary": "엄격한 복잡도 예산 아래 계층 아키텍처, 위상 흐름, 시퀀스 3가지 레이아웃이 있는 데이터 기반 노드-엣지 다이어그램 카드."
+    },
+    "radar-compare-chart": {
+      "name": "레이더 비교 차트",
+      "summary": "공유 축에서 최대 3개 명명 시리즈를 비교하는 컴팩트 극좌표 차트."
+    },
+    "quadrant-scatter-chart": {
+      "name": "사분면 산점도",
+      "summary": "구성 가능한 사분면 제목과 최대 2개 포커스 지점이 있는 노력-영향 의사결정 산점도."
+    },
+    "milestone-timeline": {
+      "name": "마일스톤 타임라인",
+      "summary": "날짜 있는 마일스톤의 읽기 전용 가로 또는 세로 타임라인."
+    },
+    "promo-announcement-bar": {
+      "name": "프로모션 공지 바",
+      "summary": "행동 유도 하나가 있는 단일 프로모션 메시지를 위한 얇고 닫을 수 있는 공지 바."
+    },
+    "promo-countdown-timer": {
+      "name": "프로모션 카운트다운 타이머",
+      "summary": "조절된 스크린리더 공지가 있는 프로모션 마감까지의 데이터 기반 카운트다운."
+    },
+    "discount-badge": {
+      "name": "할인 배지",
+      "summary": "제품·콘텐츠 카드를 위한 필, 모서리 리본, 스타버스트 3가지 형태의 순수 CSS 할인 배지."
+    },
+    "promo-modal": {
+      "name": "프로모션 모달",
+      "summary": "시간 지정 자동 표시, 포커스 복귀, 유리 배경이 있는 네이티브 dialog 요소 기반 프로모션 팝업."
+    },
+    "coupon-card": {
+      "name": "쿠폰 카드",
+      "summary": "천공 가장자리, 복사 가능한 코드, 공지되는 복사 결과가 있는 쿠폰 카드."
+    },
+    "sponsored-slot-card": {
+      "name": "스폰서 슬롯 카드",
+      "summary": "월 단위로 판매되는 고정 스폰서십 슬롯: 예약 창 안에서는 스폰서의 유료 크리에이티브가, 밖에서는 하우스 소재가 채운다."
+    },
+    "badge": {
+      "name": "배지",
+      "summary": "카드, 목록, 도구 헤더를 위한 작은 필 라벨 — 텍스트 전용, 상호작용 없음."
+    },
+    "empty-state": {
+      "name": "빈 상태",
+      "summary": "빈 상태, 오류, 알림 상태를 위한 하나의 컴포넌트 패밀리: 아이콘, 한 줄 설명, 단일 기본 액션."
+    },
+    "basic-button": {
+      "name": "기본 버튼",
+      "summary": "주요, 고스트, 위험을 두 크기로 제공하는 평범한 일꾼 버튼 패밀리."
+    },
+    "loading-spinner": {
+      "name": "로딩 스피너",
+      "summary": "전체 플릿을 위한 하나의 스피너 스타일: 세 크기의 0.9초 선형 링."
+    },
+    "glass-checkbox": {
+      "name": "글래스 체크박스",
+      "summary": "선택, 중간, 비활성 상태가 있는 프로스트 글래스 체크박스."
+    },
+    "number-stepper": {
+      "name": "숫자 스테퍼",
+      "summary": "클램핑, 길게 눌러 반복, 키보드 컨트롤이 있는 프로스트 글래스 숫자 스테퍼."
+    },
+    "glass-skeleton": {
+      "name": "글래스 스켈레톤",
+      "summary": "시머 스윕과 로드 상태 교체가 있는 프로스트 글래스 스켈레톤 화면."
+    },
+    "glass-select": {
+      "name": "글래스 셀렉트",
+      "summary": "리스트박스 패널과 완전한 키보드 지원이 있는 프로스트 글래스 단일 선택."
+    },
+    "glass-dropdown-menu": {
+      "name": "글래스 드롭다운 메뉴",
+      "summary": "키보드 내비게이션과 비활성 위험 액션이 있는 프로스트 글래스 드롭다운 메뉴."
+    },
+    "glass-tooltip": {
+      "name": "글래스 툴팁",
+      "summary": "네 가지 배치와 뷰포트 뒤집기가 있는 독립 프로스트 글래스 툴팁."
+    },
+    "glass-sheet": {
+      "name": "글래스 시트",
+      "summary": "드래그로 닫기와 넓을 때 중앙 카드 레이아웃이 있는 프로스트 글래스 바텀 시트."
+    },
+    "glass-progress": {
+      "name": "글래스 프로그레스",
+      "summary": "확정·비확정 모드가 있는 프로스트 글래스 진행 바."
+    },
+    "tool-call-row": {
+      "name": "도구 호출 행",
+      "summary": "에이전트 도구 호출마다 한 행, 상태·소요 시간·요청 시 매개변수 포함."
+    },
+    "trust-dial": {
+      "name": "신뢰 다이얼",
+      "summary": "범용 3단계 신뢰 컨트롤: 먼저 묻지 않고 얼마나 실행할 수 있는가."
+    },
+    "approval-gate": {
+      "name": "승인 게이트",
+      "summary": "에이전트 승인 게이트: 한 번에 활성 요청 하나, 나머지는 큐 레일에서 대기."
+    },
+    "streaming-text": {
+      "name": "스트리밍 텍스트",
+      "summary": "페이지를 절대 움직이지 않는 스트리밍 답변 컨테이너: 예약 높이, 분리된 사고 상태, 조절된 토큰."
+    },
+    "agent-branch-visualizer": {
+      "name": "에이전트 브랜치 시각화",
+      "summary": "활동 로그와 체크포인트를 위한 하나의 엔진: 스윔레인 속 병렬 에이전트 브랜치와 되돌릴 수 있는 git 스타일 체크포인트 노드."
+    },
+    "site-footer": {
+      "name": "사이트 푸터",
+      "summary": "브랜드/소개 열, 링크 열, 컨트롤 슬롯, 하단 권리 행이 있는 다열 사이트 푸터 블록."
+    },
+    "share-bar": {
+      "name": "공유 바",
+      "summary": "콘텐츠 페이지를 위한 공유 행 — 라벨, 네이티브 공유 버튼, 링크 복사 버튼, 공유 인텐트 링크."
+    },
+    "multiline-textarea": {
+      "name": "다중 줄 텍스트 영역",
+      "summary": "다중 줄 텍스트 입력 — 플로팅 글로우 입력(#28)의 플로팅 라벨 형제."
+    },
+    "ad-slot": {
+      "name": "광고 슬롯",
+      "summary": "고정 크기 CLS 안전 광고 슬롯 — TEMPLATE-STANDARD M7 템플릿 조각(갭 감사 C8)."
+    },
+    "section-header": {
+      "name": "섹션 헤더",
+      "summary": "섹션 제목 블록 — 제목, 선택적 부제, 선택적 후행 액션 링크."
+    },
+    "back-to-top": {
+      "name": "맨 위로",
+      "summary": "긴 페이지를 위한 유리 맨 위로 버튼(INTERACTIONS §1.2, 갭 감사 C11)."
+    },
+    "ai-thinking-capsule": {
+      "name": "AI 사고 캡슐",
+      "summary": "AI 답변 단계를 넘기는 추론 단계 캡슐: 사고 중, 검색 중, 작성 중, 완료."
+    },
+    "dynamic-island": {
+      "name": "다이내믹 아일랜드",
+      "summary": "컴팩트, 라이브 파형으로 듣는 중, 체크와 함께 완료의 세 상태 스프링 모프 상태 필."
+    },
+    "gauss-dock": {
+      "name": "가우스 독",
+      "summary": "포인터가 다가오면 가우스 종 곡선으로 아이콘이 확대되는 하단 독 — 거리로 구동되는 macOS Dock 스타일 물리."
+    },
+    "receipt-printer": {
+      "name": "영수증 프린터",
+      "summary": "한 줄씩 인쇄된 뒤 톱니 가장자리로 찢어져 중력으로 떨어지는 열 영수증."
+    },
+    "face-scan-unlock": {
+      "name": "얼굴 스캔 잠금 해제",
+      "summary": "안쪽으로 스프링처럼 수축하고 얼굴 위 스캔 선을 쓸고 체크를 튕겨 잠금을 푸는 뷰파인더."
+    },
+    "odometer-amount": {
+      "name": "주행거리계 금액",
+      "summary": "기계식 주행거리계 금액 표시: 각 숫자가 자기 바퀴에 타고 엇갈린 스프링 캐스케이드로 안착."
+    },
+    "ripple-pond-background": {
+      "name": "잔물결 연못 배경",
+      "summary": "불투명한 히어로 문구 뒤 확장 링과 떠다니는 물 노이즈가 있는 WebGL2 비 잔물결 연못 배경."
+    },
+    "frost-crystal-background": {
+      "name": "서리 크리스털 배경",
+      "summary": "겨울·유리 테마를 위한 보로노이 얼음 면, 고사리 서리, 반짝임이 있는 WebGL2 서리 크리스털 배경."
+    },
+    "fog-light-background": {
+      "name": "안개 빛 배경",
+      "summary": "분위기 히어로를 위한 떠다니는 fbm 안개 층과 부드러운 신광 글로우가 있는 WebGL2 안개·빛 배경."
+    },
+    "data-table": {
+      "name": "데이터 테이블",
+      "summary": "정렬, 필터링, 행 선택, 페이징이 있는 엔터프라이즈 데이터 테이블."
+    },
+    "file-upload": {
+      "name": "파일 업로드",
+      "summary": "검증과 파일별 진행률이 있는 드래그 앤 드롭 파일 업로드 큐."
+    },
+    "date-time-picker": {
+      "name": "날짜·시간 선택기",
+      "summary": "날짜·시간 선택기: 달력 그리드, 시간 슬롯, 확인과 지우기."
+    },
+    "pagination": {
+      "name": "페이지네이션",
+      "summary": "말줄임 범위, 페이지 크기 선택, 페이지 이동이 있는 페이지네이션 컨트롤."
+    },
+    "form-validation": {
+      "name": "폼 검증",
+      "summary": "폼 검증 패턴 세트: 블러 우선 인라인 오류, 라이브 용서, 제출 요약."
+    },
+    "tree-select": {
+      "name": "트리 셀렉트",
+      "summary": "필터와 키보드 지원이 있는 계층 단일 선택용 트리 셀렉트."
+    },
+    "autocomplete": {
+      "name": "자동완성",
+      "summary": "하이라이팅과 완전한 키보드 모델이 있는 자동완성 콤보박스."
+    },
+    "plan-review": {
+      "name": "계획 검토",
+      "summary": "단계 재정렬/제거/추가와 승인 후 실행 흐름이 있는 편집 가능한 에이전트 계획."
+    },
+    "decision-prompt": {
+      "name": "결정 프롬프트",
+      "summary": "사전 결정 프롬프트: 그룹화된 라디오 질문, 사용자 지정 답변, 요약."
+    },
+    "reasoning-trail": {
+      "name": "추론 트레일",
+      "summary": "계획, 메모, 출처, 편집 섹션이 있는 접이식 추론 트레일."
+    },
+    "trace-view": {
+      "name": "트레이스 뷰",
+      "summary": "스팬 타이밍, 토큰 수, 오류 필터링이 있는 실행 트레이스 폭포."
+    },
+    "run-cost": {
+      "name": "실행 비용",
+      "summary": "예산 상한, 상한에서 일시정지, 시뮬레이션 지출이 있는 실행 비용 미터."
+    },
+    "parallel-agents": {
+      "name": "병렬 에이전트",
+      "summary": "에이전트별 진행률, 일시정지/재개, 전체 상태가 있는 병렬 에이전트 레인."
+    },
+    "approval-queue": {
+      "name": "승인 큐",
+      "summary": "대기/실행 중/완료 필터와 승인/거부 액션이 있는 승인 큐."
+    },
+    "answer-action-bar": {
+      "name": "답변 액션 바",
+      "summary": "복사, 재생성 변형, 평가, 소리 내어 읽기가 있는 답변 액션 바."
+    },
+    "model-picker": {
+      "name": "모델 선택기",
+      "summary": "속도/품질/비용 평가와 사고 노력 컨트롤이 있는 모델 선택기."
+    },
+    "inline-text-diff": {
+      "name": "인라인 텍스트 디프",
+      "summary": "변경별 수락/거부와 라이브 결과 미리보기가 있는 인라인 텍스트 디프."
+    },
+    "terminal-stream": {
+      "name": "터미널 스트림",
+      "summary": "일시정지, 자동 스크롤 토글, 지우기, 복사가 있는 스트리밍 터미널 로그."
+    },
+    "citation-source": {
+      "name": "인용 출처",
+      "summary": "호버/포커스 출처 카드와 쌓인 출처 목록이 있는 번호 인용. 무료 티어."
+    },
+    "response-versions": {
+      "name": "답변 버전",
+      "summary": "복원과 버전별 메모가 있는 답변 버전 전환."
+    },
+    "feedback-sheet": {
+      "name": "피드백 시트",
+      "summary": "사유 칩, 선택적 댓글, 제출 상태가 있는 피드백 시트."
+    },
+    "web-search-trail": {
+      "name": "웹 검색 트레일",
+      "summary": "쿼리, 찾은 출처, 관련성, 사용 표시가 있는 웹 검색 트레일."
+    }
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "locale": "es",
+  "status": "machine-translated, pending native review",
+  "categories": {
+    "AI Agent Interface": "Interfaz de agente de IA",
+    "Backgrounds & Lighting": "Fondos e iluminación",
+    "Buttons & Toggles": "Botones e interruptores",
+    "Cards & Containers": "Tarjetas y contenedores",
+    "Charts & Diagrams": "Gráficos y diagramas",
+    "Enterprise Basics": "Fundamentos empresariales",
+    "Inputs & Feedback": "Entradas y retroalimentación",
+    "Liquid Glass": "Cristal líquido",
+    "Mobile Interactions": "Interacciones móviles",
+    "Navigation & Menus": "Navegación y menús",
+    "Promotions": "Promociones",
+    "Site Essentials": "Esenciales del sitio",
+    "Special Shapes": "Formas especiales",
+    "Text Animations": "Animaciones de texto",
+    "Theme Showcases": "Muestras de temas"
+  },
+  "components": {
+    "liquid-glass-card": {
+      "name": "Tarjeta de cristal líquido",
+      "summary": "Una superficie de cristal refractada con borde especular que sigue el puntero."
+    },
+    "liquid-segmented-pill": {
+      "name": "Píldora segmentada líquida",
+      "summary": "Cuatro pestañas accesibles con un indicador deslizante tipo resorte."
+    },
+    "liquid-floating-dock": {
+      "name": "Dock flotante líquido",
+      "summary": "Un lanzador de escritorio flotante con ampliación por proximidad y brillo de cristal suavemente desplazado."
+    },
+    "dynamic-island-morph": {
+      "name": "Isla dinámica transformable",
+      "summary": "Una isla de cristal que alterna entre hora tranquila, notificaciones, música y cuenta atrás."
+    },
+    "liquid-orbital-lens": {
+      "name": "Lente orbital líquida",
+      "summary": "Una lupa WebGL2 propia y arrastrable sobre una escena integrada detallada."
+    },
+    "liquid-glass-popover": {
+      "name": "Popover de cristal líquido",
+      "summary": "Un popover de cristal anclado y fijado, con entrada de gotita y gestión fiable del foco."
+    },
+    "liquid-floating-toolbar": {
+      "name": "Barra de herramientas flotante líquida",
+      "summary": "Un poco de claridad. Un poco de énfasis."
+    },
+    "liquid-glass-modal": {
+      "name": "Modal de cristal líquido",
+      "summary": "Un diálogo modal nativo con superficie translúcida y suavemente refractada."
+    },
+    "specular-border-button": {
+      "name": "Botón de borde especular",
+      "summary": "Un haz que recorre el borde, con alternativa estática en color de acento."
+    },
+    "spring-glass-toggle": {
+      "name": "Interruptor de cristal con resorte",
+      "summary": "Un interruptor de cristal con mando elástico y compresible."
+    },
+    "magnetic-cta-button": {
+      "name": "Botón CTA magnético",
+      "summary": "Una llamada a la acción que sigue suavemente punteros cercanos, con paralaje inverso de la etiqueta."
+    },
+    "morph-submit-button": {
+      "name": "Botón de envío transformable",
+      "summary": "Un control de envío que pasa por los estados enviando, éxito y error."
+    },
+    "precision-damped-dial": {
+      "name": "Dial de precisión amortiguado",
+      "summary": "Un control giratorio táctil con arrastre angular, muescas y semántica completa de teclado de deslizador."
+    },
+    "spotlight-hover-card": {
+      "name": "Tarjeta foco al pasar el cursor",
+      "summary": "Un foco que sigue el puntero e ilumina la superficie y el borde de la tarjeta."
+    },
+    "tilt-parallax-card": {
+      "name": "Tarjeta inclinada con paralaje",
+      "summary": "Una tarjeta 3D sobria con brillo opuesto y retorno suave."
+    },
+    "animated-bento-grid": {
+      "name": "Cuadrícula bento animada",
+      "summary": "Cinco celdas de contenido vinculadas en una cuadrícula bento asimétrica y adaptable."
+    },
+    "pricing-tier-cards": {
+      "name": "Tarjetas de niveles de precios",
+      "summary": "Tres niveles de precios con filas de precio estables, conmutador de facturación y borde recomendado fluido."
+    },
+    "draggable-card-stack": {
+      "name": "Pila de tarjetas arrastrable",
+      "summary": "Una baraja de cuatro tarjetas con rotación por puntero, liberación elástica y recorrido accesible en ciclo."
+    },
+    "expanding-flex-gallery": {
+      "name": "Galería flex expansible",
+      "summary": "Cinco lugares donde perderse."
+    },
+    "before-after-compare": {
+      "name": "Comparación antes/después",
+      "summary": "Un paisaje. Una luz distinta."
+    },
+    "elastic-sliding-tabs": {
+      "name": "Pestañas deslizantes elásticas",
+      "summary": "Cuatro pestañas accesibles con un indicador deslizante tipo resorte."
+    },
+    "scroll-morph-navbar": {
+      "name": "Barra de navegación que se transforma al desplazar",
+      "summary": "Una barra de navegación de artículo que se asienta como cápsula de cristal flotante al desplazar."
+    },
+    "command-palette-k": {
+      "name": "Paleta de comandos ⌘K",
+      "summary": "Un diálogo de comandos nativo y buscable, con navegación completa por teclado."
+    },
+    "morph-mega-menu": {
+      "name": "Megamenú transformable",
+      "summary": "Un panel de navegación compartido que transforma su fondo manteniendo sus enlaces estables y táctiles."
+    },
+    "collapsible-glass-sidebar": {
+      "name": "Barra lateral de cristal plegable",
+      "summary": "Un espacio de trabajo con sitio para pensar."
+    },
+    "radial-context-menu": {
+      "name": "Menú contextual radial",
+      "summary": "Un menú de acciones rápidas en abanico, con foco itinerante por teclado y controles seguros al tacto."
+    },
+    "glass-breadcrumb-trail": {
+      "name": "Migas de pan de cristal",
+      "summary": "Cada camino tiene su lugar."
+    },
+    "floating-glow-input": {
+      "name": "Campo luminoso flotante",
+      "summary": "Una etiqueta flotante y resplandor de foco, con demo de error accesible."
+    },
+    "spotlight-search-input": {
+      "name": "Búsqueda foco",
+      "summary": "Una búsqueda foco pensada para teclado, con sugerencias filtradas y selección táctil fiable."
+    },
+    "animated-otp-input": {
+      "name": "Entrada OTP animada",
+      "summary": "Seis casillas de dígitos accesibles con distribución al pegar y respuesta animada."
+    },
+    "stackable-toast-queue": {
+      "name": "Cola de toasts apilables",
+      "summary": "Una cola de notificaciones pausable, con pila compacta en profundidad y lista expandida."
+    },
+    "magnetic-vernier-scrubber": {
+      "name": "Deslizador vernier magnético",
+      "summary": "Encuentra el punto más fino."
+    },
+    "animated-tag-combobox": {
+      "name": "Combobox de etiquetas animado",
+      "summary": "Construye tu propia constelación."
+    },
+    "dropzone-upload-card": {
+      "name": "Tarjeta de zona de soltar",
+      "summary": "Una zona para soltar archivos accesible por teclado, con nombres reales de archivos locales y progreso simulado."
+    },
+    "pulse-dot-grid-bg": {
+      "name": "Fondo de cuadrícula de puntos pulsantes",
+      "summary": "Un campo de puntos pulsantes que se aclara alrededor del puntero."
+    },
+    "aurora-mesh-bg": {
+      "name": "Fondo aurora en malla",
+      "summary": "Tres manchas de aurora a la deriva enmarcan un primer plano legible."
+    },
+    "background-beams-hero": {
+      "name": "Hero de haces de fondo",
+      "summary": "Un hero legible enmarcado por haces de luz SVG viajeros o conos de esquina estáticos."
+    },
+    "magnetic-particle-field": {
+      "name": "Campo de partículas magnético",
+      "summary": "Un hero de partículas a pantalla completa con repulsión magnética, colores según el tema y renderizado sensible a la visibilidad."
+    },
+    "liquid-mesh-shader-bg": {
+      "name": "Fondo de malla líquida con shader",
+      "summary": "Un fondo WebGL2 de malla seda-fluido con colores derivados del tema y perturbación del puntero."
+    },
+    "scramble-decode-text": {
+      "name": "Texto de decodificación revuelto",
+      "summary": "Un titular se resuelve desde glifos aleatorios, un carácter cada vez."
+    },
+    "split-spring-headline": {
+      "name": "Titular dividido con resorte",
+      "summary": "Un titular bilingüe seguro para palabras, con letras elásticas escalonadas."
+    },
+    "rotating-word-flipper": {
+      "name": "Volteador de palabras rotativo",
+      "summary": "Un lenguaje que se mueve contigo."
+    },
+    "scroll-reveal-paragraph": {
+      "name": "Párrafo revelado al desplazar",
+      "summary": "Un escenario de lectura desplazable que enciende palabras progresivamente al cruzar una línea de lectura."
+    },
+    "animated-number-counter": {
+      "name": "Contador de números animado",
+      "summary": "Tres estadísticas formateadas que cuentan al hacerse visibles y se repiten."
+    },
+    "theme-family-switcher": {
+      "name": "Selector de familias de temas",
+      "summary": "Siete familias de paletas, una interfaz usable, con revelado circular del tema."
+    },
+    "themed-hero-showcase": {
+      "name": "Muestra hero con tema",
+      "summary": "Un hero SaaS con barra de navegación de cristal asentada, titular elástico, acción principal magnética y haces con colores de tokens."
+    },
+    "themed-dashboard-panel": {
+      "name": "Panel de control con tema",
+      "summary": "Una sección completa de analítica que combina contadores de entrada formateados, cuadrícula bento foco, minigráfico y salud de servicios etiquetada."
+    },
+    "themed-glass-auth-card": {
+      "name": "Tarjeta de autenticación de cristal con tema",
+      "summary": "Una sección de inicio de sesión/registro de demo con tarjeta de cristal iluminada en el borde, etiquetas flotantes, visibilidad de contraseña y envío transformable simulado."
+    },
+    "orbit-ring-deck": {
+      "name": "Carrusel de anillo orbital",
+      "summary": "Ocho tarjetas de cristal en un carrusel cilíndrico arrastrable."
+    },
+    "voxel-wave-field": {
+      "name": "Campo de onda vóxel",
+      "summary": "Un paisaje vóxel isométrico con onda en la esquina y ondulación del puntero."
+    },
+    "helix-steps": {
+      "name": "Pasos en hélice",
+      "summary": "Un indicador de progreso de pago de cinco pasos dispuesto a lo largo de una hélice."
+    },
+    "glass-keys-grid": {
+      "name": "Cuadrícula de teclas de cristal",
+      "summary": "Seis teclas de destino de cristal táctil con selección alterna exclusiva."
+    },
+    "gravity-well-field": {
+      "name": "Campo de pozo gravitatorio",
+      "summary": "Un campo a la deriva con captura orbital, estelas elípticas y patrulla de Lissajous en reposo."
+    },
+    "metaball-ink-reveal": {
+      "name": "Revelado de tinta metabola",
+      "summary": "Dos paisajes en degradado intercambiados bajo gotitas de tinta que suben y se fusionan."
+    },
+    "pixel-dissolve-card": {
+      "name": "Tarjeta de disolución por píxeles",
+      "summary": "Una cubierta de puntos redondos se disuelve con ruido con semilla y se reensambla desde el borde izquierdo."
+    },
+    "point-cloud-morph": {
+      "name": "Transformación de nube de puntos",
+      "summary": "Una galaxia de puntos redondos se reúne en NOVA, un contorno de estrella y UIW."
+    },
+    "generating-orb": {
+      "name": "Orbe generador",
+      "summary": "Un orbe de luz con estados, filamentos que giran lentamente y acabado cristal sereno."
+    },
+    "agent-orbit-console": {
+      "name": "Consola orbital de agentes",
+      "summary": "Una consola de comandos radial que espacializa seis estados de agentes alrededor de un núcleo de versión."
+    },
+    "waveform-composer": {
+      "name": "Compositor de forma de onda",
+      "summary": "Un compositor de comandos que convierte entrada de voz simulada en transcripción."
+    },
+    "liquid-quota-gauge": {
+      "name": "Medidor líquido de cuota",
+      "summary": "Un medidor circular de cuota restante con nivel líquido, ebullición de aviso y resplandor de recarga."
+    },
+    "editorial-data-chart": {
+      "name": "Gráfico de datos editorial",
+      "summary": "Un gráfico editorial compacto que alterna un mismo conjunto de datos entre barras y líneas."
+    },
+    "flow-diagram-card": {
+      "name": "Tarjeta de diagrama de flujo",
+      "summary": "Una tarjeta de diagrama de nodos y aristas guiada por datos, con tres diseños —arquitectura en capas, flujo topológico y secuencia— bajo un presupuesto estricto de complejidad."
+    },
+    "radar-compare-chart": {
+      "name": "Gráfico radar comparativo",
+      "summary": "Un gráfico de comparación polar compacto para hasta tres series nombradas en ejes compartidos."
+    },
+    "quadrant-scatter-chart": {
+      "name": "Dispersión por cuadrantes",
+      "summary": "Una dispersión de decisión esfuerzo-impacto con títulos de cuadrante configurables y como máximo dos puntos de foco."
+    },
+    "milestone-timeline": {
+      "name": "Línea de tiempo de hitos",
+      "summary": "Una línea de tiempo horizontal o vertical de solo lectura de hitos fechados."
+    },
+    "promo-announcement-bar": {
+      "name": "Barra de anuncio promocional",
+      "summary": "Una barra de anuncio fina y descartable para un solo mensaje promocional con una llamada a la acción."
+    },
+    "promo-countdown-timer": {
+      "name": "Cuenta atrás promocional",
+      "summary": "Una cuenta atrás guiada por datos hasta un plazo promocional, con anuncios limitados para lectores de pantalla."
+    },
+    "discount-badge": {
+      "name": "Insignia de descuento",
+      "summary": "Una insignia de descuento en CSS puro en tres formas —píldora, cinta de esquina y estrella— para tarjetas de producto y contenido."
+    },
+    "promo-modal": {
+      "name": "Modal promocional",
+      "summary": "Una ventana promocional sobre el elemento diálogo nativo, con autoapertura temporizada, retorno del foco y fondo de cristal."
+    },
+    "coupon-card": {
+      "name": "Tarjeta cupón",
+      "summary": "Una tarjeta cupón con borde perforado, código copiable y resultado de copia anunciado."
+    },
+    "sponsored-slot-card": {
+      "name": "Tarjeta de espacio patrocinado",
+      "summary": "Un espacio de patrocinio fijo vendido por mes: la creatividad pagada del patrocinador corre en su ventana reservada y material propio lo llena fuera de ella."
+    },
+    "badge": {
+      "name": "Insignia",
+      "summary": "Una pequeña etiqueta píldora para tarjetas, listas y cabeceras de herramientas: solo texto, sin interacción."
+    },
+    "empty-state": {
+      "name": "Estado vacío",
+      "summary": "Una familia de componentes para estados vacío, error y aviso: un icono, una línea de explicación y una sola acción principal."
+    },
+    "basic-button": {
+      "name": "Botón básico",
+      "summary": "La familia de botones todoterreno: primario, fantasma y peligro en dos tamaños."
+    },
+    "loading-spinner": {
+      "name": "Indicador de carga",
+      "summary": "Un solo estilo de spinner para toda la flota: un anillo lineal de 0,9 s en tres tamaños."
+    },
+    "glass-checkbox": {
+      "name": "Casilla de cristal",
+      "summary": "Una casilla de cristal esmerilado con estados marcada, indeterminada y deshabilitada."
+    },
+    "number-stepper": {
+      "name": "Selector numérico",
+      "summary": "Un selector numérico de cristal esmerilado con limitación, repetición al mantener y control por teclado."
+    },
+    "glass-skeleton": {
+      "name": "Esqueleto de cristal",
+      "summary": "Una pantalla esqueleto de cristal esmerilado con barrido brillante e intercambio a estado cargado."
+    },
+    "glass-select": {
+      "name": "Select de cristal",
+      "summary": "Un select único de cristal esmerilado con panel listbox y soporte completo de teclado."
+    },
+    "glass-dropdown-menu": {
+      "name": "Menú desplegable de cristal",
+      "summary": "Un menú desplegable de cristal esmerilado con navegación por teclado y acción de peligro deshabilitada."
+    },
+    "glass-tooltip": {
+      "name": "Tooltip de cristal",
+      "summary": "Un tooltip independiente de cristal esmerilado con cuatro ubicaciones y volteo en la ventana."
+    },
+    "glass-sheet": {
+      "name": "Hoja de cristal",
+      "summary": "Una hoja inferior de cristal esmerilado con arrastre para descartar y diseño de tarjeta centrada en ancho."
+    },
+    "glass-progress": {
+      "name": "Progreso de cristal",
+      "summary": "Una barra de progreso de cristal esmerilado con modos determinado e indeterminado."
+    },
+    "tool-call-row": {
+      "name": "Fila de llamada a herramienta",
+      "summary": "Una fila por llamada a herramienta del agente, con estado, duración y parámetros bajo demanda."
+    },
+    "trust-dial": {
+      "name": "Dial de confianza",
+      "summary": "Un control genérico de confianza de tres niveles: cuánto puede correr sin preguntar primero."
+    },
+    "approval-gate": {
+      "name": "Puerta de aprobación",
+      "summary": "Una puerta de aprobación del agente: una solicitud activa cada vez, el resto esperando en una cola."
+    },
+    "streaming-text": {
+      "name": "Texto en streaming",
+      "summary": "Un contenedor de respuesta en streaming que nunca mueve la página: altura reservada, estado de pensamiento separado, tokens limitados."
+    },
+    "agent-branch-visualizer": {
+      "name": "Visualizador de ramas del agente",
+      "summary": "Un motor para registros de actividad y puntos de control: ramas de agentes paralelas como carriles, con nodos de control estilo git a los que volver."
+    },
+    "site-footer": {
+      "name": "Pie del sitio",
+      "summary": "Un bloque de pie multicolumna: columna de marca/acerca de, columnas de enlaces, espacio de controles y fila de derechos inferior."
+    },
+    "share-bar": {
+      "name": "Barra de compartir",
+      "summary": "Una fila de compartir para páginas de contenido: etiqueta, botón de compartir nativo, botón de copiar enlace y enlaces de intención de compartir."
+    },
+    "multiline-textarea": {
+      "name": "Área de texto multilínea",
+      "summary": "Una entrada de texto multilínea: la hermana de etiqueta flotante del campo luminoso flotante (n.º 28)."
+    },
+    "ad-slot": {
+      "name": "Espacio publicitario",
+      "summary": "Un espacio publicitario de tamaño fijo y seguro para CLS: la pieza de plantilla M7 de TEMPLATE-STANDARD (auditoría de brechas C8)."
+    },
+    "section-header": {
+      "name": "Encabezado de sección",
+      "summary": "Un bloque de título de sección: título, sublínea opcional y enlace de acción final opcional."
+    },
+    "back-to-top": {
+      "name": "Volver arriba",
+      "summary": "Un botón de cristal para volver arriba en páginas largas (INTERACTIONS §1.2, auditoría de brechas C11)."
+    },
+    "ai-thinking-capsule": {
+      "name": "Cápsula de pensamiento IA",
+      "summary": "Una cápsula de etapas de razonamiento que recorre las etapas de una respuesta IA: pensando, buscando, redactando, listo."
+    },
+    "dynamic-island": {
+      "name": "Isla dinámica",
+      "summary": "Una píldora de estado transformable con resorte en tres estados: compacto, escuchando con forma de onda en vivo y listo con marca."
+    },
+    "gauss-dock": {
+      "name": "Dock gaussiano",
+      "summary": "Un dock inferior cuyos iconos se amplían en una curva de campana gaussiana al acercarse el puntero: física estilo Dock de macOS, guiada por distancia."
+    },
+    "receipt-printer": {
+      "name": "Impresora de recibos",
+      "summary": "Un recibo térmico que se imprime línea a línea, luego se rasga por un borde dentado y cae con la gravedad."
+    },
+    "face-scan-unlock": {
+      "name": "Desbloqueo por escaneo facial",
+      "summary": "Un visor que se contrae con resorte, barre una línea de escaneo sobre el rostro y luego hace rebotar una marca para desbloquear."
+    },
+    "odometer-amount": {
+      "name": "Importe odómetro",
+      "summary": "Una pantalla de importe tipo odómetro mecánico: cada dígito en su rueda, asentándose en cascada elástica escalonada."
+    },
+    "ripple-pond-background": {
+      "name": "Fondo estanque de ondulaciones",
+      "summary": "Un fondo WebGL2 de estanque con ondulaciones de lluvia: anillos expansivos y ruido de agua a la deriva tras texto hero opaco."
+    },
+    "frost-crystal-background": {
+      "name": "Fondo cristal de escarcha",
+      "summary": "Un fondo WebGL2 de cristal de escarcha: facetas de hielo voronoi, escarcha de helecho y destellos para temas de invierno y cristal."
+    },
+    "fog-light-background": {
+      "name": "Fondo niebla y luz",
+      "summary": "Un fondo WebGL2 de niebla y luz: capas de niebla fbm a la deriva con suave resplandor de rayo divino para heroes atmosféricos."
+    },
+    "data-table": {
+      "name": "Tabla de datos",
+      "summary": "Una tabla de datos empresarial con ordenación, filtrado, selección de filas y paginación."
+    },
+    "file-upload": {
+      "name": "Subida de archivos",
+      "summary": "Una cola de subida por arrastrar y soltar con validación y progreso por archivo."
+    },
+    "date-time-picker": {
+      "name": "Selector de fecha y hora",
+      "summary": "Un selector de fecha y hora: cuadrícula de calendario, franjas horarias, confirmar y borrar."
+    },
+    "pagination": {
+      "name": "Paginación",
+      "summary": "Un control de paginación con rangos con puntos suspensivos, selector de tamaño de página y salto a página."
+    },
+    "form-validation": {
+      "name": "Validación de formulario",
+      "summary": "Un conjunto de patrones de validación: errores en línea primero al perder foco, indulgencia en vivo, resumen al enviar."
+    },
+    "tree-select": {
+      "name": "Select en árbol",
+      "summary": "Un select en árbol para elección única jerárquica con filtro y soporte de teclado."
+    },
+    "autocomplete": {
+      "name": "Autocompletado",
+      "summary": "Un combobox de autocompletado con resaltado y modelo completo de teclado."
+    },
+    "plan-review": {
+      "name": "Revisión de plan",
+      "summary": "Un plan de agente editable con pasos reordenables/eliminables/añadibles y flujo aprobar-para-ejecutar."
+    },
+    "decision-prompt": {
+      "name": "Pregunta de decisión",
+      "summary": "Una pregunta de decisión previa: preguntas radio agrupadas, respuestas personalizadas y resumen."
+    },
+    "reasoning-trail": {
+      "name": "Rastro de razonamiento",
+      "summary": "Un rastro de razonamiento plegable con plan, notas, fuentes y secciones de edición."
+    },
+    "trace-view": {
+      "name": "Vista de traza",
+      "summary": "Una cascada de traza de ejecución con tiempos de spans, conteos de tokens y filtrado de errores."
+    },
+    "run-cost": {
+      "name": "Coste de ejecución",
+      "summary": "Un medidor de coste de ejecución con tope de presupuesto, pausa al llegar y gasto simulado."
+    },
+    "parallel-agents": {
+      "name": "Agentes paralelos",
+      "summary": "Carriles de agentes paralelos con progreso por agente, pausa/reanudación y estado general."
+    },
+    "approval-queue": {
+      "name": "Cola de aprobación",
+      "summary": "Una cola de aprobación con filtros pendiente/en curso/hecho y acciones aprobar/rechazar."
+    },
+    "answer-action-bar": {
+      "name": "Barra de acciones de respuesta",
+      "summary": "Una barra de acciones de respuesta con copiar, variantes regeneradas, valoración y lectura en voz alta."
+    },
+    "model-picker": {
+      "name": "Selector de modelo",
+      "summary": "Un selector de modelo con valoraciones de velocidad/calidad/coste y control de esfuerzo de pensamiento."
+    },
+    "inline-text-diff": {
+      "name": "Diff de texto en línea",
+      "summary": "Diff de texto en línea con aceptar/rechazar por cambio y vista previa del resultado en vivo."
+    },
+    "terminal-stream": {
+      "name": "Flujo de terminal",
+      "summary": "Un registro de terminal en streaming con pausa, alternancia de autodesplazamiento, borrar y copiar."
+    },
+    "citation-source": {
+      "name": "Fuente de cita",
+      "summary": "Citas numeradas con tarjetas de fuente al pasar/enfocar y lista de fuentes apilada. Nivel gratuito."
+    },
+    "response-versions": {
+      "name": "Versiones de respuesta",
+      "summary": "Cambio de versiones de respuesta con restauración y notas por versión."
+    },
+    "feedback-sheet": {
+      "name": "Hoja de comentarios",
+      "summary": "Una hoja de comentarios con chips de motivo, comentario opcional y estado enviado."
+    },
+    "web-search-trail": {
+      "name": "Rastro de búsqueda web",
+      "summary": "Un rastro de búsqueda web con consultas, fuentes encontradas, relevancia y marcas de uso."
+    }
+  }
+}

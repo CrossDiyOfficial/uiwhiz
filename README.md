@@ -73,6 +73,23 @@ sites, where they're tested with real traffic before landing here:
   site (8 languages, 240+ tools) using the same component set, theme
   families, and holiday packs.
 
+## Languages (i18n)
+
+Component names, summaries and category labels ship in **8 languages**
+in [`i18n/`](i18n/): English (`en`, source), 中文 (`zh`), Deutsch (`de`),
+Português (`pt`), Français (`fr`), Español (`es`), 한국어 (`ko`) and
+日本語 (`ja`). Each file covers all 125 components and 15 categories:
+
+```json
+{ "locale": "ja", "status": "...",
+  "categories": { "Liquid Glass": "…" },
+  "components": { "liquid-glass-card": { "name": "…", "summary": "…" } } }
+```
+
+English is the source of truth. The other seven locales are
+machine-translated and marked `pending native review` in each file —
+corrections via pull request are welcome.
+
 ## Quick start
 
 Open any component directly in a browser:

@@ -1,0 +1,523 @@
+{
+  "locale": "zh",
+  "status": "machine-translated, pending native review",
+  "categories": {
+    "Liquid Glass": "液态玻璃",
+    "Buttons & Toggles": "按钮与开关",
+    "Cards & Containers": "卡片与容器",
+    "Navigation & Menus": "导航与菜单",
+    "Inputs & Feedback": "输入与反馈",
+    "Backgrounds & Lighting": "背景与光效",
+    "Text Animations": "文字动画",
+    "Theme Showcases": "主题展示",
+    "Special Shapes": "特殊形态",
+    "Charts & Diagrams": "图表与示意",
+    "Promotions": "促销推广",
+    "Site Essentials": "站点基础件",
+    "AI Agent Interface": "AI 智能体界面",
+    "Mobile Interactions": "移动端交互",
+    "Enterprise Basics": "企业基础件"
+  },
+  "components": {
+    "liquid-glass-card": {
+      "name": "液态玻璃卡",
+      "summary": "带指针跟随镜面高光边缘的折射玻璃表面。"
+    },
+    "liquid-segmented-pill": {
+      "name": "液态分段胶囊",
+      "summary": "四个无障碍标签页，带弹性滑动指示器。"
+    },
+    "liquid-floating-dock": {
+      "name": "液态悬浮 Dock",
+      "summary": "悬浮桌面启动器，图标近距放大，玻璃光泽轻微扭曲。"
+    },
+    "dynamic-island-morph": {
+      "name": "灵动岛变形",
+      "summary": "在静默时间、通知、音乐与倒计时之间切换的玻璃岛。"
+    },
+    "liquid-orbital-lens": {
+      "name": "液态轨道透镜",
+      "summary": "可拖动的自研 WebGL2 放大镜，置于细节丰富的内置场景之上。"
+    },
+    "liquid-glass-popover": {
+      "name": "液态玻璃弹出层",
+      "summary": "固定锚定的玻璃弹出层，带液滴入场与可靠的焦点管理。"
+    },
+    "liquid-floating-toolbar": {
+      "name": "液态悬浮工具条",
+      "summary": "一点清晰，一点强调。"
+    },
+    "liquid-glass-modal": {
+      "name": "液态玻璃模态框",
+      "summary": "原生模态对话框，表面半透明且带柔和折射。"
+    },
+    "specular-border-button": {
+      "name": "镜面边框按钮",
+      "summary": "沿边框游走的光束，带静态强调色兜底。"
+    },
+    "spring-glass-toggle": {
+      "name": "弹簧玻璃开关",
+      "summary": "玻璃开关，旋钮带弹性且可挤压形变。"
+    },
+    "magnetic-cta-button": {
+      "name": "磁吸 CTA 按钮",
+      "summary": "行动号召按钮轻随附近指针，标签反向视差。"
+    },
+    "morph-submit-button": {
+      "name": "变形提交按钮",
+      "summary": "在发送中、成功与错误状态间切换的提交控件。"
+    },
+    "precision-damped-dial": {
+      "name": "精密阻尼旋钮",
+      "summary": "触感旋转控件，支持角度拖拽、刻度停顿与完整的滑杆键盘语义。"
+    },
+    "spotlight-hover-card": {
+      "name": "聚光悬停卡",
+      "summary": "跟随指针的聚光照亮卡片表面与边框。"
+    },
+    "tilt-parallax-card": {
+      "name": "倾斜视差卡",
+      "summary": "克制的 3D 卡片，带反向反光与平滑回位。"
+    },
+    "animated-bento-grid": {
+      "name": "动画 Bento 网格",
+      "summary": "非对称响应式 Bento 网格中的五个联动内容格。"
+    },
+    "pricing-tier-cards": {
+      "name": "定价档位卡组",
+      "summary": "三个定价档位，价格行稳定，带计费周期开关与流光推荐边框。"
+    },
+    "draggable-card-stack": {
+      "name": "可拖拽卡片叠组",
+      "summary": "四张卡的牌组，指针驱动旋转、弹簧释放，并提供无障碍轮换路径。"
+    },
+    "expanding-flex-gallery": {
+      "name": "伸缩 Flex 画廊",
+      "summary": "五个让你沉浸其中的地方。"
+    },
+    "before-after-compare": {
+      "name": "前后对比",
+      "summary": "一片风景，另一种光线。"
+    },
+    "elastic-sliding-tabs": {
+      "name": "弹性滑动标签页",
+      "summary": "四个无障碍标签页，带弹性滑动指示器。"
+    },
+    "scroll-morph-navbar": {
+      "name": "滚动变形导航栏",
+      "summary": "文章导航栏在滚动时收束为悬浮玻璃胶囊。"
+    },
+    "command-palette-k": {
+      "name": "⌘K 命令面板",
+      "summary": "可搜索的原生命令对话框，支持完整键盘导航。"
+    },
+    "morph-mega-menu": {
+      "name": "变形超级菜单",
+      "summary": "共享导航面板，背景变形而链接保持稳定可点。"
+    },
+    "collapsible-glass-sidebar": {
+      "name": "可折叠玻璃侧边栏",
+      "summary": "一个留有思考空间的工作区。"
+    },
+    "radial-context-menu": {
+      "name": "径向上下文菜单",
+      "summary": "扇形快捷操作菜单，支持键盘游走焦点与触控安全控件。"
+    },
+    "glass-breadcrumb-trail": {
+      "name": "玻璃面包屑轨迹",
+      "summary": "每条路径都有其位置。"
+    },
+    "floating-glow-input": {
+      "name": "浮动光晕输入框",
+      "summary": "浮动标签与聚焦光晕，带无障碍错误演示。"
+    },
+    "spotlight-search-input": {
+      "name": "聚光搜索输入框",
+      "summary": "键盘优先的聚光搜索，带过滤建议与可靠的触控选择。"
+    },
+    "animated-otp-input": {
+      "name": "动画 OTP 输入框",
+      "summary": "六个无障碍数字格，支持粘贴分发与动画反馈。"
+    },
+    "stackable-toast-queue": {
+      "name": "可堆叠 Toast 队列",
+      "summary": "可暂停的通知队列，紧凑景深堆叠与展开列表两种形态。"
+    },
+    "magnetic-vernier-scrubber": {
+      "name": "磁吸游标精调器",
+      "summary": "找到更精细的那一点。"
+    },
+    "animated-tag-combobox": {
+      "name": "动画标签组合框",
+      "summary": "构建你自己的星座。"
+    },
+    "dropzone-upload-card": {
+      "name": "拖放上传卡",
+      "summary": "键盘可达的文件拖放区，显示真实本地文件名与模拟进度。"
+    },
+    "pulse-dot-grid-bg": {
+      "name": "脉冲点阵背景",
+      "summary": "脉动的点阵在指针周围变亮。"
+    },
+    "aurora-mesh-bg": {
+      "name": "极光网格背景",
+      "summary": "三团柔和漂移的极光色块衬托可读前景。"
+    },
+    "background-beams-hero": {
+      "name": "光束背景 Hero",
+      "summary": "可读的 Hero 区，由游走的 SVG 光束或静态角落光锥衬托。"
+    },
+    "magnetic-particle-field": {
+      "name": "磁力粒子场",
+      "summary": "全幅粒子 Hero，带磁性排斥、主题感知配色与可见性感知渲染。"
+    },
+    "liquid-mesh-shader-bg": {
+      "name": "液态网格着色器背景",
+      "summary": "WebGL2 丝绸流体网格背景，配色源自主题并受指针扰动。"
+    },
+    "scramble-decode-text": {
+      "name": "乱码解码文字",
+      "summary": "标题从随机字形中逐字显形。"
+    },
+    "split-spring-headline": {
+      "name": "拆分弹簧大标题",
+      "summary": "词组安全的双语大标题，字母交错弹簧升起。"
+    },
+    "rotating-word-flipper": {
+      "name": "轮播翻转词",
+      "summary": "与你同行的语言。"
+    },
+    "scroll-reveal-paragraph": {
+      "name": "滚动显现段落",
+      "summary": "可滚动的阅读舞台，词语在越过阅读线时逐个点亮。"
+    },
+    "animated-number-counter": {
+      "name": "动画数字计数器",
+      "summary": "三个格式化统计数字，在可见时计数并可重播。"
+    },
+    "theme-family-switcher": {
+      "name": "主题家族切换器",
+      "summary": "七个配色家族、一个可用界面，带圆形主题显现过渡。"
+    },
+    "themed-hero-showcase": {
+      "name": "主题化 Hero 展示",
+      "summary": "SaaS Hero，带落定的玻璃导航栏、弹簧大标题、磁吸主操作与令牌配色光束。"
+    },
+    "themed-dashboard-panel": {
+      "name": "主题化仪表盘面板",
+      "summary": "完整的分析区块，结合格式化入场计数器、聚光 Bento 网格、迷你折线图与带标签的服务健康状态。"
+    },
+    "themed-glass-auth-card": {
+      "name": "主题化玻璃登录卡",
+      "summary": "仅供演示的登录/注册区块，带边缘点亮的玻璃卡、浮动标签、密码显隐与模拟的变形提交流程。"
+    },
+    "orbit-ring-deck": {
+      "name": "轨道环卡组",
+      "summary": "八张玻璃卡置于可拖动的圆柱形轮播上。"
+    },
+    "voxel-wave-field": {
+      "name": "体素波浪场",
+      "summary": "等距体素地貌，带角落波浪与指针涟漪。"
+    },
+    "helix-steps": {
+      "name": "螺旋步骤",
+      "summary": "沿螺旋排列的五步结账进度指示器。"
+    },
+    "glass-keys-grid": {
+      "name": "玻璃按键网格",
+      "summary": "六个触感玻璃目的地按键，互斥切换选择。"
+    },
+    "gravity-well-field": {
+      "name": "引力井场",
+      "summary": "漂移的场，带轨道捕获、椭圆轨迹与空闲时的利萨如巡游。"
+    },
+    "metaball-ink-reveal": {
+      "name": "融球墨迹显现",
+      "summary": "两幅渐变风景在升起融合的墨滴之下交换。"
+    },
+    "pixel-dissolve-card": {
+      "name": "像素溶解卡",
+      "summary": "圆点覆盖层经种子噪声溶解，并从左边缘重新组装。"
+    },
+    "point-cloud-morph": {
+      "name": "点云变形",
+      "summary": "一片圆点星系汇聚成 NOVA、星形轮廓与 UIW。"
+    },
+    "generating-orb": {
+      "name": "生成光球",
+      "summary": "有状态的光球，细丝缓缓转动，最终定格为水晶质感。"
+    },
+    "agent-orbit-console": {
+      "name": "智能体轨道控制台",
+      "summary": "径向命令控制台，将六个智能体状态空间化地环绕一个发布核心。"
+    },
+    "waveform-composer": {
+      "name": "波形输入器",
+      "summary": "将模拟语音输入转为文字稿的命令输入器。"
+    },
+    "liquid-quota-gauge": {
+      "name": "液态配额仪表",
+      "summary": "圆形剩余配额计量表，带液位、警告沸腾与补充光晕。"
+    },
+    "editorial-data-chart": {
+      "name": "编辑风数据图表",
+      "summary": "紧凑的编辑风图表，可将同一数据集在柱状与折线间切换。"
+    },
+    "flow-diagram-card": {
+      "name": "流程图卡",
+      "summary": "数据驱动的节点-边图卡，带三种布局——分层架构、拓扑流与时序——并受严格复杂度预算约束。"
+    },
+    "radar-compare-chart": {
+      "name": "雷达对比图",
+      "summary": "紧凑的极坐标对比图，最多三条具名序列共享坐标轴。"
+    },
+    "quadrant-scatter-chart": {
+      "name": "象限散点图",
+      "summary": "投入–影响决策散点图，象限标题可配，焦点至多两个。"
+    },
+    "milestone-timeline": {
+      "name": "里程碑时间线",
+      "summary": "只读的横向或纵向带日期里程碑时间线。"
+    },
+    "promo-announcement-bar": {
+      "name": "促销公告栏",
+      "summary": "纤细可关闭的公告栏，承载一条促销信息与一个行动号召。"
+    },
+    "promo-countdown-timer": {
+      "name": "促销倒计时器",
+      "summary": "数据驱动的促销截止倒计时，读屏播报经节流。"
+    },
+    "discount-badge": {
+      "name": "折扣徽章",
+      "summary": "纯 CSS 折扣徽章，三种形态——胶囊、角落缎带与星芒——用于产品与内容卡。"
+    },
+    "promo-modal": {
+      "name": "促销模态框",
+      "summary": "基于原生 dialog 元素的促销弹窗，带定时自动展示、焦点返回与玻璃背景。"
+    },
+    "coupon-card": {
+      "name": "优惠券卡",
+      "summary": "带齿孔边缘的优惠券卡，代码可复制且复制结果有播报。"
+    },
+    "sponsored-slot-card": {
+      "name": "赞助位卡",
+      "summary": "按月售出的固定赞助位：预订窗口内展示赞助商付费素材，窗口外由自有素材填充。"
+    },
+    "badge": {
+      "name": "徽章",
+      "summary": "用于卡片、列表与工具头的小胶囊标签——纯文本，无交互。"
+    },
+    "empty-state": {
+      "name": "空状态",
+      "summary": "一套涵盖空、错误与通知状态的组件家族：图标、一行说明与单个主操作。"
+    },
+    "basic-button": {
+      "name": "基础按钮",
+      "summary": "朴实的主力按钮家族——主、幽灵与危险三种，两个尺寸。"
+    },
+    "loading-spinner": {
+      "name": "加载转圈",
+      "summary": "全舰队统一的转圈样式：0.9s 线性圆环，三个尺寸。"
+    },
+    "glass-checkbox": {
+      "name": "玻璃复选框",
+      "summary": "磨砂玻璃复选框，带选中、不确定与禁用状态。"
+    },
+    "number-stepper": {
+      "name": "玻璃数字步进器",
+      "summary": "磨砂玻璃数字步进器，带钳位、长按重复与键盘控制。"
+    },
+    "glass-skeleton": {
+      "name": "玻璃骨架屏",
+      "summary": "磨砂玻璃骨架屏，带微光扫过与加载完成态切换。"
+    },
+    "glass-select": {
+      "name": "玻璃选择框",
+      "summary": "磨砂玻璃单选框，带列表框面板与完整键盘支持。"
+    },
+    "glass-dropdown-menu": {
+      "name": "玻璃下拉菜单",
+      "summary": "磨砂玻璃下拉菜单，支持键盘导航，含禁用的危险操作。"
+    },
+    "glass-tooltip": {
+      "name": "玻璃工具提示",
+      "summary": "独立的磨砂玻璃工具提示，四种方位与视口翻转。"
+    },
+    "glass-sheet": {
+      "name": "玻璃底部面板",
+      "summary": "磨砂玻璃底部面板，可拖拽关闭，宽屏时为居中卡片布局。"
+    },
+    "glass-progress": {
+      "name": "玻璃进度条",
+      "summary": "磨砂玻璃进度条，带确定与不确定两种模式。"
+    },
+    "tool-call-row": {
+      "name": "工具调用行",
+      "summary": "每次智能体工具调用一行，状态、时长与参数按需展示。"
+    },
+    "trust-dial": {
+      "name": "信任旋钮",
+      "summary": "通用三档信任控件：多少事可以不先询问就运行。"
+    },
+    "approval-gate": {
+      "name": "审批闸门",
+      "summary": "智能体审批闸门：一次一个活跃请求，其余在队列栏等待。"
+    },
+    "streaming-text": {
+      "name": "流式文本",
+      "summary": "永不移动页面的流式回答容器：预留高度、独立思考状态、令牌节流。"
+    },
+    "agent-branch-visualizer": {
+      "name": "智能体分支可视化",
+      "summary": "一套引擎处理活动日志与检查点：并行智能体分支作泳道，Git 式检查点节点可回滚。"
+    },
+    "site-footer": {
+      "name": "站点页脚",
+      "summary": "多栏站点页脚区块——品牌/关于栏、链接栏、控件槽与底部权利行。"
+    },
+    "share-bar": {
+      "name": "分享栏",
+      "summary": "内容页的分享行——标签、原生分享按钮、复制链接按钮与分享意图链接。"
+    },
+    "multiline-textarea": {
+      "name": "多行文本域",
+      "summary": "多行文本输入——浮动光晕输入框（#28）的浮动标签同胞。"
+    },
+    "ad-slot": {
+      "name": "广告位",
+      "summary": "固定尺寸、无 CLS 的广告位——TEMPLATE-STANDARD M7 模板件（缺口审计 C8）。"
+    },
+    "section-header": {
+      "name": "区块标题头",
+      "summary": "区块标题块——标题、可选副行与可选的尾部操作链接。"
+    },
+    "back-to-top": {
+      "name": "回到顶部",
+      "summary": "长页面的玻璃回到顶部按钮（INTERACTIONS §1.2，缺口审计 C11）。"
+    },
+    "ai-thinking-capsule": {
+      "name": "AI 思考胶囊",
+      "summary": "推理阶段胶囊，翻过 AI 回复的各阶段：思考、搜索、起草、完成。"
+    },
+    "dynamic-island": {
+      "name": "灵动岛",
+      "summary": "弹性变形的状态胶囊，三种状态：紧凑、带实时波形的聆听、带对勾的完成。"
+    },
+    "gauss-dock": {
+      "name": "高斯 Dock",
+      "summary": "底部 Dock，图标在指针靠近时按高斯钟形曲线放大——macOS Dock 式物理，由距离驱动。"
+    },
+    "receipt-printer": {
+      "name": "小票打印机",
+      "summary": "热敏小票逐行打印，随后沿锯齿边撕下并在重力下落走。"
+    },
+    "face-scan-unlock": {
+      "name": "人脸扫描解锁",
+      "summary": "取景框弹性内收，扫描线扫过面部，随后对勾弹入完成解锁。"
+    },
+    "odometer-amount": {
+      "name": "里程表金额",
+      "summary": "机械里程表金额显示：每位数字骑在自己的轮子上，交错弹簧落定。"
+    },
+    "ripple-pond-background": {
+      "name": "涟漪池塘背景",
+      "summary": "WebGL2 雨滴涟漪池塘背景：扩散圆环与漂移水纹噪声，衬于不透明 Hero 文案之后。"
+    },
+    "frost-crystal-background": {
+      "name": "霜晶背景",
+      "summary": "WebGL2 霜晶背景：Voronoi 冰面、蕨状霜花与闪光，适用于冬季与玻璃主题。"
+    },
+    "fog-light-background": {
+      "name": "雾光背景",
+      "summary": "WebGL2 雾与光背景：漂移的 fbm 雾层与柔和的圣光光晕，营造氛围 Hero。"
+    },
+    "data-table": {
+      "name": "数据表格",
+      "summary": "企业数据表格，带排序、过滤、行选择与分页。"
+    },
+    "file-upload": {
+      "name": "文件上传",
+      "summary": "拖放文件上传队列，带校验与逐文件进度。"
+    },
+    "date-time-picker": {
+      "name": "日期时间选择器",
+      "summary": "日期与时间选择器：日历网格、时间槽、确认与清除。"
+    },
+    "pagination": {
+      "name": "分页",
+      "summary": "分页控件，带省略号区间、每页条数选择与跳页。"
+    },
+    "form-validation": {
+      "name": "表单校验",
+      "summary": "表单校验模式集：失焦优先的内联错误、实时宽容、提交汇总。"
+    },
+    "tree-select": {
+      "name": "树形选择",
+      "summary": "用于层级单选的树形选择，带过滤与键盘支持。"
+    },
+    "autocomplete": {
+      "name": "自动完成",
+      "summary": "带高亮与完整键盘模型的自动完成组合框。"
+    },
+    "plan-review": {
+      "name": "计划审查",
+      "summary": "可编辑的智能体计划，支持重排/移除/添加步骤与批准后运行流程。"
+    },
+    "decision-prompt": {
+      "name": "决策提示",
+      "summary": "运行前决策提示：分组单选问题、自定义回答与汇总。"
+    },
+    "reasoning-trail": {
+      "name": "推理轨迹",
+      "summary": "可折叠的推理轨迹，含计划、笔记、来源与编辑区段。"
+    },
+    "trace-view": {
+      "name": "追踪视图",
+      "summary": "运行追踪瀑布图，带跨度时长、令牌计数与错误过滤。"
+    },
+    "run-cost": {
+      "name": "运行成本",
+      "summary": "运行成本计量表，带预算上限、到限暂停与模拟花费。"
+    },
+    "parallel-agents": {
+      "name": "并行智能体",
+      "summary": "并行智能体泳道，带逐智能体进度、暂停/恢复与整体状态。"
+    },
+    "approval-queue": {
+      "name": "审批队列",
+      "summary": "审批队列，带待处理/运行中/已完成过滤与批准/拒绝操作。"
+    },
+    "answer-action-bar": {
+      "name": "回答操作栏",
+      "summary": "回答操作栏，带复制、重新生成变体、评分与朗读。"
+    },
+    "model-picker": {
+      "name": "模型选择器",
+      "summary": "模型选择器，带速度/质量/成本评级与思考强度控制。"
+    },
+    "inline-text-diff": {
+      "name": "内联文本差异",
+      "summary": "内联文本差异，逐处更改可接受/拒绝，带实时结果预览。"
+    },
+    "terminal-stream": {
+      "name": "终端流",
+      "summary": "流式终端日志，带暂停、自动滚动开关、清除与复制。"
+    },
+    "citation-source": {
+      "name": "引用来源",
+      "summary": "编号引用，带悬停/聚焦来源卡与堆叠来源列表。免费档。"
+    },
+    "response-versions": {
+      "name": "回答版本",
+      "summary": "回答版本切换，带恢复与逐版本备注。"
+    },
+    "feedback-sheet": {
+      "name": "反馈面板",
+      "summary": "反馈面板，带原因标签、可选评论与已提交状态。"
+    },
+    "web-search-trail": {
+      "name": "网络搜索轨迹",
+      "summary": "网络搜索轨迹，含查询、找到的来源、相关性与已用标记。"
+    }
+  }
+}

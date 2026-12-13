@@ -1,0 +1,523 @@
+{
+  "locale": "de",
+  "status": "machine-translated, pending native review",
+  "categories": {
+    "Liquid Glass": "Liquid Glass",
+    "Buttons & Toggles": "Schaltflächen & Schalter",
+    "Cards & Containers": "Karten & Container",
+    "Navigation & Menus": "Navigation & Menüs",
+    "Inputs & Feedback": "Eingaben & Feedback",
+    "Backgrounds & Lighting": "Hintergründe & Licht",
+    "Text Animations": "Textanimationen",
+    "Theme Showcases": "Themen-Showcases",
+    "Special Shapes": "Besondere Formen",
+    "Charts & Diagrams": "Diagramme & Schaubilder",
+    "Promotions": "Promotionen",
+    "Site Essentials": "Website-Grundlagen",
+    "AI Agent Interface": "KI-Agenten-Oberfläche",
+    "Mobile Interactions": "Mobile Interaktionen",
+    "Enterprise Basics": "Enterprise-Grundlagen"
+  },
+  "components": {
+    "liquid-glass-card": {
+      "name": "Liquid-Glass-Karte",
+      "summary": "Eine brechende Glasoberfläche mit zeigerverfolgter Glanzkante."
+    },
+    "liquid-segmented-pill": {
+      "name": "Segmentierte Liquid-Glass-Pille",
+      "summary": "Vier barrierefreie Tabs mit federndem Gleitindikator."
+    },
+    "liquid-floating-dock": {
+      "name": "Schwebendes Liquid-Dock",
+      "summary": "Ein schwebender Desktop-Launcher mit Näherungsvergrößerung und sanft verzerrtem Glasschimmer."
+    },
+    "dynamic-island-morph": {
+      "name": "Dynamic-Island-Morph",
+      "summary": "Eine Glasinsel, die zwischen ruhiger Zeitanzeige, Benachrichtigungen, Musik und Countdown wechselt."
+    },
+    "liquid-orbital-lens": {
+      "name": "Flüssige Orbitlinse",
+      "summary": "Eine ziehbare, selbst gebaute WebGL2-Lupe über einer detailreichen integrierten Szene."
+    },
+    "liquid-glass-popover": {
+      "name": "Liquid-Glass-Popover",
+      "summary": "Ein fest verankertes Glas-Popover mit Tropfen-Einblendung und verlässlicher Fokusführung."
+    },
+    "liquid-floating-toolbar": {
+      "name": "Schwebende Liquid-Symbolleiste",
+      "summary": "Ein wenig Klarheit. Ein wenig Betonung."
+    },
+    "liquid-glass-modal": {
+      "name": "Liquid-Glass-Modal",
+      "summary": "Ein nativer modaler Dialog mit durchscheinender, sanft brechender Oberfläche."
+    },
+    "specular-border-button": {
+      "name": "Schaltfläche mit Glanzrand",
+      "summary": "Ein wandernder Randstrahl mit statischem Akzent als Fallback."
+    },
+    "spring-glass-toggle": {
+      "name": "Federnder Glasschalter",
+      "summary": "Ein Glasschalter mit federnder, verformbarer Kappe."
+    },
+    "magnetic-cta-button": {
+      "name": "Magnetischer CTA-Button",
+      "summary": "Ein Call-to-Action folgt sanft nahen Zeigern, mit gegenläufiger Beschriftungsparallaxe."
+    },
+    "morph-submit-button": {
+      "name": "Morphing-Submit-Button",
+      "summary": "Ein Absende-Steuerelement, das durch Sende-, Erfolgs- und Fehlerzustände wechselt."
+    },
+    "precision-damped-dial": {
+      "name": "Präzisions-Drehregler mit Dämpfung",
+      "summary": "Ein haptischer Drehregler mit Winkelschleppen, Rastpunkten und vollständiger Schieberegler-Tastatursemantik."
+    },
+    "spotlight-hover-card": {
+      "name": "Spotlight-Hover-Karte",
+      "summary": "Ein zeigerfolgendes Spotlight beleuchtet Kartenoberfläche und Rand."
+    },
+    "tilt-parallax-card": {
+      "name": "Neigungs-Parallax-Karte",
+      "summary": "Eine zurückhaltende 3D-Karte mit gegenläufigem Glanz und sanfter Rückkehr."
+    },
+    "animated-bento-grid": {
+      "name": "Animiertes Bento-Raster",
+      "summary": "Fünf verknüpfte Inhaltszellen in einem asymmetrischen, responsiven Bento-Raster."
+    },
+    "pricing-tier-cards": {
+      "name": "Preistufen-Karten",
+      "summary": "Drei Preisstufen mit stabilen Preiszeilen, Abrechnungsumschalter und fließendem Empfehlungsrand."
+    },
+    "draggable-card-stack": {
+      "name": "Ziehbarer Kartenstapel",
+      "summary": "Ein Vier-Karten-Deck mit zeigergesteuerter Rotation, Federfreigabe und barrierefreiem Durchblättern."
+    },
+    "expanding-flex-gallery": {
+      "name": "Expandierende Flex-Galerie",
+      "summary": "Fünf Orte, an denen man sich verlieren kann."
+    },
+    "before-after-compare": {
+      "name": "Vorher-Nachher-Vergleich",
+      "summary": "Eine Landschaft. Ein anderes Licht."
+    },
+    "elastic-sliding-tabs": {
+      "name": "Elastische Gleittabs",
+      "summary": "Vier barrierefreie Tabs mit federndem Gleitindikator."
+    },
+    "scroll-morph-navbar": {
+      "name": "Scroll-Morph-Navigationsleiste",
+      "summary": "Eine Artikel-Navigationsleiste, die sich beim Scrollen zu einer schwebenden Glaskapsel formt."
+    },
+    "command-palette-k": {
+      "name": "⌘K-Befehlspalette",
+      "summary": "Ein durchsuchbarer nativer Befehlsdialog mit vollständiger Tastaturnavigation."
+    },
+    "morph-mega-menu": {
+      "name": "Morphendes Mega-Menü",
+      "summary": "Ein gemeinsames Navigationspanel, dessen Hintergrund sich verwandelt, während die Links stabil und antippbar bleiben."
+    },
+    "collapsible-glass-sidebar": {
+      "name": "Einklappbare Glas-Seitenleiste",
+      "summary": "Ein Arbeitsbereich mit Raum zum Nachdenken."
+    },
+    "radial-context-menu": {
+      "name": "Radiales Kontextmenü",
+      "summary": "Ein fächerförmiges Schnellaktionsmenü mit Tastatur-Roving-Fokus und berührungssicheren Steuerelementen."
+    },
+    "glass-breadcrumb-trail": {
+      "name": "Glas-Breadcrumb-Pfad",
+      "summary": "Jeder Pfad hat seinen Platz."
+    },
+    "floating-glow-input": {
+      "name": "Eingabefeld mit schwebendem Leuchten",
+      "summary": "Schwebendes Label und Fokusleuchten mit barrierefreier Fehlerdemo."
+    },
+    "spotlight-search-input": {
+      "name": "Spotlight-Sucheingabe",
+      "summary": "Eine tastaturorientierte Spotlight-Suche mit gefilterten Vorschlägen und verlässlicher Touch-Auswahl."
+    },
+    "animated-otp-input": {
+      "name": "Animierte OTP-Eingabe",
+      "summary": "Sechs barrierefreie Ziffernfelder mit Einfüge-Verteilung und animiertem Feedback."
+    },
+    "stackable-toast-queue": {
+      "name": "Stapelbare Toast-Warteschlange",
+      "summary": "Eine pausierbare Benachrichtigungswarteschlange mit kompaktem Tiefenstapel und expandierter Liste."
+    },
+    "magnetic-vernier-scrubber": {
+      "name": "Magnetischer Feinregler mit Nonius",
+      "summary": "Finde den feineren Punkt."
+    },
+    "animated-tag-combobox": {
+      "name": "Animierte Tag-Combobox",
+      "summary": "Baue deine eigene Konstellation."
+    },
+    "dropzone-upload-card": {
+      "name": "Dropzone-Upload-Karte",
+      "summary": "Eine per Tastatur erreichbare Datei-Dropzone mit echten lokalen Dateinamen und simuliertem Fortschritt."
+    },
+    "pulse-dot-grid-bg": {
+      "name": "Pulsierender Punktgitter-Hintergrund",
+      "summary": "Ein pulsierendes Punktfeld hellt sich um den Zeiger auf."
+    },
+    "aurora-mesh-bg": {
+      "name": "Aurora-Mesh-Hintergrund",
+      "summary": "Drei sanft driftende Aurora-Flecken rahmen einen lesbaren Vordergrund."
+    },
+    "background-beams-hero": {
+      "name": "Hero mit Hintergrundstrahlen",
+      "summary": "Ein lesbarer Hero, gerahmt von wandernden SVG-Lichtstrahlen oder statischen Eckkegeln."
+    },
+    "magnetic-particle-field": {
+      "name": "Magnetisches Partikelfeld",
+      "summary": "Ein vollflächiger Partikel-Hero mit magnetischer Abstoßung, themenbewussten Farben und sichtbarkeitsbewusstem Rendering."
+    },
+    "liquid-mesh-shader-bg": {
+      "name": "Flüssiger Mesh-Shader-Hintergrund",
+      "summary": "Ein WebGL2-Seidenfluid-Mesh-Hintergrund mit themenabgeleiteten Farben und Zeigerstörung."
+    },
+    "scramble-decode-text": {
+      "name": "Scramble-Decodiertext",
+      "summary": "Eine Überschrift löst sich Zeichen für Zeichen aus zufälligen Glyphen."
+    },
+    "split-spring-headline": {
+      "name": "Geteilte Feder-Überschrift",
+      "summary": "Eine wortschonende, zweisprachige Überschrift mit gestaffelten Federbuchstaben."
+    },
+    "rotating-word-flipper": {
+      "name": "Rotierender Wortflipper",
+      "summary": "Sprache, die sich mit dir bewegt."
+    },
+    "scroll-reveal-paragraph": {
+      "name": "Scroll-Reveal-Absatz",
+      "summary": "Eine scrollbare Lesebühne, die Wörter fortschreitend aufleuchten lässt, sobald sie eine Leselinie kreuzen."
+    },
+    "animated-number-counter": {
+      "name": "Animierter Zahlenzähler",
+      "summary": "Drei formatierte Statistiken, die bei Sichtbarkeit hochzählen und wiederholbar sind."
+    },
+    "theme-family-switcher": {
+      "name": "Themenfamilien-Umschalter",
+      "summary": "Sieben Farbpaletten-Familien, eine nutzbare Oberfläche, mit kreisförmiger Themenenthüllung."
+    },
+    "themed-hero-showcase": {
+      "name": "Thematisierte Hero-Vitrine",
+      "summary": "Ein SaaS-Hero mit gelandeter Glas-Navigationsleiste, Feder-Überschrift, magnetischer Hauptaktion und tokengefärbten Strahlen."
+    },
+    "themed-dashboard-panel": {
+      "name": "Thematisiertes Dashboard-Panel",
+      "summary": "Ein vollständiger Analyseabschnitt mit formatierten Einstiegszählern, Spotlight-Bento-Raster, Sparkline und beschrifteter Dienstgesundheit."
+    },
+    "themed-glass-auth-card": {
+      "name": "Thematisierte Glas-Auth-Karte",
+      "summary": "Ein reiner Demo-Login-/Registrierungsabschnitt mit kantenbeleuchteter Glaskarte, schwebenden Labels, Passwortsichtbarkeit und simuliertem Morphing-Absendeablauf."
+    },
+    "orbit-ring-deck": {
+      "name": "Orbit-Ring-Deck",
+      "summary": "Acht Glaskarten auf einem ziehbaren zylindrischen Karussell."
+    },
+    "voxel-wave-field": {
+      "name": "Voxel-Wellenfeld",
+      "summary": "Eine isometrische Voxel-Landschaft mit Eckwelle und Zeigerwelle."
+    },
+    "helix-steps": {
+      "name": "Helix-Schritte",
+      "summary": "Eine fünfstufige Checkout-Fortschrittsanzeige entlang einer Helix."
+    },
+    "glass-keys-grid": {
+      "name": "Glas-Tastenraster",
+      "summary": "Sechs haptische Glas-Zieltasten mit exklusiver Umschaltauswahl."
+    },
+    "gravity-well-field": {
+      "name": "Gravitationssenken-Feld",
+      "summary": "Ein driftendes Feld mit Orbit-Einfang, elliptischen Spuren und Lissajous-Patrouille im Leerlauf."
+    },
+    "metaball-ink-reveal": {
+      "name": "Metaball-Tintenenthüllung",
+      "summary": "Zwei Gradientenlandschaften wechseln unter aufsteigenden, verschmelzenden Tintentropfen."
+    },
+    "pixel-dissolve-card": {
+      "name": "Pixel-Auflösungskarte",
+      "summary": "Eine Rundpunkt-Abdeckung löst sich durch geseedetes Rauschen auf und setzt sich vom linken Rand neu zusammen."
+    },
+    "point-cloud-morph": {
+      "name": "Punktwolken-Morph",
+      "summary": "Eine Galaxie runder Punkte sammelt sich zu NOVA, einem Sternumriss und UIW."
+    },
+    "generating-orb": {
+      "name": "Generierende Kugel",
+      "summary": "Eine zustandsbehaftete Lichtkugel mit langsam drehenden Filamenten und ruhigem Kristall-Finish."
+    },
+    "agent-orbit-console": {
+      "name": "Agenten-Orbit-Konsole",
+      "summary": "Eine radiale Befehlskonsole, die sechs Agentenstatus räumlich um einen Release-Kern anordnet."
+    },
+    "waveform-composer": {
+      "name": "Wellenform-Composer",
+      "summary": "Ein Befehls-Composer, der simulierte Spracheingabe in ein Transkript verwandelt."
+    },
+    "liquid-quota-gauge": {
+      "name": "Flüssige Quotenanzeige",
+      "summary": "Ein kreisförmiger Restquotenmesser mit Flüssigkeitsstand, Warnsieden und Nachfüllleuchten."
+    },
+    "editorial-data-chart": {
+      "name": "Redaktionelles Datendiagramm",
+      "summary": "Ein kompaktes redaktionelles Diagramm, das einen Datensatz zwischen Balken und Linien umschaltet."
+    },
+    "flow-diagram-card": {
+      "name": "Flussdiagramm-Karte",
+      "summary": "Eine datengetriebene Knoten-Kanten-Diagrammkarte mit drei Layouts — geschichtete Architektur, topologischer Fluss und Sequenz — unter hartem Komplexitätsbudget."
+    },
+    "radar-compare-chart": {
+      "name": "Radar-Vergleichsdiagramm",
+      "summary": "Ein kompaktes Polardiagramm für bis zu drei benannte Reihen über gemeinsame Achsen."
+    },
+    "quadrant-scatter-chart": {
+      "name": "Quadranten-Streudiagramm",
+      "summary": "Ein Aufwand-Wirkung-Entscheidungsstreudiagramm mit konfigurierbaren Quadrantentiteln und höchstens zwei Fokuspunkten."
+    },
+    "milestone-timeline": {
+      "name": "Meilenstein-Zeitleiste",
+      "summary": "Eine schreibgeschützte horizontale oder vertikale Zeitleiste datierter Meilensteine."
+    },
+    "promo-announcement-bar": {
+      "name": "Promo-Ankündigungsleiste",
+      "summary": "Eine schlanke, schließbare Ankündigungsleiste für eine einzelne Promotion mit einem Call-to-Action."
+    },
+    "promo-countdown-timer": {
+      "name": "Promo-Countdown-Timer",
+      "summary": "Ein datengetriebener Countdown bis zu einer Promo-Frist, mit gedrosselten Screenreader-Ansagen."
+    },
+    "discount-badge": {
+      "name": "Rabatt-Badge",
+      "summary": "Ein reines CSS-Rabatt-Badge in drei Formen — Pille, Eckband und Sternburst — für Produkt- und Inhaltskarten."
+    },
+    "promo-modal": {
+      "name": "Promo-Modal",
+      "summary": "Ein Promo-Popup auf dem nativen dialog-Element, mit zeitgesteuerter Autoanzeige, Fokusrückgabe und Glas-Hintergrund."
+    },
+    "coupon-card": {
+      "name": "Gutscheinkarte",
+      "summary": "Eine Gutscheinkarte mit perforierter Kante, kopierbarem Code und angesagtem Kopierergebnis."
+    },
+    "sponsored-slot-card": {
+      "name": "Sponsored-Slot-Karte",
+      "summary": "Ein fester, monatlich verkaufter Sponsoring-Platz: Im gebuchten Fenster läuft das bezahlte Motiv des Sponsors, außerhalb füllt eigenes Material den Platz."
+    },
+    "badge": {
+      "name": "Badge",
+      "summary": "Ein kleines Pillenlabel für Karten, Listen und Tool-Köpfe — nur Text, keine Interaktion."
+    },
+    "empty-state": {
+      "name": "Leerzustand",
+      "summary": "Eine Komponentenfamilie für Leer-, Fehler- und Hinweiszustände: ein Icon, eine Erklärzeile und eine einzelne Hauptaktion."
+    },
+    "basic-button": {
+      "name": "Basis-Schaltfläche",
+      "summary": "Die schlichte Arbeitspferd-Schaltflächenfamilie — primär, Ghost und Gefahr in zwei Größen."
+    },
+    "loading-spinner": {
+      "name": "Lade-Spinner",
+      "summary": "Ein Spinner-Stil für die ganze Flotte: ein 0,9s linearer Ring in drei Größen."
+    },
+    "glass-checkbox": {
+      "name": "Glas-Checkbox",
+      "summary": "Eine Milchglas-Checkbox mit ausgewähltem, unbestimmtem und deaktiviertem Zustand."
+    },
+    "number-stepper": {
+      "name": "Zahlen-Stepper",
+      "summary": "Ein Milchglas-Zahlen-Stepper mit Begrenzung, Halten-zum-Wiederholen und Tastatursteuerung."
+    },
+    "glass-skeleton": {
+      "name": "Glas-Skeleton",
+      "summary": "Ein Milchglas-Skeleton-Screen mit Schimmer-Sweep und Wechsel in den geladenen Zustand."
+    },
+    "glass-select": {
+      "name": "Glas-Auswahl",
+      "summary": "Eine Milchglas-Einzelauswahl mit Listbox-Panel und vollständiger Tastaturunterstützung."
+    },
+    "glass-dropdown-menu": {
+      "name": "Glas-Dropdown-Menü",
+      "summary": "Ein Milchglas-Dropdown-Menü mit Tastaturnavigation und deaktivierter Gefahrenaktion."
+    },
+    "glass-tooltip": {
+      "name": "Glas-Tooltip",
+      "summary": "Ein eigenständiger Milchglas-Tooltip mit vier Platzierungen und Viewport-Umklappen."
+    },
+    "glass-sheet": {
+      "name": "Glas-Sheet",
+      "summary": "Ein Milchglas-Bottom-Sheet mit Ziehen-zum-Schließen und zentriertem Kartenlayout bei Breite."
+    },
+    "glass-progress": {
+      "name": "Glas-Fortschrittsbalken",
+      "summary": "Ein Milchglas-Fortschrittsbalken mit bestimmtem und unbestimmtem Modus."
+    },
+    "tool-call-row": {
+      "name": "Tool-Aufruf-Zeile",
+      "summary": "Eine Zeile pro Agenten-Tool-Aufruf, mit Status, Dauer und Parametern auf Abruf."
+    },
+    "trust-dial": {
+      "name": "Vertrauens-Regler",
+      "summary": "Ein generisches dreistufiges Vertrauens-Steuerelement: Wie viel darf ohne vorheriges Fragen laufen."
+    },
+    "approval-gate": {
+      "name": "Freigabe-Gate",
+      "summary": "Ein Agenten-Freigabe-Gate: eine aktive Anfrage zur Zeit, der Rest wartet in einer Warteschlangenleiste."
+    },
+    "streaming-text": {
+      "name": "Streaming-Text",
+      "summary": "Ein Streaming-Antwortcontainer, der die Seite nie bewegt: reservierte Höhe, separater Denkzustand, gedrosselte Tokens."
+    },
+    "agent-branch-visualizer": {
+      "name": "Agenten-Branch-Visualisierer",
+      "summary": "Eine Engine für Aktivitätslogs und Checkpoints: parallele Agenten-Branches als Swimlanes, mit Git-artigen Checkpoint-Knoten zum Zurückrollen."
+    },
+    "site-footer": {
+      "name": "Website-Fußzeile",
+      "summary": "Ein mehrspaltiger Website-Footer-Block — Marken-/Über-Spalte, Linkspalten, ein Steuerungs-Slot und eine untere Rechtezeile."
+    },
+    "share-bar": {
+      "name": "Teilen-Leiste",
+      "summary": "Eine Teilen-Zeile für Inhaltsseiten — Label, native Teilen-Schaltfläche, Link-kopieren-Schaltfläche und Share-Intent-Links."
+    },
+    "multiline-textarea": {
+      "name": "Mehrzeiliges Textfeld",
+      "summary": "Eine mehrzeilige Texteingabe — das Geschwister mit schwebendem Label zum Floating-Glow-Input (#28)."
+    },
+    "ad-slot": {
+      "name": "Werbeplatz",
+      "summary": "Ein fest dimensionierter, CLS-sicherer Werbeplatz — das TEMPLATE-STANDARD-M7-Template-Stück (Gap-Audit C8)."
+    },
+    "section-header": {
+      "name": "Abschnittskopf",
+      "summary": "Ein Abschnittstitelblock — Titel, optionale Unterzeile und optionaler abschließender Aktionslink."
+    },
+    "back-to-top": {
+      "name": "Zurück nach oben",
+      "summary": "Eine Glas-Schaltfläche „Zurück nach oben“ für lange Seiten (INTERACTIONS §1.2, Gap-Audit C11)."
+    },
+    "ai-thinking-capsule": {
+      "name": "KI-Denk-Kapsel",
+      "summary": "Eine Reasoning-Phasen-Kapsel, die durch die Phasen einer KI-Antwort blättert: Denken, Suchen, Entwerfen, Fertig."
+    },
+    "dynamic-island": {
+      "name": "Dynamic Island",
+      "summary": "Eine federnd morphende Statuspille mit drei Zuständen: kompakt, Zuhören mit Live-Wellenform und Fertig mit Häkchen."
+    },
+    "gauss-dock": {
+      "name": "Gauß-Dock",
+      "summary": "Ein unteres Dock, dessen Icons sich bei Zeigernähe auf einer Gaußschen Glockenkurve vergrößern — macOS-Dock-Physik, distanzgesteuert."
+    },
+    "receipt-printer": {
+      "name": "Belegdrucker",
+      "summary": "Ein Thermobeleg, der Zeile für Zeile druckt, dann an einer gezackten Kante abreißt und der Schwerkraft folgend wegfällt."
+    },
+    "face-scan-unlock": {
+      "name": "Gesichtsscan-Entsperrung",
+      "summary": "Ein Sucher federt nach innen, eine Scanlinie fährt über das Gesicht, dann springt ein Häkchen zum Entsperren ein."
+    },
+    "odometer-amount": {
+      "name": "Kilometerzähler-Betrag",
+      "summary": "Eine mechanische Kilometerzähler-Betragsanzeige: Jede Ziffer sitzt auf ihrem eigenen Rad und setzt sich in gestaffelter Federkaskade."
+    },
+    "ripple-pond-background": {
+      "name": "Wellen-Teich-Hintergrund",
+      "summary": "Ein WebGL2-Regenwellen-Teichhintergrund: expandierende Ringe und driftendes Wasserrauschen hinter opakem Hero-Text."
+    },
+    "frost-crystal-background": {
+      "name": "Frostkristall-Hintergrund",
+      "summary": "Ein WebGL2-Frostkristall-Hintergrund: Voronoi-Eisfacetten, Farnfrost und Glitzern für Winter- und Glasthemen."
+    },
+    "fog-light-background": {
+      "name": "Nebellicht-Hintergrund",
+      "summary": "Ein WebGL2-Nebel-und-Licht-Hintergrund: driftende fbm-Nebelschichten mit sanftem God-Ray-Leuchten für atmosphärische Heroes."
+    },
+    "data-table": {
+      "name": "Datentabelle",
+      "summary": "Eine Enterprise-Datentabelle mit Sortierung, Filterung, Zeilenauswahl und Paginierung."
+    },
+    "file-upload": {
+      "name": "Datei-Upload",
+      "summary": "Eine Drag-and-Drop-Datei-Upload-Warteschlange mit Validierung und Fortschritt pro Datei."
+    },
+    "date-time-picker": {
+      "name": "Datums- und Zeitauswahl",
+      "summary": "Eine Datums- und Zeitauswahl: Kalenderraster, Zeitfenster, Bestätigen und Löschen."
+    },
+    "pagination": {
+      "name": "Paginierung",
+      "summary": "Ein Paginierungs-Steuerelement mit Ellipsenbereichen, Seitengrößen-Auswahl und Sprung zu Seite."
+    },
+    "form-validation": {
+      "name": "Formularvalidierung",
+      "summary": "Ein Formularvalidierungs-Musterset: Blur-first-Inline-Fehler, Live-Vergebung, Absende-Zusammenfassung."
+    },
+    "tree-select": {
+      "name": "Baumauswahl",
+      "summary": "Eine Baumauswahl für hierarchische Einzelauswahl mit Filter und Tastaturunterstützung."
+    },
+    "autocomplete": {
+      "name": "Autovervollständigung",
+      "summary": "Eine Autovervollständigungs-Combobox mit Hervorhebung und vollständigem Tastaturmodell."
+    },
+    "plan-review": {
+      "name": "Planprüfung",
+      "summary": "Ein editierbarer Agentenplan mit Umsortieren/Entfernen/Hinzufügen von Schritten und Genehmigen-zum-Ausführen-Ablauf."
+    },
+    "decision-prompt": {
+      "name": "Entscheidungsabfrage",
+      "summary": "Eine Pre-Flight-Entscheidungsabfrage: gruppierte Radio-Fragen, eigene Antworten und eine Zusammenfassung."
+    },
+    "reasoning-trail": {
+      "name": "Reasoning-Spur",
+      "summary": "Eine einklappbare Reasoning-Spur mit Plan-, Notiz-, Quellen- und Bearbeitungsabschnitten."
+    },
+    "trace-view": {
+      "name": "Trace-Ansicht",
+      "summary": "Ein Lauf-Trace-Wasserfall mit Span-Dauern, Token-Zählungen und Fehlerfilterung."
+    },
+    "run-cost": {
+      "name": "Laufkosten",
+      "summary": "Ein Laufkostenmesser mit Budgetgrenze, Pause an der Grenze und simuliertem Verbrauch."
+    },
+    "parallel-agents": {
+      "name": "Parallele Agenten",
+      "summary": "Parallele Agenten-Bahnen mit Fortschritt pro Agent, Pause/Fortsetzen und Gesamtstatus."
+    },
+    "approval-queue": {
+      "name": "Freigabe-Warteschlange",
+      "summary": "Eine Freigabe-Warteschlange mit Filtern für ausstehend/laufend/fertig und Genehmigen-/Ablehnen-Aktionen."
+    },
+    "answer-action-bar": {
+      "name": "Antwort-Aktionsleiste",
+      "summary": "Eine Antwort-Aktionsleiste mit Kopieren, Varianten neu generieren, Bewertung und Vorlesen."
+    },
+    "model-picker": {
+      "name": "Modellauswahl",
+      "summary": "Eine Modellauswahl mit Geschwindigkeits-/Qualitäts-/Kostenbewertungen und Denkaufwand-Steuerung."
+    },
+    "inline-text-diff": {
+      "name": "Inline-Textdiff",
+      "summary": "Inline-Textdiff mit Annehmen/Ablehnen pro Änderung und Live-Ergebnisvorschau."
+    },
+    "terminal-stream": {
+      "name": "Terminal-Stream",
+      "summary": "Ein Streaming-Terminal-Log mit Pause, Autoscroll-Umschalter, Löschen und Kopieren."
+    },
+    "citation-source": {
+      "name": "Zitationsquelle",
+      "summary": "Nummerierte Zitationen mit Hover-/Fokus-Quellenkarten und gestapelter Quellenliste. Free-Tier."
+    },
+    "response-versions": {
+      "name": "Antwortversionen",
+      "summary": "Antwortversionswechsel mit Wiederherstellen und Notizen pro Version."
+    },
+    "feedback-sheet": {
+      "name": "Feedback-Sheet",
+      "summary": "Ein Feedback-Sheet mit Grund-Chips, optionalem Kommentar und Abgesendet-Zustand."
+    },
+    "web-search-trail": {
+      "name": "Websuch-Spur",
+      "summary": "Eine Websuch-Spur mit Anfragen, gefundenen Quellen, Relevanz und Verwendet-Markierungen."
+    }
+  }
+}
