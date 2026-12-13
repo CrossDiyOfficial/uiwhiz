@@ -19,6 +19,27 @@
 - **自己検証：node tests/validate-component.mjs が125点すべてを検証**
 - **AIエージェントインターフェース24点**
 
+## AIエージェントのために
+
+このライブラリは、人間が読むだけでなくAIコーディングエージェントがデプロイするために作られています。エージェントに次のファイルを順番に読ませてください：
+
+1. [`llms.txt`](llms.txt) — エージェントの入口：125コンポーネント全カタログ、概要、各仕様ページへのリンク。
+2. [`manifest.json`](manifest.json) — 機械可読カタログ：コンポーネントのメタデータ、パラメータスキーマ、テーマファミリー、デザイントークン。
+3. [`design-tokens.yaml`](design-tokens.yaml) + [`site/assets/tokens.css`](site/assets/tokens.css) — `--uiw-*` トークンの単一の真実源。コンポーネントを編集せず変数を上書きしてください。
+4. [`docs/DESIGN.md`](docs/DESIGN.md) と [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — エージェントが直接消費できるよう書かれたデザインシステムとインタラクション規則。
+5. `components/<slug>/README.md` + `components/<slug>/index.html` — 各コンポーネントは依存関係のない単一ファイルで、`uiw-params` JSONブロックが全パラメータを宣言し、テーマ/コントラスト/バリアントは統一された `postMessage` + CSS変数契約に従います。ファイルをコピーしてパラメータを設定すれば完了 — ビルド不要。
+6. [`i18n/`](i18n/) — コンポーネント名・概要・カテゴリを8言語で提供（`en` が原典；`zh/de/pt/fr/es/ko/ja` は pending native review）。
+7. [`themes/holidays.json`](themes/holidays.json) + `themes/<pack>/` — 機械可読の祝日カレンダーと21の季節テーマパック。
+
+その後、エージェント自身に検証させてください：
+
+```bash
+node tools/validate.mjs            # 125コンポーネント全件
+node tests/validate-themes.mjs     # 祝日パック21件、168チェック
+```
+
+ロードマップ（まだリポジトリにありません）：`llms-full.txt`、MCPサーバー、Agent Skill配布パッケージ。
+
 ## 内容
 
 | AI Agent / Liquid glass / Cards / Inputs / Backgrounds / Navigation / Buttons / Promotions / Mobile / Text / Charts / Themes | 24/16/16/15/11/10/7/6/6/5/5/4 = **125** |

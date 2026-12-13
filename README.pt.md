@@ -19,6 +19,27 @@ Feita para desenvolvedores independentes e fluxos de programação com IA: cada 
 - **Autoverificação: node tests/validate-component.mjs valida os 125 componentes**
 - **24 componentes de interface para agentes de IA**
 
+## Para agentes de IA
+
+Esta biblioteca foi feita para ser implantada por agentes de codificação de IA, não apenas lida por humanos. Aponte seu agente para estes arquivos, nesta ordem:
+
+1. [`llms.txt`](llms.txt) — ponto de entrada do agente: catálogo completo dos 125 componentes com resumos e links para cada página de especificação.
+2. [`manifest.json`](manifest.json) — catálogo legível por máquina: metadados dos componentes, esquemas de parâmetros, famílias de temas e tokens de design.
+3. [`design-tokens.yaml`](design-tokens.yaml) + [`site/assets/tokens.css`](site/assets/tokens.css) — fonte única de verdade dos tokens `--uiw-*`; sobrescreva variáveis em vez de editar componentes.
+4. [`docs/DESIGN.md`](docs/DESIGN.md) e [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — regras do sistema de design e de interação escritas para agentes consumirem diretamente.
+5. `components/<slug>/README.md` + `components/<slug>/index.html` — cada componente é um arquivo único sem dependências; o bloco JSON `uiw-params` declara todos os parâmetros, e tema/contraste/variante seguem o contrato unificado `postMessage` + variáveis CSS. Copie o arquivo, defina os parâmetros, pronto — sem etapa de build.
+6. [`i18n/`](i18n/) — nomes, resumos e categorias dos componentes em 8 idiomas (`en` fonte; `zh/de/pt/fr/es/ko/ja` pending native review).
+7. [`themes/holidays.json`](themes/holidays.json) + `themes/<pack>/` — calendário de feriados legível por máquina e 21 pacotes de temas sazonais.
+
+Depois, deixe o agente verificar o próprio trabalho:
+
+```bash
+node tools/validate.mjs            # todos os 125 componentes
+node tests/validate-themes.mjs     # 21 pacotes de feriados, 168 verificações
+```
+
+No roteiro (ainda não no repositório): `llms-full.txt`, servidor MCP e pacotes de distribuição Agent Skill.
+
 ## Conteúdo
 
 | AI Agent / Liquid glass / Cards / Inputs / Backgrounds / Navigation / Buttons / Promotions / Mobile / Text / Charts / Themes | 24/16/16/15/11/10/7/6/6/5/5/4 = **125** |

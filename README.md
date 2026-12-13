@@ -34,6 +34,41 @@ you — or your AI coding agent — can copy into any project and adapt.
   UIs: approval gates, tool-call rows, reasoning trails, trace views,
   run-cost meters, parallel-agent boards, model pickers, and more.
 
+## For AI agents
+
+This library is built to be deployed by AI coding agents, not just read by
+humans. Point your agent at these files, in this order:
+
+1. [`llms.txt`](llms.txt) — the agent entry point: full catalog of all 125
+   components with summaries and links to each spec page.
+2. [`manifest.json`](manifest.json) — machine-readable catalog: component
+   metadata, parameter schemas, theme families and design tokens.
+3. [`design-tokens.yaml`](design-tokens.yaml) +
+   [`site/assets/tokens.css`](site/assets/tokens.css) — the `--uiw-*` token
+   single source of truth; override variables instead of editing components.
+4. [`docs/DESIGN.md`](docs/DESIGN.md) and
+   [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — design-system and
+   interaction rules written for agents to consume directly.
+5. `components/<slug>/README.md` + `components/<slug>/index.html` — each
+   component is one self-contained zero-dependency file; its `uiw-params`
+   JSON block declares every parameter, and theme/contrast/variant input
+   follows the unified `postMessage` + CSS-variable contract. Copy the file
+   in, set the parameters, done — no build step.
+6. [`i18n/`](i18n/) — component names, summaries and categories in 8
+   languages (`en` source; `zh/de/pt/fr/es/ko/ja` pending native review).
+7. [`themes/holidays.json`](themes/holidays.json) + `themes/<pack>/` —
+   machine-readable holiday calendar and 21 seasonal theme packs.
+
+Then let the agent verify its own work:
+
+```bash
+node tools/validate.mjs            # all 125 components
+node tests/validate-themes.mjs     # 21 holiday packs, 168 checks
+```
+
+On the roadmap (not yet in the repo): `llms-full.txt`, MCP server and
+Agent Skill distribution packages.
+
 ## What's inside
 
 | Category | Components |

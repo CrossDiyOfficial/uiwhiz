@@ -19,6 +19,27 @@
 - **自验证：node tests/validate-component.mjs 全量校验 125 件**
 - **AI Agent 界面品类 24 件**
 
+## 给 AI Agent
+
+本库是为 AI 编程 Agent 部署而建，不只是给人读的。让你的 Agent 按顺序读这些文件：
+
+1. [`llms.txt`](llms.txt) — Agent 入口：125 件组件全目录、摘要与每件规格页链接。
+2. [`manifest.json`](manifest.json) — 机器可读目录：组件元数据、参数 schema、主题家族与设计令牌。
+3. [`design-tokens.yaml`](design-tokens.yaml) + [`site/assets/tokens.css`](site/assets/tokens.css) — `--uiw-*` 令牌唯一真源；改变量即可，不要改组件本体。
+4. [`docs/DESIGN.md`](docs/DESIGN.md) 与 [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — 写给 Agent 直接消费的设计系统与交互规则。
+5. `components/<slug>/README.md` + `components/<slug>/index.html` — 每件组件是单文件零依赖；`uiw-params` JSON 块声明全部参数，主题/对比度/变体走统一 `postMessage` + CSS 变量契约。复制文件、设参数即可，无构建步骤。
+6. [`i18n/`](i18n/) — 组件名、摘要与类名 8 国语言（`en` 为源；`zh/de/pt/fr/es/ko/ja` 待母语校对）。
+7. [`themes/holidays.json`](themes/holidays.json) + `themes/<pack>/` — 机器可读节日日历与 21 个节日氛围包。
+
+然后让 Agent 自验：
+
+```bash
+node tools/validate.mjs            # 全部 125 件组件
+node tests/validate-themes.mjs     # 21 个节日包，168 项检查
+```
+
+路线图（尚未入仓）：`llms-full.txt`、MCP server 与 Agent Skill 分发包。
+
 ## 内容构成
 
 | AI Agent / Liquid glass / Cards / Inputs / Backgrounds / Navigation / Buttons / Promotions / Mobile / Text / Charts / Themes | 24/16/16/15/11/10/7/6/6/5/5/4 = **125** |

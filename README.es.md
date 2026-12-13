@@ -19,6 +19,27 @@ Hecha para desarrolladores independientes y flujos de programación con IA: cada
 - **Autoverificación: node tests/validate-component.mjs valida los 125 componentes**
 - **24 componentes de interfaz para agentes de IA**
 
+## Para agentes de IA
+
+Esta biblioteca está construida para ser desplegada por agentes de codificación de IA, no solo leída por humanos. Haz que tu agente lea estos archivos, en este orden:
+
+1. [`llms.txt`](llms.txt) — punto de entrada del agente: catálogo completo de los 125 componentes con resúmenes y enlaces a cada página de especificación.
+2. [`manifest.json`](manifest.json) — catálogo legible por máquina: metadatos de componentes, esquemas de parámetros, familias de temas y tokens de diseño.
+3. [`design-tokens.yaml`](design-tokens.yaml) + [`site/assets/tokens.css`](site/assets/tokens.css) — fuente única de verdad de los tokens `--uiw-*`; sobrescribe variables en lugar de editar componentes.
+4. [`docs/DESIGN.md`](docs/DESIGN.md) y [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — reglas del sistema de diseño y de interacción escritas para que los agentes las consuman directamente.
+5. `components/<slug>/README.md` + `components/<slug>/index.html` — cada componente es un archivo único sin dependencias; su bloque JSON `uiw-params` declara todos los parámetros, y tema/contraste/variante siguen el contrato unificado `postMessage` + variables CSS. Copia el archivo, define los parámetros, listo — sin paso de compilación.
+6. [`i18n/`](i18n/) — nombres, resúmenes y categorías de componentes en 8 idiomas (`en` fuente; `zh/de/pt/fr/es/ko/ja` pending native review).
+7. [`themes/holidays.json`](themes/holidays.json) + `themes/<pack>/` — calendario de festividades legible por máquina y 21 paquetes de temas estacionales.
+
+Luego deja que el agente verifique su propio trabajo:
+
+```bash
+node tools/validate.mjs            # los 125 componentes
+node tests/validate-themes.mjs     # 21 paquetes festivos, 168 comprobaciones
+```
+
+En la hoja de ruta (aún no en el repositorio): `llms-full.txt`, servidor MCP y paquetes de distribución Agent Skill.
+
 ## Contenido
 
 | AI Agent / Liquid glass / Cards / Inputs / Backgrounds / Navigation / Buttons / Promotions / Mobile / Text / Charts / Themes | 24/16/16/15/11/10/7/6/6/5/5/4 = **125** |
