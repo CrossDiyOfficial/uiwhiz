@@ -1,0 +1,184 @@
+# UIWhiz — zero-dependency UI motion components
+
+> 125 single-file HTML/CSS/JS components, fully open source under GPL-3.0, 7 theme families plus high contrast, built for independent developers and AI coding agents. Every component is zero-dependency, <= 30 KB, contrast >= 4.5:1, and honors reduced motion/transparency.
+
+## Machine-readable entry points
+
+- [manifest.json](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/manifest.json): full catalog with parameter schemas
+- [GitHub repository](https://github.com/CrossDiyOfficial/uiwhiz): full source, GPL-3.0
+
+## How agents should use this library
+
+- Pick a component from the catalog below, read its spec page, then apply
+  the parameter contract (`--uiw-*` custom properties) and theme tokens.
+- All components are open source (GPL-3.0); source is public in the GitHub repository at components/<slug>/index.html. No license key required.
+
+## Liquid Glass
+
+- [Liquid glass card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-glass-card/README.md): A refracted glass surface with a pointer-tracked specular edge. (GPL-3.0)
+- [Liquid segmented pill](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-segmented-pill/README.md): Four accessible tabs with a spring-like sliding indicator. (GPL-3.0)
+- [liquid-floating-dock](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-floating-dock/README.md): A floating desktop launcher with proximity magnification and a gently displaced glass sheen. (GPL-3.0)
+- [dynamic-island-morph](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/dynamic-island-morph/README.md): A glass island that shifts between quiet time, notifications, music, and a countdown. (GPL-3.0)
+- [liquid-orbital-lens](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-orbital-lens/README.md): A draggable self-built WebGL2 magnifier over a detailed built-in scene. (GPL-3.0)
+- [liquid-glass-popover](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-glass-popover/README.md): A pinned, anchored glass popover with a droplet entrance and dependable focus handling. (GPL-3.0)
+- [liquid-floating-toolbar](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-floating-toolbar/README.md): A little clarity. A little emphasis. (GPL-3.0)
+- [liquid-glass-modal](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-glass-modal/README.md): A native modal dialog with a translucent, softly refracted surface. (GPL-3.0)
+- [Glass Checkbox](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-checkbox/README.md): A frosted-glass checkbox with checked, indeterminate and disabled states. (GPL-3.0)
+- [Number Stepper](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/number-stepper/README.md): A frosted-glass numeric stepper with clamping, hold-to-repeat and keyboard control. (GPL-3.0)
+- [Glass Skeleton](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-skeleton/README.md): A frosted-glass skeleton screen with a shimmer sweep and a loaded-state swap. (GPL-3.0)
+- [Glass Select](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-select/README.md): A frosted-glass single-select with a listbox panel and full keyboard support. (GPL-3.0)
+- [Glass Dropdown Menu](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-dropdown-menu/README.md): A frosted-glass dropdown menu with keyboard navigation and a disabled danger action. (GPL-3.0)
+- [Glass Tooltip](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-tooltip/README.md): A standalone frosted-glass tooltip with four placements and viewport flipping. (GPL-3.0)
+- [Glass Sheet](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-sheet/README.md): A frosted-glass bottom sheet with drag-to-dismiss and a centred-card wide layout. (GPL-3.0)
+- [Glass Progress](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-progress/README.md): A frosted-glass progress bar with determinate and indeterminate modes. (GPL-3.0)
+
+## Buttons & Toggles
+
+- [Specular border button](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/specular-border-button/README.md): A travelling border beam with a static accent fallback. (GPL-3.0)
+- [Spring glass toggle](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spring-glass-toggle/README.md): A glass switch with a springing, squashable knob. (GPL-3.0)
+- [magnetic-cta-button](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/magnetic-cta-button/README.md): A call to action gently follows nearby pointers, with opposing label parallax. (GPL-3.0)
+- [morph-submit-button](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/morph-submit-button/README.md): A submit control that moves through sending, success and error states. (GPL-3.0)
+- [precision-damped-dial](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/precision-damped-dial/README.md): A tactile rotary control with angular dragging, detents, and complete slider keyboard semantics. (GPL-3.0)
+
+## Cards & Containers
+
+- [Spotlight hover card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spotlight-hover-card/README.md): A pointer-following spotlight illuminates a card surface and border. (GPL-3.0)
+- [Tilt parallax card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tilt-parallax-card/README.md): A restrained 3D card with opposing glare and smooth return. (GPL-3.0)
+- [animated-bento-grid](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-bento-grid/README.md): Five linked content cells in an asymmetric, responsive bento grid. (GPL-3.0)
+- [pricing-tier-cards](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pricing-tier-cards/README.md): Three pricing tiers with stable price rows, a billing switch, and a flowing recommended border. (GPL-3.0)
+- [draggable-card-stack](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/draggable-card-stack/README.md): A four-card deck with pointer-driven rotation, a spring release, and an accessible cycling path. (GPL-3.0)
+- [expanding-flex-gallery](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/expanding-flex-gallery/README.md): Five places to lose yourself. (GPL-3.0)
+- [before-after-compare](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/before-after-compare/README.md): One landscape. A different light. (GPL-3.0)
+
+## Navigation & Menus
+
+- [Elastic sliding tabs](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/elastic-sliding-tabs/README.md): Four accessible tabs with a spring-like sliding indicator. (GPL-3.0)
+- [scroll-morph-navbar](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/scroll-morph-navbar/README.md): An article navigation bar that settles into a floating glass capsule on scroll. (GPL-3.0)
+- [command-palette-k](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/command-palette-k/README.md): A searchable native command dialog with complete keyboard navigation. (GPL-3.0)
+- [morph-mega-menu](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/morph-mega-menu/README.md): A shared navigation panel that morphs its backdrop while keeping its links stable and tappable. (GPL-3.0)
+- [collapsible-glass-sidebar](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/collapsible-glass-sidebar/README.md): A workspace with room to think. (GPL-3.0)
+- [radial-context-menu](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/radial-context-menu/README.md): A fan-shaped quick action menu with keyboard roving focus and touch-safe controls. (GPL-3.0)
+- [glass-breadcrumb-trail](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-breadcrumb-trail/README.md): Every path has a place. (GPL-3.0)
+
+## Inputs & Feedback
+
+- [Floating glow input](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/floating-glow-input/README.md): A floating label and focus glow with an accessible error demo. (GPL-3.0)
+- [spotlight-search-input](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spotlight-search-input/README.md): A keyboard-first spotlight search with filtered suggestions and reliable touch selection. (GPL-3.0)
+- [animated-otp-input](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-otp-input/README.md): Six accessible digit boxes with paste distribution and animated feedback. (GPL-3.0)
+- [stackable-toast-queue](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/stackable-toast-queue/README.md): A pausable notification queue with a compact depth stack and an expanded list. (GPL-3.0)
+- [magnetic-vernier-scrubber](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/magnetic-vernier-scrubber/README.md): Find the finer point. (GPL-3.0)
+- [animated-tag-combobox](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-tag-combobox/README.md): Build your own constellation. (GPL-3.0)
+- [dropzone-upload-card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/dropzone-upload-card/README.md): A keyboard accessible file dropzone with real local file names and simulated progress. (GPL-3.0)
+
+## Backgrounds & Lighting
+
+- [pulse-dot-grid-bg](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pulse-dot-grid-bg/README.md): A pulsing dot field brightens around the pointer. (GPL-3.0)
+- [aurora-mesh-bg](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/aurora-mesh-bg/README.md): Three softly drifting aurora blobs frame a readable foreground. (GPL-3.0)
+- [background-beams-hero](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/background-beams-hero/README.md): A readable hero framed by travelling SVG light beams or static corner cones. (GPL-3.0)
+- [magnetic-particle-field](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/magnetic-particle-field/README.md): A full-bleed particle hero with magnetic repulsion, theme-aware colors, and visibility-aware rendering. (GPL-3.0)
+- [liquid-mesh-shader-bg](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-mesh-shader-bg/README.md): A WebGL2 silk-fluid mesh background with theme-derived colors and pointer disturbance. (GPL-3.0)
+- [Ripple Pond Background](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/ripple-pond-background/README.md): A WebGL2 rain-ripple pond background: expanding rings and drifting water noise behind opaque hero copy. (GPL-3.0)
+- [Frost Crystal Background](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/frost-crystal-background/README.md): A WebGL2 frost-crystal background: voronoi ice facets, fern frost and sparkle for winter and glass themes. (GPL-3.0)
+- [Fog Light Background](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/fog-light-background/README.md): A WebGL2 fog-and-light background: drifting fbm fog layers with a soft god-ray glow for atmospheric heroes. (GPL-3.0)
+
+## Text Animations
+
+- [scramble-decode-text](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/scramble-decode-text/README.md): A headline resolves from random glyphs, one character at a time. (GPL-3.0)
+- [split-spring-headline](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/split-spring-headline/README.md): A word-safe, bilingual headline with staggered spring lettering. (GPL-3.0)
+- [rotating-word-flipper](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/rotating-word-flipper/README.md): Language that moves with you. (GPL-3.0)
+- [scroll-reveal-paragraph](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/scroll-reveal-paragraph/README.md): A scrollable reading stage that lights words progressively as they cross a reading line. (GPL-3.0)
+- [animated-number-counter](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-number-counter/README.md): Three formatted statistics that count up on visibility and replay. (GPL-3.0)
+
+## Theme Showcases
+
+- [theme-family-switcher](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/theme-family-switcher/README.md): Seven palette families, one usable interface, with a circular theme reveal. (GPL-3.0)
+- [themed-hero-showcase](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/themed-hero-showcase/README.md): A SaaS hero with a landed glass navbar, spring headline, magnetic primary action, and token-colored beams. (GPL-3.0)
+- [themed-dashboard-panel](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/themed-dashboard-panel/README.md): A complete analytics section combining formatted entrance counters, a spotlight bento grid, a sparkline, and labeled service health. (GPL-3.0)
+- [themed-glass-auth-card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/themed-glass-auth-card/README.md): A demo-only login/register section with an edge-lit glass card, floating labels, password visibility, and a simulated morphing submit flow. (GPL-3.0)
+
+## Special Shapes
+
+- [Orbit Ring Deck](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/orbit-ring-deck/README.md): Eight glass cards on a draggable cylindrical carousel. (GPL-3.0)
+- [Voxel Wave Field](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/voxel-wave-field/README.md): An isometric voxel landscape with a corner wave and pointer ripple. (GPL-3.0)
+- [Helix Steps](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/helix-steps/README.md): A five-step checkout progress indicator arranged along a helix. (GPL-3.0)
+- [Glass Keys Grid](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-keys-grid/README.md): Six tactile glass destination keys with exclusive toggle selection. (GPL-3.0)
+- [Gravity Well Field](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/gravity-well-field/README.md): A drifting field with orbit capture, elliptical trails and an idle Lissajous patrol. (GPL-3.0)
+- [Metaball Ink Reveal](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/metaball-ink-reveal/README.md): Two gradient landscapes exchanged beneath rising, merging ink droplets. (GPL-3.0)
+- [Pixel Dissolve Card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pixel-dissolve-card/README.md): A round-dot cover dissolves through seeded noise and reassembles from the left edge. (GPL-3.0)
+- [Point Cloud Morph](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/point-cloud-morph/README.md): A galaxy of round points gathers into NOVA, a star outline and UIW. (GPL-3.0)
+- [Generating Orb](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/generating-orb/README.md): A stateful light orb with slowly turning filaments and a settled crystal finish. (GPL-3.0)
+- [Agent Orbit Console](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-orbit-console/README.md): A radial command console that spatializes six agent statuses around one release core. (GPL-3.0)
+- [Waveform Composer](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/waveform-composer/README.md): A command composer that turns simulated voice input into a transcript. (GPL-3.0)
+- [Liquid Quota Gauge](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-quota-gauge/README.md): A circular remaining-quota meter with liquid level, warning boil and refill glow. (GPL-3.0)
+
+## Charts & Diagrams
+
+- [Editorial Data Chart](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/editorial-data-chart/README.md): A compact editorial chart that switches one dataset between bars and lines. (GPL-3.0)
+- [Flow Diagram Card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/flow-diagram-card/README.md): A data-driven node-and-edge diagram card with three layouts — layered architecture, topological flow, and sequence — under a hard complexity budget. (GPL-3.0)
+- [Radar Compare Chart](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/radar-compare-chart/README.md): A compact polar comparison chart for up to three named series across shared axes. (GPL-3.0)
+- [Quadrant Scatter Chart](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/quadrant-scatter-chart/README.md): An effort–impact decision scatter with configurable quadrant titles and at most two focus points. (GPL-3.0)
+- [Milestone Timeline](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/milestone-timeline/README.md): A read-only horizontal or vertical timeline of dated milestones. (GPL-3.0)
+
+## Promotions
+
+- [Promo Announcement Bar](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/promo-announcement-bar/README.md): A slim, dismissible announcement bar for a single promotion message with one call to action. (GPL-3.0)
+- [Promo Countdown Timer](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/promo-countdown-timer/README.md): A data-driven countdown to a promotion deadline, with throttled screen-reader announcements. (GPL-3.0)
+- [Discount Badge](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/discount-badge/README.md): A pure-CSS discount badge in three shapes — pill, corner ribbon and starburst — for product and content cards. (GPL-3.0)
+- [Promo Modal](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/promo-modal/README.md): A promotional popup on the native dialog element, with timed auto-show, focus return and a glass backdrop. (GPL-3.0)
+- [Coupon Card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/coupon-card/README.md): A coupon card with a perforated edge, a copyable code and an announced copy result. (GPL-3.0)
+- [Sponsored Slot Card](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/sponsored-slot-card/README.md): A fixed sponsorship slot sold by the month: the sponsor's paid creative runs inside its booked window and house material fills the slot outside it. (GPL-3.0)
+
+## Site Essentials
+
+- [Badge](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/badge/README.md): A small pill label for cards, lists and tool heads — text-only, no interaction. (GPL-3.0)
+- [Empty State](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/empty-state/README.md): One component family for empty, error and notice states: an icon, one line of explanation and a single primary action. (GPL-3.0)
+- [Basic Button](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/basic-button/README.md): The plain workhorse button family — primary, ghost and danger in two sizes. (GPL-3.0)
+- [Loading Spinner](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/loading-spinner/README.md): One spinner style for the whole fleet: a 0.9s linear ring in three sizes. (GPL-3.0)
+- [Site Footer](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/site-footer/README.md): A multi-column site footer block — brand/about column, link columns, a controls slot and a bottom rights row. (GPL-3.0)
+- [Share Bar](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/share-bar/README.md): A share row for content pages — label, native-share button, copy-link button and share-intent links. (GPL-3.0)
+- [Multiline Textarea](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/multiline-textarea/README.md): A multiline text input — the floating-label sibling of floating-glow-input (#28). (GPL-3.0)
+- [Ad Slot](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/ad-slot/README.md): A fixed-size, CLS-safe ad slot — the TEMPLATE-STANDARD M7 template piece (gap audit C8). (GPL-3.0)
+- [Section Header](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/section-header/README.md): A section title block — title, optional sub-line and optional trailing action link. (GPL-3.0)
+- [Back To Top](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/back-to-top/README.md): A glass back-to-top button for long pages (INTERACTIONS §1.2, gap audit C11). (GPL-3.0)
+
+## AI Agent Interface
+
+- [Tool Call Row](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tool-call-row/README.md): A single row per agent tool call, with status, duration, and parameters on demand. (GPL-3.0)
+- [Trust Dial](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/trust-dial/README.md): A generic three-level trust control: how much may run without asking first. (GPL-3.0)
+- [Approval Gate](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/approval-gate/README.md): An agent approval gate: one active request at a time, the rest waiting in a queue rail. (GPL-3.0)
+- [Streaming Text](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/streaming-text/README.md): A streaming answer container that never moves the page: reserved height, separate thinking state, throttled tokens. (GPL-3.0)
+- [Agent Branch Visualizer](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-branch-visualizer/README.md): One engine for activity logs and checkpoints: parallel agent branches as swimlanes, with git-style checkpoint nodes you can roll back to. (GPL-3.0)
+- [Plan Review](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/plan-review/README.md): An editable agent plan with reorder/remove/add steps and an approve-to-run flow. (GPL-3.0)
+- [Decision Prompt](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/decision-prompt/README.md): A pre-flight decision prompt: grouped radio questions, custom answers, and a summary. (GPL-3.0)
+- [Reasoning Trail](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/reasoning-trail/README.md): A collapsible reasoning trail with plan, notes, sources, and edit sections. (GPL-3.0)
+- [Trace View](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/trace-view/README.md): A run trace waterfall with span timing, token counts, and error filtering. (GPL-3.0)
+- [Run Cost](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/run-cost/README.md): A run cost meter with budget cap, pause-at-cap, and simulated spend. (GPL-3.0)
+- [Parallel Agents](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/parallel-agents/README.md): Parallel agent lanes with per-agent progress, pause/resume, and overall status. (GPL-3.0)
+- [Approval Queue](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/approval-queue/README.md): An approval queue with pending/running/done filters and approve/reject actions. (GPL-3.0)
+- [Answer Action Bar](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/answer-action-bar/README.md): An answer action bar with copy, regenerate variants, rating, and read-aloud. (GPL-3.0)
+- [Model Picker](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/model-picker/README.md): A model picker with speed/quality/cost ratings and thinking-effort control. (GPL-3.0)
+- [Inline Text Diff](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/inline-text-diff/README.md): Inline text diff with per-change accept/reject and a live result preview. (GPL-3.0)
+- [Terminal Stream](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/terminal-stream/README.md): A streaming terminal log with pause, autoscroll toggle, clear, and copy. (GPL-3.0)
+- [Citation Source](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/citation-source/README.md): Numbered citations with hover/focus source cards and a stacked source list. Free tier. (GPL-3.0)
+- [Response Versions](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/response-versions/README.md): Response version switching with restore and per-version notes. (GPL-3.0)
+- [Feedback Sheet](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/feedback-sheet/README.md): A feedback sheet with reason chips, optional comment, and submitted state. (GPL-3.0)
+- [Web Search Trail](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/web-search-trail/README.md): A web search trail with queries, found sources, relevance, and used markers. (GPL-3.0)
+
+## Mobile Interactions
+
+- [AI Thinking Capsule](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/ai-thinking-capsule/README.md): A reasoning-stage capsule that flips through the stages of an AI reply: thinking, searching, drafting, done. (GPL-3.0)
+- [Dynamic Island](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/dynamic-island/README.md): A spring-morphing status pill with three states: compact, listening with a live waveform, and done with a check. (GPL-3.0)
+- [Gauss Dock](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/gauss-dock/README.md): A bottom dock whose icons magnify on a Gaussian bell curve as the pointer approaches — macOS-Dock-style physics, driven by distance. (GPL-3.0)
+- [Receipt Printer](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/receipt-printer/README.md): A thermal receipt that prints line by line, then tears off along a serrated edge and falls away with gravity. (GPL-3.0)
+- [Face Scan Unlock](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/face-scan-unlock/README.md): A viewfinder that springs inward, sweeps a scan line across the face, then bounces in a check to unlock. (GPL-3.0)
+- [Odometer Amount](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/odometer-amount/README.md): A mechanical odometer amount display: each digit rides its own wheel, settling in a staggered spring cascade. (GPL-3.0)
+
+## Enterprise Basics
+
+- [Data Table](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/data-table/README.md): An enterprise data table with sorting, filtering, row selection, and paging. (GPL-3.0)
+- [File Upload](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/file-upload/README.md): A drag-and-drop file upload queue with validation and per-file progress. (GPL-3.0)
+- [Date & Time Picker](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/date-time-picker/README.md): A date and time picker: calendar grid, time slots, confirm and clear. (GPL-3.0)
+- [Pagination](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pagination/README.md): A pagination control with ellipsis ranges, page-size select, and jump-to-page. (GPL-3.0)
+- [Form Validation](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/form-validation/README.md): A form validation pattern set: blur-first inline errors, live forgiveness, submit summary. (GPL-3.0)
+- [Tree Select](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tree-select/README.md): A tree select for hierarchical single choice with filter and keyboard support. (GPL-3.0)
+- [Autocomplete](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/autocomplete/README.md): An autocomplete combobox with highlighting and a complete keyboard model. (GPL-3.0)

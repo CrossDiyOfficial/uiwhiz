@@ -1,0 +1,5400 @@
+{
+  "name": "UIWhiz",
+  "schema": 1,
+  "site": "https://github.com/CrossDiyOfficial/uiwhiz",
+  "counts": {
+    "total": 125,
+    "free": 35,
+    "pro": 90
+  },
+  "license": "GPL-3.0",
+  "repository": "https://github.com/CrossDiyOfficial/uiwhiz",
+  "themes": [
+    "native-auto",
+    "glass-tinted",
+    "monochrome-pro",
+    "catppuccin",
+    "nord",
+    "gruvbox",
+    "dracula"
+  ],
+  "contrast": "high",
+  "tokens": {
+    ":root": {
+      "--uiw-radius": "12px",
+      "--uiw-radius-lg": "20px",
+      "--uiw-blur": "16px",
+      "--uiw-shadow": "0 12px 32px rgba(0, 0, 0, .18)",
+      "--uiw-duration": ".35s",
+      "--uiw-easing": "cubic-bezier(.22, 1, .36, 1)",
+      "--uiw-font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    ":root, :root[data-theme=\"native-auto\"]": {
+      "--uiw-bg": "#f7f8fa",
+      "--uiw-surface": "#ffffff",
+      "--uiw-surface-2": "#eceff3",
+      "--uiw-text": "#16191d",
+      "--uiw-text-muted": "#4d5764",
+      "--uiw-border": "#d4dae1",
+      "--uiw-accent": "#0b5fff",
+      "--uiw-accent-2": "#7c3aed",
+      "--uiw-success": "#067647",
+      "--uiw-error": "#c81e1e"
+    },
+    ":root[data-theme=\"glass-tinted\"]": {
+      "--uiw-bg": "#0e141d",
+      "--uiw-surface": "#182230",
+      "--uiw-surface-2": "#1f2d40",
+      "--uiw-text": "#eef3f9",
+      "--uiw-text-muted": "#a7b6c6",
+      "--uiw-border": "#2c3e55",
+      "--uiw-accent": "#6cb2ff",
+      "--uiw-accent-2": "#b18cff",
+      "--uiw-success": "#4ade80",
+      "--uiw-error": "#ff7a72"
+    },
+    ":root[data-theme=\"monochrome-pro\"]": {
+      "--uiw-bg": "#101010",
+      "--uiw-surface": "#1a1a1a",
+      "--uiw-surface-2": "#242424",
+      "--uiw-text": "#f4f4f4",
+      "--uiw-text-muted": "#b5b5b5",
+      "--uiw-border": "#333333",
+      "--uiw-accent": "#e8e8e8",
+      "--uiw-accent-2": "#9a9a9a",
+      "--uiw-success": "#d4d4d4",
+      "--uiw-error": "#fafafa"
+    },
+    ":root[data-theme=\"catppuccin\"]": {
+      "--uiw-bg": "#1e1e2e",
+      "--uiw-surface": "#313244",
+      "--uiw-surface-2": "#45475a",
+      "--uiw-text": "#cdd6f4",
+      "--uiw-text-muted": "#a6adc8",
+      "--uiw-border": "#585b70",
+      "--uiw-accent": "#89b4fa",
+      "--uiw-accent-2": "#cba6f7",
+      "--uiw-success": "#a6e3a1",
+      "--uiw-error": "#f38ba8"
+    },
+    ":root[data-theme=\"nord\"]": {
+      "--uiw-bg": "#2e3440",
+      "--uiw-surface": "#3b4252",
+      "--uiw-surface-2": "#434c5e",
+      "--uiw-text": "#eceff4",
+      "--uiw-text-muted": "#d8dee9",
+      "--uiw-border": "#4c566a",
+      "--uiw-accent": "#88c0d0",
+      "--uiw-accent-2": "#81a1c1",
+      "--uiw-success": "#a3be8c",
+      "--uiw-error": "#bf616a"
+    },
+    ":root[data-theme=\"gruvbox\"]": {
+      "--uiw-bg": "#282828",
+      "--uiw-surface": "#3c3836",
+      "--uiw-surface-2": "#504945",
+      "--uiw-text": "#ebdbb2",
+      "--uiw-text-muted": "#d5c4a1",
+      "--uiw-border": "#665c54",
+      "--uiw-accent": "#fabd2f",
+      "--uiw-accent-2": "#fe8019",
+      "--uiw-success": "#b8bb26",
+      "--uiw-error": "#fb4934"
+    },
+    ":root[data-theme=\"dracula\"]": {
+      "--uiw-bg": "#282a36",
+      "--uiw-surface": "#343746",
+      "--uiw-surface-2": "#44475a",
+      "--uiw-text": "#f8f8f2",
+      "--uiw-text-muted": "#bfc4e0",
+      "--uiw-border": "#44475a",
+      "--uiw-accent": "#bd93f9",
+      "--uiw-accent-2": "#ff79c6",
+      "--uiw-success": "#50fa7b",
+      "--uiw-error": "#ff5555"
+    },
+    ":root[data-contrast=\"high\"]": {
+      "--uiw-bg": "#000000",
+      "--uiw-surface": "#000000",
+      "--uiw-surface-2": "#111111",
+      "--uiw-text": "#ffffff",
+      "--uiw-text-muted": "#e8e8e8",
+      "--uiw-border": "#ffffff",
+      "--uiw-accent": "#ffd700",
+      "--uiw-accent-2": "#00ffff",
+      "--uiw-success": "#00ff88",
+      "--uiw-error": "#ff6b6b"
+    }
+  },
+  "components": [
+    {
+      "slug": "liquid-glass-card",
+      "number": 1,
+      "name": "Liquid glass card",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 16603,
+      "summary": "A refracted glass surface with a pointer-tracked specular edge.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        },
+        {
+          "var": "--uiw-refraction",
+          "label": "Refraction strength",
+          "type": "range",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 24
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-glass-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-glass-card",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-glass-card/index.html"
+    },
+    {
+      "slug": "liquid-segmented-pill",
+      "number": 2,
+      "name": "Liquid segmented pill",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 12951,
+      "summary": "Four accessible tabs with a spring-like sliding indicator.",
+      "params": [
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-segmented-pill/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-segmented-pill",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-segmented-pill/index.html"
+    },
+    {
+      "slug": "liquid-floating-dock",
+      "number": 3,
+      "name": "liquid-floating-dock",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 19613,
+      "summary": "A floating desktop launcher with proximity magnification and a gently displaced glass sheen.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-refraction",
+          "label": "Refraction strength",
+          "type": "range",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 24
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-floating-dock/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-floating-dock",
+      "source": "open-source"
+    },
+    {
+      "slug": "dynamic-island-morph",
+      "number": 4,
+      "name": "dynamic-island-morph",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 15083,
+      "summary": "A glass island that shifts between quiet time, notifications, music, and a countdown.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "default": "16px",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Island corners",
+          "type": "range",
+          "default": "20px",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/dynamic-island-morph/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/dynamic-island-morph",
+      "source": "open-source"
+    },
+    {
+      "slug": "liquid-orbital-lens",
+      "number": 5,
+      "name": "liquid-orbital-lens",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 21115,
+      "summary": "A draggable self-built WebGL2 magnifier over a detailed built-in scene.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "var": "--uiw-dispersion",
+          "label": "Chromatic dispersion",
+          "type": "range",
+          "min": 0,
+          "max": 0.05,
+          "step": 0.005,
+          "default": 0.02
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-orbital-lens/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-orbital-lens",
+      "source": "open-source"
+    },
+    {
+      "slug": "liquid-glass-popover",
+      "number": 6,
+      "name": "liquid-glass-popover",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 18375,
+      "summary": "A pinned, anchored glass popover with a droplet entrance and dependable focus handling.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "default": "16px",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Popover corners",
+          "type": "range",
+          "default": "12px",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        },
+        {
+          "var": "--uiw-refraction",
+          "label": "Refraction strength",
+          "type": "range",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 24
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-glass-popover/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-glass-popover",
+      "source": "open-source"
+    },
+    {
+      "slug": "liquid-floating-toolbar",
+      "number": 7,
+      "name": "liquid-floating-toolbar",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 14737,
+      "summary": "A little clarity. A little emphasis.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow color",
+          "type": "color",
+          "default": "#000000"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-floating-toolbar/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-floating-toolbar",
+      "source": "open-source"
+    },
+    {
+      "slug": "liquid-glass-modal",
+      "number": 8,
+      "name": "liquid-glass-modal",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 17107,
+      "summary": "A native modal dialog with a translucent, softly refracted surface.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        },
+        {
+          "var": "--uiw-refraction",
+          "label": "Refraction strength",
+          "type": "range",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "default": 24
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-glass-modal/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-glass-modal",
+      "source": "open-source"
+    },
+    {
+      "slug": "specular-border-button",
+      "number": 9,
+      "name": "Specular border button",
+      "category": "Buttons & Toggles",
+      "subclass": "component",
+      "bytes": 9414,
+      "summary": "A travelling border beam with a static accent fallback.",
+      "params": [
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/specular-border-button/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/specular-border-button",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/specular-border-button/index.html"
+    },
+    {
+      "slug": "spring-glass-toggle",
+      "number": 10,
+      "name": "Spring glass toggle",
+      "category": "Buttons & Toggles",
+      "subclass": "component",
+      "bytes": 11437,
+      "summary": "A glass switch with a springing, squashable knob.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spring-glass-toggle/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/spring-glass-toggle",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spring-glass-toggle/index.html"
+    },
+    {
+      "slug": "magnetic-cta-button",
+      "number": 11,
+      "name": "magnetic-cta-button",
+      "category": "Buttons & Toggles",
+      "subclass": "component",
+      "bytes": 11932,
+      "summary": "A call to action gently follows nearby pointers, with opposing label parallax.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/magnetic-cta-button/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/magnetic-cta-button",
+      "source": "open-source"
+    },
+    {
+      "slug": "morph-submit-button",
+      "number": 12,
+      "name": "morph-submit-button",
+      "category": "Buttons & Toggles",
+      "subclass": "component",
+      "bytes": 11454,
+      "summary": "A submit control that moves through sending, success and error states.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/morph-submit-button/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/morph-submit-button",
+      "source": "open-source"
+    },
+    {
+      "slug": "precision-damped-dial",
+      "number": 13,
+      "name": "precision-damped-dial",
+      "category": "Buttons & Toggles",
+      "subclass": "component",
+      "bytes": 13177,
+      "summary": "A tactile rotary control with angular dragging, detents, and complete slider keyboard semantics.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Readout corners",
+          "type": "range",
+          "default": "20px",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/precision-damped-dial/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/precision-damped-dial",
+      "source": "open-source"
+    },
+    {
+      "slug": "spotlight-hover-card",
+      "number": 14,
+      "name": "Spotlight hover card",
+      "category": "Cards & Containers",
+      "subclass": "component",
+      "bytes": 9777,
+      "summary": "A pointer-following spotlight illuminates a card surface and border.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spotlight-hover-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/spotlight-hover-card",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spotlight-hover-card/index.html"
+    },
+    {
+      "slug": "tilt-parallax-card",
+      "number": 15,
+      "name": "Tilt parallax card",
+      "category": "Cards & Containers",
+      "subclass": "component",
+      "bytes": 9937,
+      "summary": "A restrained 3D card with opposing glare and smooth return.",
+      "params": [
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tilt-parallax-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/tilt-parallax-card",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tilt-parallax-card/index.html"
+    },
+    {
+      "slug": "animated-bento-grid",
+      "number": 16,
+      "name": "animated-bento-grid",
+      "category": "Cards & Containers",
+      "subclass": "component",
+      "bytes": 13185,
+      "summary": "Five linked content cells in an asymmetric, responsive bento grid.",
+      "params": [
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow",
+          "type": "color",
+          "default": "#000000"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-bento-grid/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/animated-bento-grid",
+      "source": "open-source"
+    },
+    {
+      "slug": "pricing-tier-cards",
+      "number": 17,
+      "name": "pricing-tier-cards",
+      "category": "Cards & Containers",
+      "subclass": "component",
+      "bytes": 15026,
+      "summary": "Three pricing tiers with stable price rows, a billing switch, and a flowing recommended border.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corners",
+          "type": "range",
+          "default": "20px",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pricing-tier-cards/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/pricing-tier-cards",
+      "source": "open-source"
+    },
+    {
+      "slug": "draggable-card-stack",
+      "number": 18,
+      "name": "draggable-card-stack",
+      "category": "Cards & Containers",
+      "subclass": "component",
+      "bytes": 14641,
+      "summary": "A four-card deck with pointer-driven rotation, a spring release, and an accessible cycling path.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corners",
+          "type": "range",
+          "default": "20px",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow color",
+          "type": "color",
+          "default": "#16191d"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/draggable-card-stack/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/draggable-card-stack",
+      "source": "open-source"
+    },
+    {
+      "slug": "expanding-flex-gallery",
+      "number": 19,
+      "name": "expanding-flex-gallery",
+      "category": "Cards & Containers",
+      "subclass": "component",
+      "bytes": 14286,
+      "summary": "Five places to lose yourself.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/expanding-flex-gallery/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/expanding-flex-gallery",
+      "source": "open-source"
+    },
+    {
+      "slug": "before-after-compare",
+      "number": 20,
+      "name": "before-after-compare",
+      "category": "Cards & Containers",
+      "subclass": "component",
+      "bytes": 12913,
+      "summary": "One landscape. A different light.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/before-after-compare/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/before-after-compare",
+      "source": "open-source"
+    },
+    {
+      "slug": "elastic-sliding-tabs",
+      "number": 21,
+      "name": "Elastic sliding tabs",
+      "category": "Navigation & Menus",
+      "subclass": "component",
+      "bytes": 12069,
+      "summary": "Four accessible tabs with a spring-like sliding indicator.",
+      "params": [
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/elastic-sliding-tabs/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/elastic-sliding-tabs",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/elastic-sliding-tabs/index.html"
+    },
+    {
+      "slug": "scroll-morph-navbar",
+      "number": 22,
+      "name": "scroll-morph-navbar",
+      "category": "Navigation & Menus",
+      "subclass": "component",
+      "bytes": 23412,
+      "summary": "An article navigation bar that settles into a floating glass capsule on scroll.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/scroll-morph-navbar/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/scroll-morph-navbar",
+      "source": "open-source"
+    },
+    {
+      "slug": "command-palette-k",
+      "number": 23,
+      "name": "command-palette-k",
+      "category": "Navigation & Menus",
+      "subclass": "component",
+      "bytes": 15142,
+      "summary": "A searchable native command dialog with complete keyboard navigation.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/command-palette-k/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/command-palette-k",
+      "source": "open-source"
+    },
+    {
+      "slug": "morph-mega-menu",
+      "number": 24,
+      "name": "morph-mega-menu",
+      "category": "Navigation & Menus",
+      "subclass": "component",
+      "bytes": 15901,
+      "summary": "A shared navigation panel that morphs its backdrop while keeping its links stable and tappable.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Menu corners",
+          "type": "range",
+          "default": "20px",
+          "min": 8,
+          "max": 28,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow color",
+          "type": "color",
+          "default": "#16191d"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/morph-mega-menu/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/morph-mega-menu",
+      "source": "open-source"
+    },
+    {
+      "slug": "collapsible-glass-sidebar",
+      "number": 25,
+      "name": "collapsible-glass-sidebar",
+      "category": "Navigation & Menus",
+      "subclass": "component",
+      "bytes": 13928,
+      "summary": "A workspace with room to think.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow color",
+          "type": "color",
+          "default": "#000000"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/collapsible-glass-sidebar/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/collapsible-glass-sidebar",
+      "source": "open-source"
+    },
+    {
+      "slug": "radial-context-menu",
+      "number": 26,
+      "name": "radial-context-menu",
+      "category": "Navigation & Menus",
+      "subclass": "component",
+      "bytes": 16158,
+      "summary": "A fan-shaped quick action menu with keyboard roving focus and touch-safe controls.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow",
+          "type": "color",
+          "default": "#000000"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/radial-context-menu/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/radial-context-menu",
+      "source": "open-source"
+    },
+    {
+      "slug": "glass-breadcrumb-trail",
+      "number": 27,
+      "name": "glass-breadcrumb-trail",
+      "category": "Navigation & Menus",
+      "subclass": "component",
+      "bytes": 14760,
+      "summary": "Every path has a place.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-breadcrumb-trail/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-breadcrumb-trail",
+      "source": "open-source"
+    },
+    {
+      "slug": "floating-glow-input",
+      "number": 28,
+      "name": "Floating glow input",
+      "category": "Inputs & Feedback",
+      "subclass": "component",
+      "bytes": 10593,
+      "summary": "A floating label and focus glow with an accessible error demo.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/floating-glow-input/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/floating-glow-input",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/floating-glow-input/index.html"
+    },
+    {
+      "slug": "spotlight-search-input",
+      "number": 29,
+      "name": "spotlight-search-input",
+      "category": "Inputs & Feedback",
+      "subclass": "component",
+      "bytes": 14174,
+      "summary": "A keyboard-first spotlight search with filtered suggestions and reliable touch selection.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Search corners",
+          "type": "range",
+          "default": "12px",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/spotlight-search-input/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/spotlight-search-input",
+      "source": "open-source"
+    },
+    {
+      "slug": "animated-otp-input",
+      "number": 30,
+      "name": "animated-otp-input",
+      "category": "Inputs & Feedback",
+      "subclass": "component",
+      "bytes": 13421,
+      "summary": "Six accessible digit boxes with paste distribution and animated feedback.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-otp-input/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/animated-otp-input",
+      "source": "open-source"
+    },
+    {
+      "slug": "stackable-toast-queue",
+      "number": 31,
+      "name": "stackable-toast-queue",
+      "category": "Inputs & Feedback",
+      "subclass": "component",
+      "bytes": 17396,
+      "summary": "A pausable notification queue with a compact depth stack and an expanded list.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/stackable-toast-queue/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/stackable-toast-queue",
+      "source": "open-source"
+    },
+    {
+      "slug": "magnetic-vernier-scrubber",
+      "number": 32,
+      "name": "magnetic-vernier-scrubber",
+      "category": "Inputs & Feedback",
+      "subclass": "component",
+      "bytes": 14295,
+      "summary": "Find the finer point.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/magnetic-vernier-scrubber/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/magnetic-vernier-scrubber",
+      "source": "open-source"
+    },
+    {
+      "slug": "animated-tag-combobox",
+      "number": 33,
+      "name": "animated-tag-combobox",
+      "category": "Inputs & Feedback",
+      "subclass": "component",
+      "bytes": 15313,
+      "summary": "Build your own constellation.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-tag-combobox/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/animated-tag-combobox",
+      "source": "open-source"
+    },
+    {
+      "slug": "dropzone-upload-card",
+      "number": 34,
+      "name": "dropzone-upload-card",
+      "category": "Inputs & Feedback",
+      "subclass": "component",
+      "bytes": 15193,
+      "summary": "A keyboard accessible file dropzone with real local file names and simulated progress.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-success",
+          "label": "Success",
+          "type": "color",
+          "default": "#067647"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/dropzone-upload-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/dropzone-upload-card",
+      "source": "open-source"
+    },
+    {
+      "slug": "pulse-dot-grid-bg",
+      "number": 35,
+      "name": "pulse-dot-grid-bg",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "bytes": 11140,
+      "summary": "A pulsing dot field brightens around the pointer.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Grid scale",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Glow softness",
+          "type": "range",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pulse-dot-grid-bg/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/pulse-dot-grid-bg",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pulse-dot-grid-bg/index.html"
+    },
+    {
+      "slug": "aurora-mesh-bg",
+      "number": 36,
+      "name": "aurora-mesh-bg",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "bytes": 10992,
+      "summary": "Three softly drifting aurora blobs frame a readable foreground.",
+      "params": [
+        {
+          "var": "--uiw-blur",
+          "label": "Blur",
+          "type": "range",
+          "min": 16,
+          "max": 96,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Accent 2",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/aurora-mesh-bg/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/aurora-mesh-bg",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/aurora-mesh-bg/index.html"
+    },
+    {
+      "slug": "background-beams-hero",
+      "number": 37,
+      "name": "background-beams-hero",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "bytes": 11996,
+      "summary": "A readable hero framed by travelling SVG light beams or static corner cones.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Accent 2",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Blur",
+          "type": "range",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/background-beams-hero/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/background-beams-hero",
+      "source": "open-source"
+    },
+    {
+      "slug": "magnetic-particle-field",
+      "number": 38,
+      "name": "magnetic-particle-field",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "bytes": 13878,
+      "summary": "A full-bleed particle hero with magnetic repulsion, theme-aware colors, and visibility-aware rendering.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Secondary accent",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Heading glow",
+          "type": "range",
+          "default": "16px",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "default": ".35s",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ]
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/magnetic-particle-field/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/magnetic-particle-field",
+      "source": "open-source"
+    },
+    {
+      "slug": "liquid-mesh-shader-bg",
+      "number": 39,
+      "name": "liquid-mesh-shader-bg",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "bytes": 15542,
+      "summary": "A WebGL2 silk-fluid mesh background with theme-derived colors and pointer disturbance.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Accent 2",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Radius Lg",
+          "type": "range",
+          "min": 0,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-mesh-shader-bg/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-mesh-shader-bg",
+      "source": "open-source"
+    },
+    {
+      "slug": "scramble-decode-text",
+      "number": 40,
+      "name": "scramble-decode-text",
+      "category": "Text Animations",
+      "subclass": "component",
+      "bytes": 10621,
+      "summary": "A headline resolves from random glyphs, one character at a time.",
+      "params": [
+        {
+          "var": "--uiw-accent-2",
+          "label": "Accent 2",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/scramble-decode-text/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/scramble-decode-text",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/scramble-decode-text/index.html"
+    },
+    {
+      "slug": "split-spring-headline",
+      "number": 41,
+      "name": "split-spring-headline",
+      "category": "Text Animations",
+      "subclass": "component",
+      "bytes": 10493,
+      "summary": "A word-safe, bilingual headline with staggered spring lettering.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Accent 2",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/split-spring-headline/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/split-spring-headline",
+      "source": "open-source"
+    },
+    {
+      "slug": "rotating-word-flipper",
+      "number": 42,
+      "name": "rotating-word-flipper",
+      "category": "Text Animations",
+      "subclass": "component",
+      "bytes": 12601,
+      "summary": "Language that moves with you.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Secondary accent",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/rotating-word-flipper/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/rotating-word-flipper",
+      "source": "open-source"
+    },
+    {
+      "slug": "scroll-reveal-paragraph",
+      "number": 43,
+      "name": "scroll-reveal-paragraph",
+      "category": "Text Animations",
+      "subclass": "component",
+      "bytes": 12187,
+      "summary": "A scrollable reading stage that lights words progressively as they cross a reading line.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-text-muted",
+          "label": "Dim text",
+          "type": "color",
+          "default": "#4d5764"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/scroll-reveal-paragraph/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/scroll-reveal-paragraph",
+      "source": "open-source"
+    },
+    {
+      "slug": "animated-number-counter",
+      "number": 44,
+      "name": "animated-number-counter",
+      "category": "Text Animations",
+      "subclass": "component",
+      "bytes": 11308,
+      "summary": "Three formatted statistics that count up on visibility and replay.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/animated-number-counter/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/animated-number-counter",
+      "source": "open-source"
+    },
+    {
+      "slug": "theme-family-switcher",
+      "number": 45,
+      "name": "theme-family-switcher",
+      "category": "Theme Showcases",
+      "subclass": "component",
+      "bytes": 14328,
+      "summary": "Seven palette families, one usable interface, with a circular theme reveal.",
+      "params": [
+        {
+          "var": "--uiw-radius",
+          "label": "Radius",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        },
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/theme-family-switcher/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/theme-family-switcher",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/theme-family-switcher/index.html"
+    },
+    {
+      "slug": "themed-hero-showcase",
+      "number": 46,
+      "name": "themed-hero-showcase",
+      "category": "Theme Showcases",
+      "subclass": "block",
+      "bytes": 23409,
+      "summary": "A SaaS hero with a landed glass navbar, spring headline, magnetic primary action, and token-colored beams.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/themed-hero-showcase/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/themed-hero-showcase",
+      "source": "open-source"
+    },
+    {
+      "slug": "themed-dashboard-panel",
+      "number": 47,
+      "name": "themed-dashboard-panel",
+      "category": "Theme Showcases",
+      "subclass": "block",
+      "bytes": 19430,
+      "summary": "A complete analytics section combining formatted entrance counters, a spotlight bento grid, a sparkline, and labeled service health.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Accent 2",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/themed-dashboard-panel/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/themed-dashboard-panel",
+      "source": "open-source"
+    },
+    {
+      "slug": "themed-glass-auth-card",
+      "number": 48,
+      "name": "themed-glass-auth-card",
+      "category": "Theme Showcases",
+      "subclass": "block",
+      "bytes": 32459,
+      "summary": "A demo-only login/register section with an edge-lit glass card, floating labels, password visibility, and a simulated morphing submit flow.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-shadow",
+          "label": "Shadow color",
+          "type": "color",
+          "default": "#000000"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/themed-glass-auth-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/themed-glass-auth-card",
+      "source": "open-source"
+    },
+    {
+      "slug": "orbit-ring-deck",
+      "number": 49,
+      "name": "Orbit Ring Deck",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 17107,
+      "summary": "Eight glass cards on a draggable cylindrical carousel.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card rounding",
+          "type": "range",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Glass sheen",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/orbit-ring-deck/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/orbit-ring-deck",
+      "source": "open-source"
+    },
+    {
+      "slug": "voxel-wave-field",
+      "number": 50,
+      "name": "Voxel Wave Field",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 13343,
+      "summary": "An isometric voxel landscape with a corner wave and pointer ripple.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Wave color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Side color",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Cube rounding",
+          "type": "range",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "unit": "px",
+          "default": "0px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/voxel-wave-field/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/voxel-wave-field",
+      "source": "open-source"
+    },
+    {
+      "slug": "helix-steps",
+      "number": 51,
+      "name": "Helix Steps",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 15438,
+      "summary": "A five-step checkout progress indicator arranged along a helix.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Current step",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Completed step",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Node rounding",
+          "type": "range",
+          "min": 8,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/helix-steps/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/helix-steps",
+      "source": "open-source"
+    },
+    {
+      "slug": "glass-keys-grid",
+      "number": 52,
+      "name": "Glass Keys Grid",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 14051,
+      "summary": "Six tactile glass destination keys with exclusive toggle selection.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Selected key",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Glass blur",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Key rounding",
+          "type": "range",
+          "min": 8,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-keys-grid/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-keys-grid",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-keys-grid/index.html"
+    },
+    {
+      "slug": "gravity-well-field",
+      "number": 53,
+      "name": "Gravity Well Field",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 15744,
+      "summary": "A drifting field with orbit capture, elliptical trails and an idle Lissajous patrol.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Primary color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Secondary color",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Text glow",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Speed preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/gravity-well-field/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/gravity-well-field",
+      "source": "open-source"
+    },
+    {
+      "slug": "metaball-ink-reveal",
+      "number": 54,
+      "name": "Metaball Ink Reveal",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 19166,
+      "summary": "Two gradient landscapes exchanged beneath rising, merging ink droplets.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Primary color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Secondary color",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Stage corners",
+          "type": "range",
+          "min": 12,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Speed preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/metaball-ink-reveal/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/metaball-ink-reveal",
+      "source": "open-source"
+    },
+    {
+      "slug": "pixel-dissolve-card",
+      "number": 55,
+      "name": "Pixel Dissolve Card",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 17179,
+      "summary": "A round-dot cover dissolves through seeded noise and reassembles from the left edge.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Primary color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Secondary color",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Stage corners",
+          "type": "range",
+          "min": 12,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Speed preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pixel-dissolve-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/pixel-dissolve-card",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pixel-dissolve-card/index.html"
+    },
+    {
+      "slug": "point-cloud-morph",
+      "number": 56,
+      "name": "Point Cloud Morph",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 14390,
+      "summary": "A galaxy of round points gathers into NOVA, a star outline and UIW.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Primary color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Secondary color",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Text glow",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Speed preset",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/point-cloud-morph/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/point-cloud-morph",
+      "source": "open-source"
+    },
+    {
+      "slug": "generating-orb",
+      "number": 57,
+      "name": "Generating Orb",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 13675,
+      "summary": "A stateful light orb with slowly turning filaments and a settled crystal finish.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Primary glow",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Filament highlight",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Outer glow",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "16px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Pulse speed",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/generating-orb/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/generating-orb",
+      "source": "open-source"
+    },
+    {
+      "slug": "agent-orbit-console",
+      "number": 58,
+      "name": "Agent Orbit Console",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 18270,
+      "summary": "A radial command console that spatializes six agent statuses around one release core.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Core and pulse color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Busy glow",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Panel corners",
+          "type": "range",
+          "min": 12,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Orbit speed",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-orbit-console/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/agent-orbit-console",
+      "source": "open-source"
+    },
+    {
+      "slug": "waveform-composer",
+      "number": 59,
+      "name": "Waveform Composer",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 14552,
+      "summary": "A command composer that turns simulated voice input into a transcript.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Bars and send color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Mic active color",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Composer rounding",
+          "type": "range",
+          "min": 8,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": "12px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "State speed",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/waveform-composer/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/waveform-composer",
+      "source": "open-source"
+    },
+    {
+      "slug": "liquid-quota-gauge",
+      "number": 60,
+      "name": "Liquid Quota Gauge",
+      "category": "Special Shapes",
+      "subclass": "component",
+      "series": "special-shapes",
+      "bytes": 14426,
+      "summary": "A circular remaining-quota meter with liquid level, warning boil and refill glow.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Liquid color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Refill glow",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corners",
+          "type": "range",
+          "min": 12,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": "20px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Wave speed",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/liquid-quota-gauge/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/liquid-quota-gauge",
+      "source": "open-source"
+    },
+    {
+      "slug": "editorial-data-chart",
+      "number": 61,
+      "name": "Editorial Data Chart",
+      "category": "Charts & Diagrams",
+      "subclass": "component",
+      "series": "charts-diagrams",
+      "bytes": 24479,
+      "summary": "A compact editorial chart that switches one dataset between bars and lines.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Series 1 color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Series 2 color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Bar corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "default": "4px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Entrance duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/editorial-data-chart/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/editorial-data-chart",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/editorial-data-chart/index.html"
+    },
+    {
+      "slug": "flow-diagram-card",
+      "number": 62,
+      "name": "Flow Diagram Card",
+      "category": "Charts & Diagrams",
+      "subclass": "component",
+      "series": "charts-diagrams",
+      "bytes": 29614,
+      "summary": "A data-driven node-and-edge diagram card with three layouts — layered architecture, topological flow, and sequence — under a hard complexity budget.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Focus node color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Focus node 2 color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Node corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 28,
+          "step": 1,
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Entrance duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/flow-diagram-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/flow-diagram-card",
+      "source": "open-source"
+    },
+    {
+      "slug": "radar-compare-chart",
+      "number": 63,
+      "name": "Radar Compare Chart",
+      "category": "Charts & Diagrams",
+      "subclass": "component",
+      "series": "charts-diagrams",
+      "bytes": 19259,
+      "summary": "A compact polar comparison chart for up to three named series across shared axes.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Series 1 color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Series 2 color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Vertex dot radius",
+          "type": "range",
+          "min": 2,
+          "max": 6,
+          "step": 1,
+          "default": "3px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Entrance duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/radar-compare-chart/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/radar-compare-chart",
+      "source": "open-source"
+    },
+    {
+      "slug": "quadrant-scatter-chart",
+      "number": 64,
+      "name": "Quadrant Scatter Chart",
+      "category": "Charts & Diagrams",
+      "subclass": "component",
+      "series": "charts-diagrams",
+      "bytes": 18792,
+      "summary": "An effort–impact decision scatter with configurable quadrant titles and at most two focus points.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Point color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Focus point color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Point radius",
+          "type": "range",
+          "min": 3,
+          "max": 8,
+          "step": 1,
+          "default": "5px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Entrance duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/quadrant-scatter-chart/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/quadrant-scatter-chart",
+      "source": "open-source"
+    },
+    {
+      "slug": "milestone-timeline",
+      "number": 65,
+      "name": "Milestone Timeline",
+      "category": "Charts & Diagrams",
+      "subclass": "component",
+      "series": "charts-diagrams",
+      "bytes": 20025,
+      "summary": "A read-only horizontal or vertical timeline of dated milestones.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Done/current color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Current marker color",
+          "type": "color",
+          "default": "theme"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Node radius",
+          "type": "range",
+          "min": 4,
+          "max": 10,
+          "step": 1,
+          "default": "6px"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Entrance duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/milestone-timeline/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/milestone-timeline",
+      "source": "open-source"
+    },
+    {
+      "slug": "promo-announcement-bar",
+      "number": 66,
+      "name": "Promo Announcement Bar",
+      "category": "Promotions",
+      "subclass": "component",
+      "series": "promotions",
+      "bytes": 10066,
+      "summary": "A slim, dismissible announcement bar for a single promotion message with one call to action.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/promo-announcement-bar/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/promo-announcement-bar",
+      "source": "open-source"
+    },
+    {
+      "slug": "promo-countdown-timer",
+      "number": 67,
+      "name": "Promo Countdown Timer",
+      "category": "Promotions",
+      "subclass": "component",
+      "series": "promotions",
+      "bytes": 11664,
+      "summary": "A data-driven countdown to a promotion deadline, with throttled screen-reader announcements.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/promo-countdown-timer/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/promo-countdown-timer",
+      "source": "open-source"
+    },
+    {
+      "slug": "discount-badge",
+      "number": 68,
+      "name": "Discount Badge",
+      "category": "Promotions",
+      "subclass": "component",
+      "series": "promotions",
+      "bytes": 9974,
+      "summary": "A pure-CSS discount badge in three shapes — pill, corner ribbon and starburst — for product and content cards.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/discount-badge/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/discount-badge",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/discount-badge/index.html"
+    },
+    {
+      "slug": "promo-modal",
+      "number": 69,
+      "name": "Promo Modal",
+      "category": "Promotions",
+      "subclass": "component",
+      "series": "promotions",
+      "bytes": 13061,
+      "summary": "A promotional popup on the native dialog element, with timed auto-show, focus return and a glass backdrop.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/promo-modal/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/promo-modal",
+      "source": "open-source"
+    },
+    {
+      "slug": "coupon-card",
+      "number": 70,
+      "name": "Coupon Card",
+      "category": "Promotions",
+      "subclass": "component",
+      "series": "promotions",
+      "bytes": 11888,
+      "summary": "A coupon card with a perforated edge, a copyable code and an announced copy result.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".2s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/coupon-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/coupon-card",
+      "source": "open-source"
+    },
+    {
+      "slug": "sponsored-slot-card",
+      "number": 71,
+      "name": "Sponsored Slot Card",
+      "category": "Promotions",
+      "subclass": "component",
+      "series": "promotions",
+      "bytes": 13471,
+      "summary": "A fixed sponsorship slot sold by the month: the sponsor's paid creative runs inside its booked window and house material fills the slot outside it.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/sponsored-slot-card/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/sponsored-slot-card",
+      "source": "open-source"
+    },
+    {
+      "slug": "badge",
+      "number": 72,
+      "name": "Badge",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 12499,
+      "summary": "A small pill label for cards, lists and tool heads — text-only, no interaction.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/badge/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/badge",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/badge/index.html"
+    },
+    {
+      "slug": "empty-state",
+      "number": 73,
+      "name": "Empty State",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 14521,
+      "summary": "One component family for empty, error and notice states: an icon, one line of explanation and a single primary action.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Large corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/empty-state/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/empty-state",
+      "source": "open-source"
+    },
+    {
+      "slug": "basic-button",
+      "number": 74,
+      "name": "Basic Button",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 12766,
+      "summary": "The plain workhorse button family — primary, ghost and danger in two sizes.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/basic-button/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/basic-button",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/basic-button/index.html"
+    },
+    {
+      "slug": "loading-spinner",
+      "number": 75,
+      "name": "Loading Spinner",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 10746,
+      "summary": "One spinner style for the whole fleet: a 0.9s linear ring in three sizes.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-spinner-period",
+          "label": "Rotation period",
+          "type": "range",
+          "min": 0.4,
+          "max": 2,
+          "step": 0.1,
+          "unit": "s",
+          "default": "0.9s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/loading-spinner/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/loading-spinner",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/loading-spinner/index.html"
+    },
+    {
+      "slug": "glass-checkbox",
+      "number": 76,
+      "name": "Glass Checkbox",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 13534,
+      "summary": "A frosted-glass checkbox with checked, indeterminate and disabled states.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-checkbox/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-checkbox",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-checkbox/index.html"
+    },
+    {
+      "slug": "number-stepper",
+      "number": 77,
+      "name": "Number Stepper",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 13167,
+      "summary": "A frosted-glass numeric stepper with clamping, hold-to-repeat and keyboard control.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/number-stepper/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/number-stepper",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/number-stepper/index.html"
+    },
+    {
+      "slug": "glass-skeleton",
+      "number": 78,
+      "name": "Glass Skeleton",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 12285,
+      "summary": "A frosted-glass skeleton screen with a shimmer sweep and a loaded-state swap.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Shimmer period",
+          "type": "select",
+          "options": [
+            "0.6s",
+            "1.2s",
+            "2s"
+          ],
+          "default": "1.2s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-skeleton/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-skeleton",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-skeleton/index.html"
+    },
+    {
+      "slug": "glass-select",
+      "number": 79,
+      "name": "Glass Select",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 14250,
+      "summary": "A frosted-glass single-select with a listbox panel and full keyboard support.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-select/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-select",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-select/index.html"
+    },
+    {
+      "slug": "glass-dropdown-menu",
+      "number": 80,
+      "name": "Glass Dropdown Menu",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 13872,
+      "summary": "A frosted-glass dropdown menu with keyboard navigation and a disabled danger action.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-dropdown-menu/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-dropdown-menu",
+      "source": "open-source"
+    },
+    {
+      "slug": "glass-tooltip",
+      "number": 81,
+      "name": "Glass Tooltip",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 13695,
+      "summary": "A standalone frosted-glass tooltip with four placements and viewport flipping.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 8
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-tooltip/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-tooltip",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-tooltip/index.html"
+    },
+    {
+      "slug": "glass-sheet",
+      "number": 82,
+      "name": "Glass Sheet",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 13997,
+      "summary": "A frosted-glass bottom sheet with drag-to-dismiss and a centred-card wide layout.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Large corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-sheet/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-sheet",
+      "source": "open-source"
+    },
+    {
+      "slug": "glass-progress",
+      "number": 83,
+      "name": "Glass Progress",
+      "category": "Liquid Glass",
+      "subclass": "component",
+      "bytes": 12661,
+      "summary": "A frosted-glass progress bar with determinate and indeterminate modes.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-blur",
+          "label": "Backdrop blur",
+          "type": "range",
+          "min": 0,
+          "max": 32,
+          "step": 1,
+          "unit": "px",
+          "default": 16
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Duration",
+          "type": "select",
+          "options": [
+            "0.15s",
+            "0.35s",
+            "0.6s"
+          ],
+          "default": "0.35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-progress/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/glass-progress",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/glass-progress/index.html"
+    },
+    {
+      "slug": "tool-call-row",
+      "number": 84,
+      "name": "Tool Call Row",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 15958,
+      "summary": "A single row per agent tool call, with status, duration, and parameters on demand.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tool-call-row/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/tool-call-row",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tool-call-row/index.html"
+    },
+    {
+      "slug": "trust-dial",
+      "number": 85,
+      "name": "Trust Dial",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 12546,
+      "summary": "A generic three-level trust control: how much may run without asking first.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Needle animation duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/trust-dial/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/trust-dial",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/trust-dial/index.html"
+    },
+    {
+      "slug": "approval-gate",
+      "number": 86,
+      "name": "Approval Gate",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 16382,
+      "summary": "An agent approval gate: one active request at a time, the rest waiting in a queue rail.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/approval-gate/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/approval-gate",
+      "source": "open-source"
+    },
+    {
+      "slug": "streaming-text",
+      "number": 87,
+      "name": "Streaming Text",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 13179,
+      "summary": "A streaming answer container that never moves the page: reserved height, separate thinking state, throttled tokens.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Stream tick duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/streaming-text/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/streaming-text",
+      "source": "open-source"
+    },
+    {
+      "slug": "agent-branch-visualizer",
+      "number": 88,
+      "name": "Agent Branch Visualizer",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 23727,
+      "summary": "One engine for activity logs and checkpoints: parallel agent branches as swimlanes, with git-style checkpoint nodes you can roll back to.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "First focus node color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Second focus node color",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Node corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Entrance duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-branch-visualizer/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/agent-branch-visualizer",
+      "source": "open-source"
+    },
+    {
+      "slug": "site-footer",
+      "number": 89,
+      "name": "Site Footer",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 11578,
+      "summary": "A multi-column site footer block — brand/about column, link columns, a controls slot and a bottom rights row.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/site-footer/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/site-footer",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/site-footer/index.html"
+    },
+    {
+      "slug": "share-bar",
+      "number": 90,
+      "name": "Share Bar",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 11583,
+      "summary": "A share row for content pages — label, native-share button, copy-link button and share-intent links.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/share-bar/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/share-bar",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/share-bar/index.html"
+    },
+    {
+      "slug": "multiline-textarea",
+      "number": 91,
+      "name": "Multiline Textarea",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 11406,
+      "summary": "A multiline text input — the floating-label sibling of floating-glow-input (#28).",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/multiline-textarea/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/multiline-textarea",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/multiline-textarea/index.html"
+    },
+    {
+      "slug": "ad-slot",
+      "number": 92,
+      "name": "Ad Slot",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 12974,
+      "summary": "A fixed-size, CLS-safe ad slot — the TEMPLATE-STANDARD M7 template piece (gap audit C8).",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/ad-slot/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/ad-slot",
+      "source": "open-source"
+    },
+    {
+      "slug": "section-header",
+      "number": 93,
+      "name": "Section Header",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 10251,
+      "summary": "A section title block — title, optional sub-line and optional trailing action link.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/section-header/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/section-header",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/section-header/index.html"
+    },
+    {
+      "slug": "back-to-top",
+      "number": 94,
+      "name": "Back To Top",
+      "category": "Site Essentials",
+      "subclass": "component",
+      "series": "site-essentials",
+      "bytes": 10290,
+      "summary": "A glass back-to-top button for long pages (INTERACTIONS §1.2, gap audit C11).",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/back-to-top/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/back-to-top",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/back-to-top/index.html"
+    },
+    {
+      "slug": "ai-thinking-capsule",
+      "number": 95,
+      "name": "AI Thinking Capsule",
+      "category": "Mobile Interactions",
+      "subclass": "component",
+      "series": "mobile-interactions",
+      "bytes": 12069,
+      "summary": "A reasoning-stage capsule that flips through the stages of an AI reply: thinking, searching, drafting, done.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/ai-thinking-capsule/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/ai-thinking-capsule",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/ai-thinking-capsule/index.html"
+    },
+    {
+      "slug": "dynamic-island",
+      "number": 96,
+      "name": "Dynamic Island",
+      "category": "Mobile Interactions",
+      "subclass": "component",
+      "series": "mobile-interactions",
+      "bytes": 12319,
+      "summary": "A spring-morphing status pill with three states: compact, listening with a live waveform, and done with a check.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/dynamic-island/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/dynamic-island",
+      "source": "open-source"
+    },
+    {
+      "slug": "gauss-dock",
+      "number": 97,
+      "name": "Gauss Dock",
+      "category": "Mobile Interactions",
+      "subclass": "component",
+      "series": "mobile-interactions",
+      "bytes": 12243,
+      "summary": "A bottom dock whose icons magnify on a Gaussian bell curve as the pointer approaches — macOS-Dock-style physics, driven by distance.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/gauss-dock/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/gauss-dock",
+      "source": "open-source"
+    },
+    {
+      "slug": "receipt-printer",
+      "number": 98,
+      "name": "Receipt Printer",
+      "category": "Mobile Interactions",
+      "subclass": "component",
+      "series": "mobile-interactions",
+      "bytes": 12086,
+      "summary": "A thermal receipt that prints line by line, then tears off along a serrated edge and falls away with gravity.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/receipt-printer/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/receipt-printer",
+      "source": "open-source"
+    },
+    {
+      "slug": "face-scan-unlock",
+      "number": 99,
+      "name": "Face Scan Unlock",
+      "category": "Mobile Interactions",
+      "subclass": "component",
+      "series": "mobile-interactions",
+      "bytes": 12153,
+      "summary": "A viewfinder that springs inward, sweeps a scan line across the face, then bounces in a check to unlock.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/face-scan-unlock/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/face-scan-unlock",
+      "source": "open-source"
+    },
+    {
+      "slug": "odometer-amount",
+      "number": 100,
+      "name": "Odometer Amount",
+      "category": "Mobile Interactions",
+      "subclass": "component",
+      "series": "mobile-interactions",
+      "bytes": 11404,
+      "summary": "A mechanical odometer amount display: each digit rides its own wheel, settling in a staggered spring cascade.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius",
+          "label": "Corner radius",
+          "type": "range",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "default": 12
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion duration",
+          "type": "select",
+          "options": [
+            ".2s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/odometer-amount/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/odometer-amount",
+      "source": "open-source"
+    },
+    {
+      "slug": "ripple-pond-background",
+      "number": 101,
+      "name": "Ripple Pond Background",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "series": "glsl-backgrounds",
+      "bytes": 14594,
+      "summary": "A WebGL2 rain-ripple pond background: expanding rings and drifting water noise behind opaque hero copy.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Water color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Ring tint",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-intensity",
+          "label": "Effect intensity",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 60
+        },
+        {
+          "var": "--uiw-density",
+          "label": "Render scale",
+          "type": "range",
+          "min": 25,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/ripple-pond-background/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/ripple-pond-background",
+      "source": "open-source"
+    },
+    {
+      "slug": "frost-crystal-background",
+      "number": 102,
+      "name": "Frost Crystal Background",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "series": "glsl-backgrounds",
+      "bytes": 14685,
+      "summary": "A WebGL2 frost-crystal background: voronoi ice facets, fern frost and sparkle for winter and glass themes.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Ice tint",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Crystal tint",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-intensity",
+          "label": "Effect intensity",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 60
+        },
+        {
+          "var": "--uiw-density",
+          "label": "Render scale",
+          "type": "range",
+          "min": 25,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/frost-crystal-background/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/frost-crystal-background",
+      "source": "open-source"
+    },
+    {
+      "slug": "fog-light-background",
+      "number": 103,
+      "name": "Fog Light Background",
+      "category": "Backgrounds & Lighting",
+      "subclass": "component",
+      "series": "glsl-backgrounds",
+      "bytes": 14307,
+      "summary": "A WebGL2 fog-and-light background: drifting fbm fog layers with a soft god-ray glow for atmospheric heroes.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Fog tint",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-accent-2",
+          "label": "Light tint",
+          "type": "color",
+          "default": "#7c3aed"
+        },
+        {
+          "var": "--uiw-intensity",
+          "label": "Effect intensity",
+          "type": "range",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 60
+        },
+        {
+          "var": "--uiw-density",
+          "label": "Render scale",
+          "type": "range",
+          "min": 25,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "var": "--uiw-duration",
+          "label": "Motion preset",
+          "type": "select",
+          "options": [
+            ".18s",
+            ".35s",
+            ".6s"
+          ],
+          "default": ".35s"
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/fog-light-background/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/fog-light-background",
+      "source": "open-source"
+    },
+    {
+      "slug": "data-table",
+      "number": 104,
+      "name": "Data Table",
+      "category": "Enterprise Basics",
+      "subclass": "component",
+      "series": "enterprise-basics",
+      "bytes": 14157,
+      "summary": "An enterprise data table with sorting, filtering, row selection, and paging.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/data-table/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/data-table",
+      "source": "open-source"
+    },
+    {
+      "slug": "file-upload",
+      "number": 105,
+      "name": "File Upload",
+      "category": "Enterprise Basics",
+      "subclass": "component",
+      "series": "enterprise-basics",
+      "bytes": 12302,
+      "summary": "A drag-and-drop file upload queue with validation and per-file progress.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/file-upload/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/file-upload",
+      "source": "open-source"
+    },
+    {
+      "slug": "date-time-picker",
+      "number": 106,
+      "name": "Date & Time Picker",
+      "category": "Enterprise Basics",
+      "subclass": "component",
+      "series": "enterprise-basics",
+      "bytes": 12951,
+      "summary": "A date and time picker: calendar grid, time slots, confirm and clear.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/date-time-picker/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/date-time-picker",
+      "source": "open-source"
+    },
+    {
+      "slug": "pagination",
+      "number": 107,
+      "name": "Pagination",
+      "category": "Enterprise Basics",
+      "subclass": "component",
+      "series": "enterprise-basics",
+      "bytes": 11169,
+      "summary": "A pagination control with ellipsis ranges, page-size select, and jump-to-page.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pagination/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/pagination",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/pagination/index.html"
+    },
+    {
+      "slug": "form-validation",
+      "number": 108,
+      "name": "Form Validation",
+      "category": "Enterprise Basics",
+      "subclass": "component",
+      "series": "enterprise-basics",
+      "bytes": 12213,
+      "summary": "A form validation pattern set: blur-first inline errors, live forgiveness, submit summary.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/form-validation/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/form-validation",
+      "source": "open-source"
+    },
+    {
+      "slug": "tree-select",
+      "number": 109,
+      "name": "Tree Select",
+      "category": "Enterprise Basics",
+      "subclass": "component",
+      "series": "enterprise-basics",
+      "bytes": 12903,
+      "summary": "A tree select for hierarchical single choice with filter and keyboard support.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tree-select/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/tree-select",
+      "source": "open-source"
+    },
+    {
+      "slug": "autocomplete",
+      "number": 110,
+      "name": "Autocomplete",
+      "category": "Enterprise Basics",
+      "subclass": "component",
+      "series": "enterprise-basics",
+      "bytes": 12537,
+      "summary": "An autocomplete combobox with highlighting and a complete keyboard model.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/autocomplete/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/autocomplete",
+      "source": "open-source"
+    },
+    {
+      "slug": "plan-review",
+      "number": 111,
+      "name": "Plan Review",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 12537,
+      "summary": "An editable agent plan with reorder/remove/add steps and an approve-to-run flow.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/plan-review/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/plan-review",
+      "source": "open-source"
+    },
+    {
+      "slug": "decision-prompt",
+      "number": 112,
+      "name": "Decision Prompt",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11161,
+      "summary": "A pre-flight decision prompt: grouped radio questions, custom answers, and a summary.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/decision-prompt/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/decision-prompt",
+      "source": "open-source"
+    },
+    {
+      "slug": "reasoning-trail",
+      "number": 113,
+      "name": "Reasoning Trail",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 10889,
+      "summary": "A collapsible reasoning trail with plan, notes, sources, and edit sections.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/reasoning-trail/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/reasoning-trail",
+      "source": "open-source"
+    },
+    {
+      "slug": "trace-view",
+      "number": 114,
+      "name": "Trace View",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11190,
+      "summary": "A run trace waterfall with span timing, token counts, and error filtering.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/trace-view/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/trace-view",
+      "source": "open-source"
+    },
+    {
+      "slug": "run-cost",
+      "number": 115,
+      "name": "Run Cost",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11281,
+      "summary": "A run cost meter with budget cap, pause-at-cap, and simulated spend.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/run-cost/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/run-cost",
+      "source": "open-source"
+    },
+    {
+      "slug": "parallel-agents",
+      "number": 116,
+      "name": "Parallel Agents",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11403,
+      "summary": "Parallel agent lanes with per-agent progress, pause/resume, and overall status.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/parallel-agents/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/parallel-agents",
+      "source": "open-source"
+    },
+    {
+      "slug": "approval-queue",
+      "number": 117,
+      "name": "Approval Queue",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11478,
+      "summary": "An approval queue with pending/running/done filters and approve/reject actions.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/approval-queue/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/approval-queue",
+      "source": "open-source"
+    },
+    {
+      "slug": "answer-action-bar",
+      "number": 118,
+      "name": "Answer Action Bar",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11219,
+      "summary": "An answer action bar with copy, regenerate variants, rating, and read-aloud.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/answer-action-bar/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/answer-action-bar",
+      "source": "open-source"
+    },
+    {
+      "slug": "model-picker",
+      "number": 119,
+      "name": "Model Picker",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11265,
+      "summary": "A model picker with speed/quality/cost ratings and thinking-effort control.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/model-picker/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/model-picker",
+      "source": "open-source"
+    },
+    {
+      "slug": "inline-text-diff",
+      "number": 120,
+      "name": "Inline Text Diff",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11421,
+      "summary": "Inline text diff with per-change accept/reject and a live result preview.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/inline-text-diff/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/inline-text-diff",
+      "source": "open-source"
+    },
+    {
+      "slug": "terminal-stream",
+      "number": 121,
+      "name": "Terminal Stream",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11391,
+      "summary": "A streaming terminal log with pause, autoscroll toggle, clear, and copy.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/terminal-stream/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/terminal-stream",
+      "source": "open-source"
+    },
+    {
+      "slug": "citation-source",
+      "number": 122,
+      "name": "Citation Source",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11908,
+      "summary": "Numbered citations with hover/focus source cards and a stacked source list. Free tier.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/citation-source/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/citation-source",
+      "source": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/citation-source/index.html"
+    },
+    {
+      "slug": "response-versions",
+      "number": 123,
+      "name": "Response Versions",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 10590,
+      "summary": "Response version switching with restore and per-version notes.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/response-versions/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/response-versions",
+      "source": "open-source"
+    },
+    {
+      "slug": "feedback-sheet",
+      "number": 124,
+      "name": "Feedback Sheet",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 10748,
+      "summary": "A feedback sheet with reason chips, optional comment, and submitted state.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/feedback-sheet/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/feedback-sheet",
+      "source": "open-source"
+    },
+    {
+      "slug": "web-search-trail",
+      "number": 125,
+      "name": "Web Search Trail",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 11385,
+      "summary": "A web search trail with queries, found sources, relevance, and used markers.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/web-search-trail/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/web-search-trail",
+      "source": "open-source"
+    }
+  ]
+}
