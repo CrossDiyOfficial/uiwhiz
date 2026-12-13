@@ -1,0 +1,53 @@
+# UIWhiz — Biblioteca de componentes de movimiento UI amigable para IA
+
+**[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
+
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+
+> ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
+
+**125 componentes de movimiento UI listos para producción**, totalmente de código abierto bajo GPL-3.0. Sin niveles de pago ni claves de licencia: toda la biblioteca puede usarse, estudiarse, modificarse y redistribuirse bajo la GPL.
+
+Hecha para desarrolladores independientes y flujos de programación con IA: cada componente es un único archivo HTML autónomo sin dependencias (≤30 KB) que tú — o tu agente de IA — puedes copiar en cualquier proyecto y adaptar.
+
+## Por qué «amigable para IA»
+
+- **Archivo único, cero dependencias**
+- **Tokens de diseño como fuente única de verdad (variables CSS `--uiw-*`, ver design-tokens.yaml)**
+- **Especificaciones legibles por máquina: docs/DESIGN.md y docs/INTERACTIONS.md**
+- **Contrato de datos unificado (uiw-params + postMessage)**
+- **Autoverificación: node tests/validate-component.mjs valida los 125 componentes**
+- **24 componentes de interfaz para agentes de IA**
+
+## Contenido
+
+| AI Agent / Liquid glass / Cards / Inputs / Backgrounds / Navigation / Buttons / Promotions / Mobile / Text / Charts / Themes | 24/16/16/15/11/10/7/6/6/5/5/4 = **125** |
+
+Más 21 paquetes temáticos festivos (themes/) y 7 familias de temas + modo de alto contraste, respetando prefers-reduced-motion. Los componentes se prueban en sitios reales de producción y se mantienen activamente.
+
+## En producción
+
+- **[GameWebHub](https://gamewebhub.com)** — GameWebHub (gamewebhub.com) — portal multilingüe de juegos de navegador (8 idiomas)
+- **[TheToolWhiz](https://thetoolwhiz.com)** — TheToolWhiz (thetoolwhiz.com) — sitio multilingüe de herramientas en línea (8 idiomas, 240+ herramientas)
+
+## Idiomas (i18n)
+
+Nombres, resúmenes y categorías de componentes en 8 idiomas en i18n/: English (fuente), 中文, Deutsch, Português, Français, Español, 한국어, 日本語. El inglés es la fuente; los otros siete son traducción automática marcada pending native review: se agradecen correcciones por pull request.
+
+## Inicio rápido
+
+Abre cualquier componente directamente en el navegador o copia el archivo en tu proyecto y sobrescribe las variables --uiw-*.
+
+```bash
+open components/elastic-sliding-tabs/index.html
+node tests/validate-component.mjs   # 125
+node tests/validate-themes.mjs      # 21 packs, 168 checks
+```
+
+## Hoja de ruta
+
+Servidor MCP y paquetes Agent Skill (en desarrollo); más componentes de agente/empresariales; más paquetes festivos y temas.
+
+## Licencia
+
+[GPL-3.0](LICENSE) — GPL-3.0 © CrossDIY. Las versiones modificadas distribuidas deben mantener la misma licencia.
