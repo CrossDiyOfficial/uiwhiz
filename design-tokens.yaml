@@ -119,10 +119,29 @@ motion:
     "4": {css: "--uiw-dur-4", value: "500ms", reduced-motion: "0ms"}
 
   # standard → --uiw-ease；out → --uiw-ease-out；spring → --uiw-spring（仅小控件回弹）
+  # out-expo / inout-cubic = §7.1 缓动别名（2026-12-14 批一补落 yaml，此前 DESIGN 有、yaml 未落）
   easing:
     standard: {css: "--uiw-ease", value: "cubic-bezier(.32,.72,0,1)"}
     out: {css: "--uiw-ease-out", value: "cubic-bezier(.25,.8,.25,1)"}
     spring: {css: "--uiw-spring", value: "cubic-bezier(.34,1.4,.44,1)"}
+    out-expo: {css: "--uiw-ease-out-expo", value: "cubic-bezier(.16,1,.3,1)"}
+    inout-cubic: {css: "--uiw-ease-inout-cubic", value: "cubic-bezier(.65,0,.35,1)"}
+
+  # 错峰入场（INTERACTIONS G-5 / §12 编排预算）：同屏批量间隔与上限，
+  # 超上限元素直接显示；reduced-motion 时步长归零（整批瞬时）
+  stagger:
+    step: {css: "--uiw-stagger-step", value: "40ms", reduced-motion: "0ms"}
+    max: {css: "--uiw-stagger-max", value: "8"}
+
+  # JS 弹簧物理量（INTERACTIONS G-3）：JS 驱动件（滑块/开关 thumb/分段指示器）
+  # 的唯一参数源；CSS 能表达的一律用 --uiw-spring，不另起 JS
+  spring-physics:
+    stiffness: {css: "--uiw-spring-stiffness", value: "500"}
+    damping: {css: "--uiw-spring-damping", value: "32"}
+    mass: {css: "--uiw-spring-mass", value: "1"}
+
+  # 出场折扣（§7.1 出场 65–75% 的单值锚）：出场时长 = 入场 × exit-ratio
+  exit-ratio: {css: "--uiw-exit-ratio", value: "0.7"}
 
 
 # 组件层令牌（§5 阴影 / §6 玻璃 / §8 控件 / §9 安全区 / §10 断点）

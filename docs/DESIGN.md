@@ -316,6 +316,14 @@ gamewebhub 生产值打底（已上线实测），仅把主色由品牌青换回
   --uiw-ease:      cubic-bezier(.32,.72,0,1);   /* iOS 标准减速曲线 */
   --uiw-ease-out:  cubic-bezier(.25,.8,.25,1);
   --uiw-spring:    cubic-bezier(.34,1.4,.44,1); /* 弹簧近似，仅小控件回弹 */
+  --uiw-ease-out-expo:    cubic-bezier(.16,1,.3,1);  /* §7.1 别名 */
+  --uiw-ease-inout-cubic: cubic-bezier(.65,0,.35,1); /* §7.1 别名 */
+  --uiw-stagger-step: 40ms;  /* 错峰入场间隔（INTERACTIONS G-5） */
+  --uiw-stagger-max: 8;      /* 错峰上限，超出直接显示 */
+  --uiw-spring-stiffness: 500; /* JS 弹簧物理量（INTERACTIONS G-3） */
+  --uiw-spring-damping: 32;
+  --uiw-spring-mass: 1;
+  --uiw-exit-ratio: 0.7;     /* 出场时长 = 入场 × 0.7（§7.1 65–75% 单值锚） */
 }
 ```
 
@@ -533,6 +541,7 @@ HIG 硬值：**iOS 触控目标 ≥ 44×44pt；macOS 指针控件高 ≥ 28pt**�
 - 不引整机 WebGL 玻璃引擎（附录 A-6）；不打包第三方品牌设计规范随库分发（只学格式与维度）
 - 不叠玻璃（§6.2）；不自创四档之外的控件高度（§8）
 - 不写不可核实的营销文案（§13）；不收录品牌图标（§14）
+- 不全屏乱动（动效预算红线，2026-12-14 批一）：每屏主导动效 ≤ 1，装饰动效不抢信息层级；不给每个按钮/每行都加动效，动效只编码状态与因果（细则 INTERACTIONS §13 编排预算、§14 agent 状态语义）
 
 **omitted 机制**：某站不适用本文件某章时，须在该站覆盖层显式声明 `omitted: §X + 理由`，不许默默缺章。
 

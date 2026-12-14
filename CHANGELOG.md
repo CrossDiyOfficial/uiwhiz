@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.14 — Motion spec batch 1 (tokens + FLIP/orchestration/agent semantics)
+
+- design-tokens.yaml motion group: added stagger (40ms step, max 8),
+  spring physics (stiffness 500 / damping 32 / mass 1), exit-ratio 0.7,
+  and the two §7.1 easing aliases (ease-out-expo, ease-inout-cubic).
+  Values live only in the yaml; gen-tokens validates 214 declarations.
+- INTERACTIONS.md: new §12 FLIP layout animation, §13 timeline
+  orchestration budget, §14 agent state-semantics motion; motion-budget
+  red line added to DESIGN.md §16 Don'ts (one dominant motion per screen).
+
 ## 2026.12.14 — License/tier metadata cleanup
 
 - Removed retired Free/Pro tier fields from all 125 component headers,

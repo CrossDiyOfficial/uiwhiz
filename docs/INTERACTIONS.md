@@ -1,7 +1,7 @@
 # INTERACTIONS.md — 交互规范 v0.1（草案，待用户评审）
 
 > 服务对象：《建站模板标准 v1》（同目录 TEMPLATE-STANDARD.md）的模块验证；与 DESIGN.md 并排：DESIGN.md 管视觉令牌，本文件管**交互令牌 + 行为模式**。
-> 时序/曲线数值不在此重定义，一律引用 DESIGN.md §7 令牌：`--uiw-dur-1..4`、`--uiw-ease`、`--uiw-ease-out`、`--uiw-spring`。本文件只定**行为**与行为专属参数（防抖、阈值、弹簧物理量等）。
+> 时序/曲线数值不在此重定义，一律引用 DESIGN.md §7 令牌：`--uiw-dur-1..4`、`--uiw-ease`、`--uiw-ease-out`、`--uiw-spring`、`--uiw-ease-out-expo`、`--uiw-ease-inout-cubic`、`--uiw-stagger-step/max`、`--uiw-spring-stiffness/damping/mass`、`--uiw-exit-ratio`（2026-12-14 批一补落 design-tokens.yaml）。本文件只定**行为**与行为专属参数（防抖、阈值、弹簧物理量等）。
 > 出处：HIG 交互口径（apple-design-skill 核实备忘：44pt 触控 / 28pt 指针、焦点与手势原则）；liquid-glass 吸收评估（弹簧物理、按压/回弹/涟漪/滚动淡入、rAF 节流纪律、C 路线折射边界）；Glisse scroll-area 细节规格（经 DESIGN.md §6.1 转写）；UI 组件库既有动效口径。
 > 红线（全篇适用）：只动 `transform` / `opacity` 做动画；**禁止全页常驻 rAF**；任何信息与操作不得只在 hover 时出现；触控命中 ≥ `--uiw-tap-min`（DESIGN.md §8）。
 
@@ -13,9 +13,9 @@
 |---|---|---|
 | G-1 | rAF 只在运动中跑 | 弹簧/动画进行时才请求帧；静止、离屏（IntersectionObserver 不可见）、与上一帧无变化，三者任一命中即停帧（liquid-glass 节流纪律） |
 | G-2 | 按压反馈全控件统一 | 按下：`scale(.97)` + 亮度微降，`--uiw-dur-1` / `--uiw-ease-out`；松开回弹走 `--uiw-spring`。鼠标、触摸、键盘空格/回车触发同一套视觉 |
-| G-3 | JS 弹簧物理量（滑块、开关 thumb、分段指示器等 JS 驱动件） | stiffness 500 / damping 32 / mass 1（iOS 近似口径，组件库 #10 开关、#32 标尺同口径）；CSS 能表达的一律用 `--uiw-spring`，不另起 JS |
+| G-3 | JS 弹簧物理量（滑块、开关 thumb、分段指示器等 JS 驱动件） | stiffness `--uiw-spring-stiffness` 500 / damping `--uiw-spring-damping` 32 / mass `--uiw-spring-mass` 1（iOS 近似口径，数值只存 design-tokens.yaml，组件库 #10 开关、#32 标尺同口径）；CSS 能表达的一律用 `--uiw-spring`，不另起 JS |
 | G-4 | 涟漪（ripple）只给主按钮与列表行 | 从按压点扩散，`--uiw-dur-3` 内完成，颜色 `--uiw-fill-2`；玻璃件禁用涟漪（与折射层冲突），改用 G-2 按压缩放 |
-| G-5 | 滚动淡入（scroll fade-in） | 元素进视口 15% 时淡入 + 上移 8px，`--uiw-dur-3` / `--uiw-ease`；同屏批量元素按 40ms 间隔 stagger，上限 8 个，超出的直接显示 |
+| G-5 | 滚动淡入（scroll fade-in） | 元素进视口 15% 时淡入 + 上移 8px，`--uiw-dur-3` / `--uiw-ease`；同屏批量元素按 `--uiw-stagger-step`（40ms）间隔 stagger，上限 `--uiw-stagger-max`（8）个，超出的直接显示 |
 | G-6 | 动画期间输入不锁死 | 过渡中再次触发同一控件 → 以当前状态为起点反向（interruptible），不排队、不等播完 |
 
 **降级**：`prefers-reduced-motion` 时 G-2/G-4/G-5 全部取消（状态瞬时切换，时长走 DESIGN.md §11.2 的归零口径），G-3 弹簧冻结在目标值；低功耗档（DESIGN.md §12 触发条件）关 G-4/G-5，保留 G-2。
@@ -214,7 +214,55 @@
 | 浮层（§5） | 瞬时显隐 | 面板不透明 | 瞬时显隐 |
 | 骨架微光（§6.3） | 静态灰块 | 不变 | 静态灰块 |
 | Toast（§6.1） | 瞬时出现/消失 | 不透明底 | 瞬时 |
+| FLIP 布局动画（§12） | 瞬时落位，无位移 | 不变 | 瞬时落位 |
+| 编排/stagger（§13） | 整批瞬时（步长归零） | 不变 | 只保留主导动效 |
+| agent 状态语义（§14） | 静态徽标+文案，停帧 | 不变 | 停帧，保留状态色 |
 | 键盘/焦点（§8） | **不降级** | **不降级** | **不降级** |
+
+---
+
+## 12. FLIP 布局动画（2026-12-14 批一新增）
+
+布局变化（列表重排/筛选、卡片展开收起、指示器滑动、网格增删）不许跳变：用 FLIP 法自研实现（First 记录旧位 → Last 落新布局 → Invert 以 transform 倒回旧位 → Play 过渡到零），只动 `transform`/`opacity`，不引运行时动画库（零依赖红线）。
+
+| # | 规则 | 参数 |
+|---|---|---|
+| F-1 | 适用面 | 列表重排、卡片展开、Tab/分段指示器滑动（共享布局动画，指示条平滑移动并自适应文字宽度，禁消失重现/闪烁/布局抖动）、网格增删 |
+| F-2 | 时长曲线 | 位移 `--uiw-dur-3` / `--uiw-ease`；指示器滑动 300ms ease-in-out 口径（`--uiw-ease-inout-cubic`）；出场元素时长 = 入场 × `--uiw-exit-ratio` |
+| F-3 | 规模上限 | 单次 FLIP 元素 ≤ 24，超出部分瞬时落位；只测 transform 相关几何（getBoundingClientRect 批量读后批量写，禁读写交错触发强制重排） |
+| F-4 | 可中断 | 动画中再次布局变化 → 以当前视觉位置为 First 重新 FLIP（G-6），不排队、不回跳起点 |
+| F-5 | 内容保真 | FLIP 期间元素内容不缩放变形（scale 只用于展开类且 ≤ 1.04，文字不拉伸）；焦点元素位移后焦点不丢失 |
+
+**降级**：`prefers-reduced-motion` / 低功耗 → 瞬时落位（§11 总表）；无 JS 时布局直接生效，内容不依赖动画可见。
+
+## 13. Timeline 编排预算（2026-12-14 批一新增）
+
+多元素入场/场景过渡按编排预算执行，防「每个按钮每行都动」：
+
+| # | 规则 | 参数 |
+|---|---|---|
+| T-1 | 单场景总时长上限 | 入场编排总时长 ≤ 800ms（含 stagger 尾巴）；页面级 ≤ `--uiw-dur-4` + stagger 尾巴且总 ≤ 900ms |
+| T-2 | 并发上限 | 同屏同时运动元素 ≤ 12；stagger 批 ≤ `--uiw-stagger-max`（8），间隔 `--uiw-stagger-step`（40ms） |
+| T-3 | stagger 方向 | 按阅读序（左→右、上→下）或从触发点向外扩散；禁随机序、禁反阅读序；网格用行优先 |
+| T-4 | 主导动效 | 每屏主导动效 ≤ 1（DESIGN §16 动效预算红线）；其余只许 G-2 按压级微反馈，装饰动效不抢信息层级 |
+| T-5 | 因果优先 | 编排顺序须表达因果/层级（先容器后内容、先触发源后结果）；无语义的纯装饰编排不做 |
+| T-6 | 静止停帧 | 编排结束即停 rAF（G-1）；常驻循环动画只许状态语义类（§14）且离屏暂停 |
+
+**降级**：`prefers-reduced-motion` → 整批瞬时（`--uiw-stagger-step` 归零）；低功耗 → 只保留主导动效，stagger 取消。
+
+## 14. Agent 状态语义动效（2026-12-14 批一新增）
+
+AI Agent 界面（第 9 品类）的动效只编码状态，不做装饰；状态变化须同时有非动效通道（文案/徽标/颜色），动效不是唯一信息载体。
+
+| 状态 | 动效语义 | 参数 |
+|---|---|---|
+| running（运行中） | 低幅呼吸/流光指示「活着」，不抢正文 | 周期 ≥ 1.6s，幅度小；离屏/后台停帧 |
+| streaming（流式输出） | 增量内容平滑追加，光标跟随尾部 | 新块淡入 `--uiw-dur-2`；不逐字跳动、不引起布局抖动（预留行高） |
+| 待审批（awaiting approval） | 静止高亮 + 一次性入场强调，不循环闪烁 | 入场 `--uiw-dur-3` / `--uiw-spring` 一次；之后完全静止等用户 |
+| 完成（done） | 一次性收束（勾选描边/徽标落位）后静止 | ≤ `--uiw-dur-3`；不循环庆祝动画 |
+| 失败/暂停（error/paused） | 瞬时切状态色+文案，无抖动惩罚动画 | 状态切换 `--uiw-dur-1`；禁 shake 循环 |
+
+**红线**：静止即停帧（G-1）；闪烁 ≤ 3 次/秒（a11y）；`prefers-reduced-motion` 时全部改静态徽标+文案；低功耗停帧保留状态色。审批类动效不得制造催促感（无倒计时式闪烁）。
 
 ---
 
