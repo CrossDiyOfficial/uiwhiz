@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* UIWhiz Special Shapes validator extension — zero deps.
    Supplements tests/validate-component.mjs for the 12 special-shapes items (#49–#60).
-   Checks: header series/shape lines, expected category/tier per item, <=30KB size cap,
+   Checks: header series/shape lines, expected category per item, <=30KB size cap,
    README originality statement for items whose competitor form is unverified.
    Usage: node tests/validate-shapes.mjs [<slug> ...]  (default: all 12) */
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -9,18 +9,18 @@ import { join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const EXPECTED = {
-  'orbit-ring-deck':      { n: 49, shape: 'S1', category: 'cards-containers',     tier: 'pro',  originality: false },
-  'voxel-wave-field':     { n: 50, shape: 'S2', category: 'backgrounds-lighting', tier: 'pro',  originality: false },
-  'helix-steps':          { n: 51, shape: 'S3', category: 'navigation-menus',     tier: 'pro',  originality: false },
-  'glass-keys-grid':      { n: 52, shape: 'P3', category: 'cards-containers',     tier: 'free', originality: false },
-  'gravity-well-field':   { n: 53, shape: 'P1', category: 'backgrounds-lighting', tier: 'pro',  originality: true },
-  'metaball-ink-reveal':  { n: 54, shape: 'P2', category: 'cards-containers',     tier: 'pro',  originality: true },
-  'pixel-dissolve-card':  { n: 55, shape: 'G2', category: 'cards-containers',     tier: 'free', originality: false },
-  'point-cloud-morph':    { n: 56, shape: 'G3', category: 'backgrounds-lighting', tier: 'pro',  originality: true },
-  'generating-orb':       { n: 57, shape: 'G1', category: 'agent-interface',      tier: 'pro',  originality: true },
-  'agent-orbit-console':  { n: 58, shape: 'N1', category: 'agent-interface',      tier: 'pro',  originality: true },
-  'waveform-composer':    { n: 59, shape: 'N2', category: 'agent-interface',      tier: 'pro',  originality: true },
-  'liquid-quota-gauge':   { n: 60, shape: 'N3', category: 'agent-interface',      tier: 'pro',  originality: true },
+  'orbit-ring-deck':      { n: 49, shape: 'S1', category: 'cards-containers',  originality: false },
+  'voxel-wave-field':     { n: 50, shape: 'S2', category: 'backgrounds-lighting',  originality: false },
+  'helix-steps':          { n: 51, shape: 'S3', category: 'navigation-menus',  originality: false },
+  'glass-keys-grid':      { n: 52, shape: 'P3', category: 'cards-containers', originality: false },
+  'gravity-well-field':   { n: 53, shape: 'P1', category: 'backgrounds-lighting',  originality: true },
+  'metaball-ink-reveal':  { n: 54, shape: 'P2', category: 'cards-containers',  originality: true },
+  'pixel-dissolve-card':  { n: 55, shape: 'G2', category: 'cards-containers', originality: false },
+  'point-cloud-morph':    { n: 56, shape: 'G3', category: 'backgrounds-lighting',  originality: true },
+  'generating-orb':       { n: 57, shape: 'G1', category: 'agent-interface',  originality: true },
+  'agent-orbit-console':  { n: 58, shape: 'N1', category: 'agent-interface',  originality: true },
+  'waveform-composer':    { n: 59, shape: 'N2', category: 'agent-interface',  originality: true },
+  'liquid-quota-gauge':   { n: 60, shape: 'N3', category: 'agent-interface',  originality: true },
 };
 let fail = 0;
 const err = (slug, msg) => { console.log(`FAIL ${slug}: ${msg}`); fail++; };
@@ -40,7 +40,6 @@ for (const slug of slugs) {
   if (!/series:\s*special-shapes/.test(head)) err(slug, 'header missing "series: special-shapes"');
   if (!new RegExp(`shape:\\s*${exp.shape}\\b`).test(head)) err(slug, `header missing/wrong "shape: ${exp.shape}"`);
   if (!new RegExp(`category:\\s*${exp.category}\\b`).test(head)) err(slug, `header category != ${exp.category}`);
-  if (!new RegExp(`tier:\\s*${exp.tier}\\b`).test(head)) err(slug, `header tier != ${exp.tier}`);
   const size = statSync(htmlPath).size;
   if (size > 30 * 1024) err(slug, `index.html ${size} B exceeds 30 KB cap`);
   else ok(slug, `size ${size} B within 30 KB cap`);

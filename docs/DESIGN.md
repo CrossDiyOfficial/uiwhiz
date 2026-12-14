@@ -2,7 +2,7 @@
 
 > 服务对象：《建站模板标准 v1》（同目录 TEMPLATE-STANDARD.md）的 M1 模块。
 > 风格基准：Apple macOS / iOS 设计语言（HIG）。令牌前缀统一 `--uiw-*`，与 UI 组件库 CSS 变量体系同名同义。
-> 来源：apple-design-skill 核实备忘（HIG 关键数值）、开源 UI 库备忘（含 Glisse 节）、liquid-glass 吸收评估（玻璃走零 WebGL 烘焙折射路线 C）、UI 组件库定项书 v0.5（7 主题家族 + 高对比）、gamewebhub 现站 `src/assets/style.css`（生产实测值）；v0.3 增 Duoasa/Liquid-Glass-Design-Spec（MIT，macOS 26 原生 Liquid Glass 开放规范）三条细则与跨平台统一法。
+> 来源：apple-design-skill 核实备忘（HIG 关键数值）、开源 UI 库备忘（含 Glisse 节）、liquid-glass 吸收评估（玻璃走零 WebGL 烘焙折射路线 C）、UIWhiz 组件库规范（7 主题家族 + 高对比）、gamewebhub 现站 `src/assets/style.css`（生产实测值）；v0.3 增 Duoasa/Liquid-Glass-Design-Spec（MIT，macOS 26 原生 Liquid Glass 开放规范）三条细则与跨平台统一法。
 > 冲突处理：多源不一致时本文件只定一个值，冲突与取舍记在文末附录 A。
 > **跨平台 / 跨设备兼容是硬要求**（用户 2026-12-08 追加）：字体按平台原生栈、触控与指针分开定尺寸、安全区、悬停与触控的交互分工、深色 / 高对比 / 减少动态三类变体、低功耗降级值，全部在本文件内定死。
 
@@ -564,7 +564,7 @@ HIG 硬值：**iOS 触控目标 ≥ 44×44pt；macOS 指针控件高 ≥ 28pt**�
 
 ## 18. 跨平台统一（三层统一法，v0.3 新增）
 
-舰队跨 Web 站点群、OmniStudio 桌面端与将来原生壳，统一分三层、逐层定死「统什么、不统什么」，不许整包照搬也不许各搞一套：
+跨 Web 站点群、OmniStudio 桌面端与将来原生壳，统一分三层、逐层定死「统什么、不统什么」，不许整包照搬也不许各搞一套：
 
 ### 18.1 设计层——完全统一
 
@@ -588,7 +588,7 @@ HIG 硬值：**iOS 触控目标 ≥ 44×44pt；macOS 指针控件高 ≥ 28pt**�
 
 ### 18.4 OmniStudio 的位置
 
-OmniStudio 是 Tauri WebView，与 Web 舰队同属 Web 渲染技术：令牌与组件近乎直共用（同一套 `--uiw-*` + 组件库实物），只在窗口铬层（标题栏、系统菜单、托盘等原生壳部分）走平台层口径。OmniStudio 界面整改以本文件为标尺，不另立桌面规范。
+OmniStudio 是 Tauri WebView，与 Web 站点同属 Web 渲染技术：令牌与组件近乎直共用（同一套 `--uiw-*` + 组件库实物），只在窗口铬层（标题栏、系统菜单、托盘等原生壳部分）走平台层口径。OmniStudio 界面整改以本文件为标尺，不另立桌面规范。
 
 ## 19. 平台覆盖图与顺序（v0.3 追加，用户 2026-12-11 批准）
 
@@ -610,7 +610,7 @@ OmniStudio 是 Tauri WebView，与 Web 舰队同属 Web 渲染技术：令牌与
 |---|---|---|
 | A-1 | gamewebhub 生产 accent 是青 `#5eead4` + 紫 `#818cf8`；Apple 系统口径是蓝 `#0071e3/#0a84ff` | 模板默认取系统蓝（跨站统一优先）；各站品牌色走「站点覆盖层」只换 `--uiw-accent*`，gamewebhub 现站青色保留不动，回刷时再议 |
 | A-2 | 组件库变量前缀 `--uiw-*` vs gamewebhub 现站无前缀（`--bg` 等） | 模板统一 `--uiw-*`；现站回刷时做一层别名映射过渡，不许两套并行长期共存 |
-| A-7 | 组件仓实况前缀 `--ui-*` vs 本标准 `--uiw-*`（2026-12-09 8088 自查提出） | **用户 2026-12-09 15:14 裁定：定 `--uiw-*` 为唯一标准**——品牌前缀（对标 Tailwind `--tw-`、Bootstrap `--bs-` 的通行做法），且组件是卖给开发者嵌入其站点的产品，通用 `--ui-*` 有与客户站第三方变量撞名之险；迁移成本亦更低（站点侧已全量 `--uiw-*` 落地，只需组件仓一处机械改名）。组件仓在 E5 流水线批量改名 + 全量复验后，桥接层退役；改名完成前桥接层为正式过渡方案 |
+| A-7 | 组件仓实况前缀 `--ui-*` vs 本标准 `--uiw-*`（2026-12-09 自查提出） | **定 `--uiw-*` 为唯一标准**——品牌前缀（对标 Tailwind `--tw-`、Bootstrap `--bs-` 的通行做法），通用 `--ui-*` 有与宿主站第三方变量撞名之险 |
 | A-3 | HIG 原生字号（iOS 17pt / macOS 13pt）vs Web 惯例 16px vs gamewebhub 生产 15px | Web 正文定 16px；gamewebhub 15px 为存量，回刷时升 16；原生应用（OmniStudio）仍按 HIG 原值，不受本条约束 |
 | A-4 | gamewebhub 小圆角 11px、玻璃 blur 18px / saturate 1.5 | 归一为 12px / 20px / 1.6（4pt 网格与整数令牌优先），视觉差异在回刷验收时比对 |
 | A-5 | gamewebhub 断点 1080/860/600/330（个站调校） | 模板收敛为 640/768/1024/1280 四档；个站特殊布局可在站内加私有断点，但不得改公共四档语义 |
