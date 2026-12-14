@@ -18,8 +18,10 @@ you — or your AI coding agent — can copy into any project and adapt.
   component, no build step, no framework lock-in.
 - **Design tokens as the single source of truth** — every component reads
   `--uiw-*` CSS variables; the full token set lives in
-  [`design-tokens.yaml`](design-tokens.yaml) (machine-readable) and
-  [`site/assets/tokens.css`](site/assets/tokens.css).
+  [`design-tokens.yaml`](design-tokens.yaml) (machine-readable),
+  [`tokens.css`](tokens.css) (production stylesheet) and
+  [`site/assets/tokens.css`](site/assets/tokens.css) (component embed block).
+  Full map: [`docs/STANDARDS.md`](docs/STANDARDS.md).
 - **Machine-readable specs** — [`docs/DESIGN.md`](docs/DESIGN.md) and
   [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) document the design system
   and interaction rules in a form AI agents can consume directly.

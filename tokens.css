@@ -1,0 +1,484 @@
+/* ============================================================================
+   tokens.css — 建站模板标准 v1 · 设计令牌（生产版）
+   Version: 1.0.0 (2026-12-08)
+   Source of truth: design-tokens.yaml (repo root)
+   (DESIGN.md v0.3 §0/§18.1; landed 2026-12-11). All custom-property
+   declarations in this file are generated from that YAML — do not hand-edit
+   token values here; edit the YAML and run tools/gen-tokens.py to verify.
+   Non-variable rules (body, .glass, media-query declarations) are hand-kept.
+   Style baseline: Apple macOS / iOS (HIG). Token prefix: --uiw-*
+
+   How to use:
+     1. <link rel="stylesheet" href="tokens.css"> BEFORE your site stylesheet.
+     2. Style components with var(--uiw-*); never hard-code colors/sizes.
+     3. Light/dark follows the OS automatically (Native Auto). To pin a theme,
+        set <html data-theme="light"> or <html data-theme="dark">.
+     4. Set <html lang="en|zh|de|pt|fr|es|ko|ja"> — font stacks switch via :lang.
+     5. Declare <meta name="viewport" content="width=device-width,
+        viewport-fit=cover"> or the safe-area tokens stay 0.
+     6. Refraction layer (.glass-refract) is enabled by default only on
+        desktop Chrome/Edge-class browsers (see §6); force off any time with
+        <html data-refract="off">.
+     7. Legacy variable names (--bg, --text, …) are aliased onto
+        these tokens at the bottom of this file — do not use them in new code.
+
+   v1.0 scope: Native Auto + high-contrast only. Other theme families are
+   intentionally NOT included (DESIGN.md 附录 B-5).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   §1–§5, §7–§10  Base tokens — Light (Native Auto, default)
+   ------------------------------------------------------------------------- */
+:root {
+  /* §1.1 Colors — light */
+  --uiw-bg:            #f5f5f7;
+  --uiw-bg-elevated:   #ffffff;
+  --uiw-bg-secondary:  #e8e8ed;
+  --uiw-text:          #1d1d1f;
+  --uiw-text-2:        #6e6e73;
+  --uiw-text-3:        #86868b;  /* large text / decoration ONLY — never body copy */
+  --uiw-accent:        #0071e3;  /* system blue = template default (附录 B-1) */
+  --uiw-accent-hover:  #0077ed;
+  --uiw-accent-2:      #6e4bd8;  /* decorative gradient partner only */
+  --uiw-hot:           #b25e00;
+  --uiw-stroke:        rgba(0,0,0,.14);
+  --uiw-stroke-soft:   rgba(0,0,0,.08);
+  --uiw-fill:          rgba(0,0,0,.045);
+  --uiw-fill-2:        rgba(0,0,0,.08);
+  --uiw-on-accent:     #ffffff;
+  --uiw-focus:         #0071e3;
+
+  /* §5 Shadows — light */
+  --uiw-sh-1: 0 1px 2px rgba(0,0,0,.05);
+  --uiw-sh-2: 0 4px 16px rgba(0,0,0,.08);
+  --uiw-sh-3: 0 12px 40px rgba(0,0,0,.14);
+
+  /* §6 Glass — light */
+  --uiw-glass-bg:       rgba(255,255,255,.68);
+  --uiw-glass-blur:     20px;
+  --uiw-glass-saturate: 1.6;
+  --uiw-glass-stroke:   rgba(0,0,0,.08);
+
+  /* §2.1 Font stacks — zero webfonts, platform-native (merged stacks;
+     each platform resolves the first family it has, which reproduces the
+     DESIGN.md §2.1 per-platform table without UA sniffing) */
+  --uiw-font-latin: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                    "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --uiw-font-zh: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                 "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --uiw-font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI",
+                 "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  --uiw-font-ko: "Apple SD Gothic Neo", "Malgun Gothic",
+                 "Noto Sans CJK KR", sans-serif;
+  --uiw-font-family: var(--uiw-font-latin);  /* switched by :lang — see below */
+
+  /* §2.2 Type scale */
+  --uiw-fs-caption:  12px;
+  --uiw-fs-footnote: 13px;
+  --uiw-fs-subhead:  15px;
+  --uiw-fs-body:     16px;
+  --uiw-fs-headline: 17px;
+  --uiw-fs-title3:   20px;
+  --uiw-fs-title2:   22px;
+  --uiw-fs-title1:   28px;
+  --uiw-fs-display:  34px;  /* hero may be specially approved at 38px */
+  --uiw-lh-tight: 1.15;
+  --uiw-lh-body:  1.5;
+  --uiw-lh-cjk:   1.65;
+  /* Font weights: use only 400 / 600 / 700 / 800 (available on all platforms). */
+
+  /* §3 Spacing & layout (4pt grid) */
+  --uiw-sp-1: 4px;  --uiw-sp-2: 8px;   --uiw-sp-3: 12px;  --uiw-sp-4: 16px;
+  --uiw-sp-5: 20px; --uiw-sp-6: 24px;  --uiw-sp-8: 32px;  --uiw-sp-10: 40px;
+  --uiw-sp-12: 48px; --uiw-sp-16: 64px;
+  --uiw-page-pad: 22px;        /* phone override in §10 block below */
+  --uiw-content-max: 1240px;
+  --uiw-nav-h: 62px;           /* phone two-row nav: 108px (§10 block) */
+  --uiw-side-w: 228px;
+
+  /* §4 Radii (concentric rule v0.3: inner radius = max(0, outer radius − padding)) */
+  --uiw-r-xs: 8px;
+  --uiw-r-s:  12px;
+  --uiw-r-m:  16px;
+  --uiw-r-l:  22px;
+  --uiw-r-xl: 28px;
+  --uiw-r-pill: 999px;
+
+  /* §7 Motion */
+  --uiw-dur-1: 100ms;
+  --uiw-dur-2: 200ms;
+  --uiw-dur-3: 300ms;
+  --uiw-dur-4: 500ms;
+  --uiw-ease:      cubic-bezier(.32,.72,0,1);
+  --uiw-ease-out:  cubic-bezier(.25,.8,.25,1);
+  --uiw-spring:    cubic-bezier(.34,1.4,.44,1);  /* small-control rebound only */
+  --uiw-ease-out-expo:    cubic-bezier(.16,1,.3,1);   /* §7.1 alias */
+  --uiw-ease-inout-cubic: cubic-bezier(.65,0,.35,1);  /* §7.1 alias */
+  --uiw-stagger-step: 40ms;  /* batch entrance interval (INTERACTIONS G-5) */
+  --uiw-stagger-max: 8;      /* beyond this, show instantly */
+  --uiw-spring-stiffness: 500;  /* JS spring physics (INTERACTIONS G-3) */
+  --uiw-spring-damping: 32;
+  --uiw-spring-mass: 1;
+  --uiw-exit-ratio: 0.7;  /* exit duration = entrance × ratio (§7.1) */
+
+  /* §8 Control sizing — four fixed tiers (DESIGN.md v0.3 §8):
+     mini 20 / small 28 / regular 36 / large 44 (= tap-min);
+     ctl-h-touch 48 is the primary-CTA exception above large. */
+  --uiw-tap-min: 44px;
+  --uiw-ctl-h-touch: 48px;
+  --uiw-ctl-h: 36px;
+  --uiw-ctl-h-dense: 28px;
+  --uiw-ctl-h-mini: 20px;
+
+  /* §9 Safe areas (non-zero only with viewport-fit=cover) */
+  --uiw-safe-t: env(safe-area-inset-top, 0px);
+  --uiw-safe-r: env(safe-area-inset-right, 0px);
+  --uiw-safe-b: env(safe-area-inset-bottom, 0px);
+  --uiw-safe-l: env(safe-area-inset-left, 0px);
+
+  /* §10 Breakpoints (reference tokens for JS; CSS media queries must use
+     the literal values — custom properties do not work in @media conditions) */
+  --uiw-bp-phone:  640px;
+  --uiw-bp-tablet: 768px;
+  --uiw-bp-laptop: 1024px;
+  --uiw-bp-desk:   1280px;
+}
+
+/* ---------------------------------------------------------------------------
+   §2  Per-language font switching (en/zh/de/pt/fr/es/ko/ja)
+   ------------------------------------------------------------------------- */
+:root:lang(en), :root:lang(de), :root:lang(pt),
+:root:lang(fr), :root:lang(es) { --uiw-font-family: var(--uiw-font-latin); }
+:root:lang(zh) { --uiw-font-family: var(--uiw-font-zh); }
+:root:lang(ja) { --uiw-font-family: var(--uiw-font-ja); }
+:root:lang(ko) { --uiw-font-family: var(--uiw-font-ko); }
+
+body {
+  font-family: var(--uiw-font-family);
+  font-size: var(--uiw-fs-body);
+  line-height: var(--uiw-lh-body);
+}
+/* CJK: taller line-height; no Latin-style all-caps / letter stretching */
+:lang(zh) body, :lang(ja) body, :lang(ko) body { line-height: var(--uiw-lh-cjk); }
+:lang(zh) .caps, :lang(ja) .caps, :lang(ko) .caps {
+  text-transform: none; letter-spacing: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   §1.2 / §5 / §6  Dark values — OS-driven (Native Auto)
+   ------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --uiw-bg:            #070a14;
+    --uiw-bg-elevated:   #0b1020;
+    --uiw-bg-secondary:  #11172a;
+    --uiw-text:          #eef1f8;
+    --uiw-text-2:        #9aa5bd;
+    --uiw-text-3:        #6b7690;  /* large text / decoration ONLY */
+    --uiw-accent:        #0a84ff;
+    --uiw-accent-hover:  #409cff;
+    --uiw-accent-2:      #818cf8;
+    --uiw-hot:           #fbbf24;
+    --uiw-stroke:        rgba(255,255,255,.12);
+    --uiw-stroke-soft:   rgba(255,255,255,.07);
+    --uiw-fill:          rgba(255,255,255,.055);
+    --uiw-fill-2:        rgba(255,255,255,.09);
+    --uiw-on-accent:     #ffffff;
+    --uiw-focus:         #0a84ff;
+    --uiw-sh-1: 0 1px 2px rgba(0,0,0,.3);
+    --uiw-sh-2: 0 4px 16px rgba(0,0,0,.35);
+    --uiw-sh-3: 0 12px 40px rgba(0,0,0,.45);
+    --uiw-glass-bg:     rgba(9,12,24,.72);
+    --uiw-glass-stroke: rgba(255,255,255,.07);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Manual theme override — <html data-theme="dark"> / <html data-theme="light">
+   Higher specificity than the media queries above, so an explicit choice
+   always wins over the OS. (data-theme="light" re-declares the light values
+   to cancel an OS-dark media match.)
+   ------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  --uiw-bg:            #070a14;
+  --uiw-bg-elevated:   #0b1020;
+  --uiw-bg-secondary:  #11172a;
+  --uiw-text:          #eef1f8;
+  --uiw-text-2:        #9aa5bd;
+  --uiw-text-3:        #6b7690;
+  --uiw-accent:        #0a84ff;
+  --uiw-accent-hover:  #409cff;
+  --uiw-accent-2:      #818cf8;
+  --uiw-hot:           #fbbf24;
+  --uiw-stroke:        rgba(255,255,255,.12);
+  --uiw-stroke-soft:   rgba(255,255,255,.07);
+  --uiw-fill:          rgba(255,255,255,.055);
+  --uiw-fill-2:        rgba(255,255,255,.09);
+  --uiw-on-accent:     #ffffff;
+  --uiw-focus:         #0a84ff;
+  --uiw-sh-1: 0 1px 2px rgba(0,0,0,.3);
+  --uiw-sh-2: 0 4px 16px rgba(0,0,0,.35);
+  --uiw-sh-3: 0 12px 40px rgba(0,0,0,.45);
+  --uiw-glass-bg:     rgba(9,12,24,.72);
+  --uiw-glass-stroke: rgba(255,255,255,.07);
+}
+:root[data-theme="light"] {
+  --uiw-bg:            #f5f5f7;
+  --uiw-bg-elevated:   #ffffff;
+  --uiw-bg-secondary:  #e8e8ed;
+  --uiw-text:          #1d1d1f;
+  --uiw-text-2:        #6e6e73;
+  --uiw-text-3:        #86868b;
+  --uiw-accent:        #0071e3;
+  --uiw-accent-hover:  #0077ed;
+  --uiw-accent-2:      #6e4bd8;
+  --uiw-hot:           #b25e00;
+  --uiw-stroke:        rgba(0,0,0,.14);
+  --uiw-stroke-soft:   rgba(0,0,0,.08);
+  --uiw-fill:          rgba(0,0,0,.045);
+  --uiw-fill-2:        rgba(0,0,0,.08);
+  --uiw-on-accent:     #ffffff;
+  --uiw-focus:         #0071e3;
+  --uiw-sh-1: 0 1px 2px rgba(0,0,0,.05);
+  --uiw-sh-2: 0 4px 16px rgba(0,0,0,.08);
+  --uiw-sh-3: 0 12px 40px rgba(0,0,0,.14);
+  --uiw-glass-bg:       rgba(255,255,255,.68);
+  --uiw-glass-stroke:   rgba(0,0,0,.08);
+}
+
+/* ---------------------------------------------------------------------------
+   §11.2  High contrast — system-driven (prefers-contrast: more)
+   ------------------------------------------------------------------------- */
+@media (prefers-contrast: more) {
+  :root {
+    --uiw-text-2: #3f3f46;               /* light: secondary text → ≥7:1 */
+    --uiw-stroke: rgba(0,0,0,.32);
+    --uiw-fill: rgba(0,0,0,.08);
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --uiw-text-2: #c3cadb;               /* dark: secondary text → ≥7:1 */
+    --uiw-text-3: #9aa5bd;               /* weak text promoted into compliance */
+    --uiw-stroke: rgba(255,255,255,.34);
+    --uiw-fill: rgba(255,255,255,.12);
+  }
+}
+/* High contrast pinned manually (<html data-contrast="more">) — the
+   "high-contrast theme" is these same values always-on (DESIGN.md §11.2). */
+:root[data-contrast="more"] {
+  --uiw-text-2: #3f3f46;
+  --uiw-stroke: rgba(0,0,0,.32);
+  --uiw-fill: rgba(0,0,0,.08);
+}
+:root[data-theme="dark"][data-contrast="more"] {
+  --uiw-text-2: #c3cadb;
+  --uiw-text-3: #9aa5bd;
+  --uiw-stroke: rgba(255,255,255,.34);
+  --uiw-fill: rgba(255,255,255,.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-contrast="more"] {
+    --uiw-text-2: #c3cadb;
+    --uiw-text-3: #9aa5bd;
+    --uiw-stroke: rgba(255,255,255,.34);
+    --uiw-fill: rgba(255,255,255,.12);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   §6  Glass components
+   ------------------------------------------------------------------------- */
+.glass {
+  background: var(--uiw-glass-bg);
+  backdrop-filter: blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+  border: 1px solid var(--uiw-glass-stroke);
+}
+
+/* §6 Refraction layer (Route C: baked SDF displacement PNG consumed by an
+   SVG feDisplacementMap filter with id "uiw-refract", referenced via
+   backdrop-filter: url() — zero WebGL, zero resident JS).
+   Default-on scope (DESIGN.md 附录 B-4): desktop Chrome/Edge-class only.
+   CSS cannot UA-sniff, so the gate below combines the feature test with
+   desktop-class signals (fine pointer + hover + laptop breakpoint); engines
+   without backdrop-filter:url() support (Safari today, Firefox pending
+   verification) simply keep the .glass blur. Force off: <html data-refract="off">.
+   The displacement map is re-baked only when size/radius changes — never
+   during scroll or animation. */
+@supports (backdrop-filter: url("#uiw-refract")) {
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    :root:not([data-refract="off"]) .glass-refract {
+      backdrop-filter: url("#uiw-refract")
+        blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+      -webkit-backdrop-filter: url("#uiw-refract")
+        blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+    }
+  }
+}
+
+/* §6.1 Sticky glass bar — scroll details (Glisse scroll-area spec, M2):
+   1. content under the bar is refracted by the layer above (.glass-refract);
+   2. content blurs AND fades out at the bar's lower edge — fade band height
+      = 0.5 × bar height, no hard cut line;
+   3. the 1px hairline stays transparent until scroll > 0 (JS toggles
+      .is-scrolled on the bar; no rAF while idle);
+   4. the scroll container reserves the bar height (sticky placeholder or
+      padding-top: var(--uiw-nav-h)) so the scrollbar track starts below
+      the bar and never crosses the glass. */
+.glass-bar {
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--uiw-dur-2) var(--uiw-ease);
+}
+.glass-bar.is-scrolled { border-bottom-color: var(--uiw-glass-stroke); }
+.glass-bar-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
+/* ---------------------------------------------------------------------------
+   §8  Pointer-dependent control sizing
+   ------------------------------------------------------------------------- */
+@media (pointer: coarse) {  /* touch: every interactive element, touch tier */
+  button, a.btn, input, select, .chip { min-height: var(--uiw-tap-min); }
+}
+@media (pointer: fine) {    /* mouse/trackpad: dense toolbars allowed, ≥28px */
+  .dense button, .dense .chip { min-height: var(--uiw-ctl-h-dense); }
+}
+/* Hover is enhancement ONLY — nothing informational may appear on hover
+   alone; wrap all hover styles in @media (hover: hover) (site rule).
+   Inputs never below 16px (prevents iOS Safari focus auto-zoom — hard rule).
+   Focus ring: 2px, offset 2px (site rule). */
+input, select, textarea { font-size: max(16px, var(--uiw-fs-body)); }
+:focus-visible {
+  outline: 2px solid var(--uiw-focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   §10  Device tiers — layout tokens per breakpoint
+   (media conditions use literal DESIGN.md values; see §10 note in :root)
+   ------------------------------------------------------------------------- */
+@media (max-width: 1279px) {           /* Laptop 1024–1279 */
+  :root { --uiw-page-pad: 20px; --uiw-side-w: 200px; }
+}
+@media (max-width: 1023px) {           /* Tablet 768–1023: single column,
+                                          sidebar becomes a drawer */
+  :root { --uiw-page-pad: 18px; }
+}
+@media (max-width: 767px) {            /* Phone <768: two-row glass nav,
+                                          touch tier, safe areas in force */
+  :root { --uiw-page-pad: 16px; --uiw-nav-h: 108px; }
+}
+@media (max-width: 359px) {            /* Small-screen floor: icon-only brand,
+                                          nothing may overflow horizontally */
+  :root { --uiw-page-pad: 12px; }
+}
+
+/* ---------------------------------------------------------------------------
+   §11.2  Reduced motion — durations ~0, springs/parallax off, no smooth scroll
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root { --uiw-dur-1: 0ms; --uiw-dur-2: 0ms; --uiw-dur-3: 0ms; --uiw-dur-4: 0ms; --uiw-stagger-step: 0ms; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   §11.2 / §12  Reduced transparency — glass degrades to opaque
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --uiw-glass-bg: var(--uiw-bg-elevated);
+    --uiw-glass-blur: 0px;
+    --uiw-glass-saturate: 1;
+  }
+  .glass, .glass-refract {
+    background: var(--uiw-bg-elevated);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   §12  Low-power / weak-device degradation (values only — layout and
+   information structure must NOT change). Triggers: slow update frequency;
+   runtime FPS monitoring / UA lists are a site-side concern that should set
+   <html data-power="low"> for the same effect.
+   ------------------------------------------------------------------------- */
+@media (update: slow) {
+  :root {
+    --uiw-glass-blur: 10px;              /* 20px → 10px (first step down) */
+    --uiw-glass-saturate: 1;             /* 1.6 → 1.0 */
+    --uiw-sh-3: var(--uiw-sh-2);         /* large shadow drops one tier */
+  }
+  :root .glass-refract {               /* refraction layer OFF, blur remains */
+    backdrop-filter: blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+  }
+}
+:root[data-power="low"] {
+  --uiw-glass-blur: 10px;
+  --uiw-glass-saturate: 1;
+  --uiw-sh-3: var(--uiw-sh-2);
+}
+:root[data-power="low"] .glass-refract {
+  backdrop-filter: blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--uiw-glass-blur)) saturate(var(--uiw-glass-saturate));
+}
+/* Weakest tier (site opt-in, e.g. low-end Android UA list): blur → 0 with a
+   fully opaque surface; decorative multi-layer gradients collapse to the
+   flat --uiw-bg; image/cover filters off. */
+:root[data-power="minimal"] {
+  --uiw-glass-blur: 0px;
+  --uiw-glass-saturate: 1;
+  --uiw-glass-bg: var(--uiw-bg-elevated);
+  --uiw-sh-3: var(--uiw-sh-2);
+}
+:root[data-power="minimal"] .glass,
+:root[data-power="minimal"] .glass-refract {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:root[data-power="minimal"] img { filter: none; }
+
+/* ---------------------------------------------------------------------------
+   ALIAS LAYER — legacy variable names → --uiw-* tokens
+   (DESIGN.md 附录 A-2 / B-3: transitional mapping, NOT a rename. Legacy
+   names follow the active theme automatically because they reference the
+   tokens. New code must use --uiw-* names only; remove this layer once a
+   site's own stylesheet no longer references any legacy name.)
+     --bg → --uiw-bg            --bg2 → --uiw-bg-elevated
+     --glass → --uiw-fill       --glass2 → --uiw-fill-2
+     --stroke → --uiw-stroke    --stroke-soft → --uiw-stroke-soft
+     --text → --uiw-text        --muted → --uiw-text-2   --faint → --uiw-text-3
+     --accent → --uiw-accent    --accent2 → --uiw-accent-2   --hot → --uiw-hot
+     --radius → --uiw-r-m       --radius-s → --uiw-r-s
+     --nav-h → --uiw-nav-h      --side-w → --uiw-side-w      --shadow → --uiw-sh-3
+   Note: The brand teal accent is a SITE override (附录 B-1) — it
+   re-points --uiw-accent in its own layer after this file, so the legacy
+   --accent alias picks the brand color up from there.
+   ------------------------------------------------------------------------- */
+:root {
+  --bg: var(--uiw-bg);
+  --bg2: var(--uiw-bg-elevated);
+  --glass: var(--uiw-fill);
+  --glass2: var(--uiw-fill-2);
+  --stroke: var(--uiw-stroke);
+  --stroke-soft: var(--uiw-stroke-soft);
+  --text: var(--uiw-text);
+  --muted: var(--uiw-text-2);
+  --faint: var(--uiw-text-3);
+  --accent: var(--uiw-accent);
+  --accent2: var(--uiw-accent-2);
+  --hot: var(--uiw-hot);
+  --radius: var(--uiw-r-m);
+  --radius-s: var(--uiw-r-s);
+  --nav-h: var(--uiw-nav-h);
+  --side-w: var(--uiw-side-w);
+  --shadow: var(--uiw-sh-3);
+}
