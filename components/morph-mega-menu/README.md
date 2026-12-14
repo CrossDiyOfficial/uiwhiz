@@ -13,7 +13,7 @@ A shared navigation panel that morphs its backdrop while keeping its links stabl
 
 ## Component
 
-**morph-mega-menu** — A shared navigation panel that morphs its backdrop while keeping its links stable and tappable. Category: `navigation-menus`. Original implementation, GPL-3.0.
+**morph-mega-menu** — A shared navigation panel that morphs its backdrop while keeping its links stable and tappable. Category: `navigation-menus`. Tier: Pro. Original MIT implementation.
 
 ## Design tokens
 

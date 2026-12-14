@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /* UIWhiz Special Shapes validator extension — zero deps.
    Supplements tests/validate-component.mjs for the 12 special-shapes items (#49–#60).
    Checks: header series/shape lines, expected category per item, <=30KB size cap,
@@ -7,7 +8,7 @@
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const EXPECTED = {
   'orbit-ring-deck':      { n: 49, shape: 'S1', category: 'cards-containers',  originality: false },
   'voxel-wave-field':     { n: 50, shape: 'S2', category: 'backgrounds-lighting',  originality: false },

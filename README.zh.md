@@ -2,11 +2,11 @@
 
 **[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 > ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
 
-**128 个可直接上生产的 UI 动效组件**, 完全开源，GPL-3.0 许可。无付费档、无许可证密钥——整库可按 GPL 自由使用、研究、修改与再分发。
+**128 个可直接上生产的 UI 动效组件**, 完全开源，Apache-2.0 宽松开源许可。无付费档、无许可证密钥——支持商业 Web、macOS 与 iOS App Store 项目自由使用、修改与分发。
 
 面向独立开发者与 AI 编程工作流：每个组件都是单文件、零依赖（≤30 KB）的自包含 HTML，你或你的 AI 编程助手可直接复制进任何项目改造。
 
@@ -71,4 +71,4 @@ MCP 服务与 Agent Skill 分发包（开发中）；更多 Agent/企业组件�
 
 ## 许可证
 
-[GPL-3.0](LICENSE) — GPL-3.0 © CrossDIY。分发修改版须保持同一许可证。
+[Apache-2.0](LICENSE) — Apache-2.0 © CrossDIY。允许商业闭源与 App Store 分发（保留版权与许可声明即可）。

@@ -1,61 +1,109 @@
-/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
-   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
-   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
-   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+/* UIWhiz canonical component theme tokens — GENERATED from design-tokens.yaml.
+   Themes (data-theme): native-auto (default, OS dark-aware) / dark / light / editorial /
+   glass-tinted / monochrome-pro / catppuccin / nord / gruvbox / dracula.
+   High contrast: data-contrast="high" or data-contrast="more".
+   Contrast: text/bg, text-muted/bg, and on-accent/accent >= 4.5:1 in every theme. */
 :root {
   --uiw-radius: 12px;
-  --uiw-radius-lg: 20px;
+  --uiw-radius-lg: 22px;
+  --uiw-r-xs: 8px;
+  --uiw-r-s: 12px;
+  --uiw-r-m: 16px;
+  --uiw-r-l: 22px;
+  --uiw-r-pill: 999px;
   --uiw-blur: 16px;
-  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
-  --uiw-duration: .35s;
-  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
-  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --uiw-shadow: 0 4px 16px rgba(0,0,0,.08);
+  --uiw-duration: 300ms;
+  --uiw-easing: cubic-bezier(.32,.72,0,1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
-:root, :root[data-theme="native-auto"] {
-  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
-  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
-  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+:root, :root[data-theme="native-auto"], :root[data-theme="light"] {
+  --uiw-bg: #f5f5f7; --uiw-bg-elevated: #ffffff; --uiw-bg-secondary: #e8e8ed;
+  --uiw-surface: #ffffff; --uiw-surface-2: #e8e8ed;
+  --uiw-text: #1d1d1f; --uiw-text-2: #5c5c61; --uiw-text-muted: #5c5c61;
+  --uiw-stroke: #d4dae1; --uiw-border: #d4dae1;
+  --uiw-accent: #0071e3; --uiw-on-accent: #ffffff; --uiw-accent-2: #6e4bd8;
   --uiw-success: #067647; --uiw-error: #c81e1e;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]), :root[data-theme="native-auto"] {
+    --uiw-bg: #070a14; --uiw-bg-elevated: #0b1020; --uiw-bg-secondary: #11172a;
+    --uiw-surface: #0b1020; --uiw-surface-2: #11172a;
+    --uiw-text: #eef1f8; --uiw-text-2: #9aa5bd; --uiw-text-muted: #9aa5bd;
+    --uiw-stroke: rgba(255,255,255,.12); --uiw-border: rgba(255,255,255,.12);
+    --uiw-accent: #3b9eff; --uiw-on-accent: #05192e; --uiw-accent-2: #818cf8;
+    --uiw-success: #34d399; --uiw-error: #fb7185;
+  }
+}
+:root[data-theme="dark"] {
+  --uiw-bg: #070a14; --uiw-bg-elevated: #0b1020; --uiw-bg-secondary: #11172a;
+  --uiw-surface: #0b1020; --uiw-surface-2: #11172a;
+  --uiw-text: #eef1f8; --uiw-text-2: #9aa5bd; --uiw-text-muted: #9aa5bd;
+  --uiw-stroke: #232c42; --uiw-border: #232c42;
+  --uiw-accent: #3b9eff; --uiw-on-accent: #05192e; --uiw-accent-2: #818cf8;
+  --uiw-success: #34d399; --uiw-error: #fb7185;
+}
+:root[data-theme="editorial"] {
+  --uiw-bg: #faf8f4; --uiw-bg-elevated: #ffffff; --uiw-bg-secondary: #f1ede4;
+  --uiw-surface: #ffffff; --uiw-surface-2: #f1ede4;
+  --uiw-text: #141413; --uiw-text-2: #57534e; --uiw-text-muted: #57534e;
+  --uiw-stroke: #dfd9cc; --uiw-border: #dfd9cc;
+  --uiw-accent: #8c621f; --uiw-on-accent: #ffffff; --uiw-accent-2: #57534e;
+  --uiw-success: #067647; --uiw-error: #b42318;
+}
 :root[data-theme="glass-tinted"] {
-  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
-  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
-  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-bg: #0e141d; --uiw-bg-elevated: #182230; --uiw-bg-secondary: #1f2d40;
+  --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-2: #a7b6c6; --uiw-text-muted: #a7b6c6;
+  --uiw-stroke: #2c3e55; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-on-accent: #071526; --uiw-accent-2: #b18cff;
   --uiw-success: #4ade80; --uiw-error: #ff7a72;
 }
 :root[data-theme="monochrome-pro"] {
-  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
-  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
-  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-bg: #101010; --uiw-bg-elevated: #1a1a1a; --uiw-bg-secondary: #242424;
+  --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-2: #b5b5b5; --uiw-text-muted: #b5b5b5;
+  --uiw-stroke: #333333; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-on-accent: #101010; --uiw-accent-2: #9a9a9a;
   --uiw-success: #d4d4d4; --uiw-error: #fafafa;
 }
 :root[data-theme="catppuccin"] {
-  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
-  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
-  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-bg: #1e1e2e; --uiw-bg-elevated: #313244; --uiw-bg-secondary: #45475a;
+  --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-2: #a6adc8; --uiw-text-muted: #a6adc8;
+  --uiw-stroke: #585b70; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-on-accent: #11111b; --uiw-accent-2: #cba6f7;
   --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
 }
 :root[data-theme="nord"] {
-  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
-  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
-  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-bg: #2e3440; --uiw-bg-elevated: #3b4252; --uiw-bg-secondary: #434c5e;
+  --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-2: #d8dee9; --uiw-text-muted: #d8dee9;
+  --uiw-stroke: #4c566a; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-on-accent: #1c222c; --uiw-accent-2: #81a1c1;
   --uiw-success: #a3be8c; --uiw-error: #bf616a;
 }
 :root[data-theme="gruvbox"] {
-  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
-  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
-  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-bg: #282828; --uiw-bg-elevated: #3c3836; --uiw-bg-secondary: #504945;
+  --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-2: #d5c4a1; --uiw-text-muted: #d5c4a1;
+  --uiw-stroke: #665c54; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-on-accent: #1d2021; --uiw-accent-2: #fe8019;
   --uiw-success: #b8bb26; --uiw-error: #fb4934;
 }
 :root[data-theme="dracula"] {
-  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
-  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
-  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-bg: #282a36; --uiw-bg-elevated: #343746; --uiw-bg-secondary: #44475a;
+  --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-2: #bfc4e0; --uiw-text-muted: #bfc4e0;
+  --uiw-stroke: #44475a; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-on-accent: #16171f; --uiw-accent-2: #ff79c6;
   --uiw-success: #50fa7b; --uiw-error: #ff5555;
 }
-:root[data-contrast="high"] {
-  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
-  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
-  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+:root[data-contrast="high"], :root[data-contrast="more"] {
+  --uiw-bg: #000000; --uiw-bg-elevated: #000000; --uiw-bg-secondary: #111111;
+  --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-2: #e8e8e8; --uiw-text-muted: #e8e8e8;
+  --uiw-stroke: #ffffff; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-on-accent: #000000; --uiw-accent-2: #00ffff;
   --uiw-success: #00ff88; --uiw-error: #ff6b6b;
 }

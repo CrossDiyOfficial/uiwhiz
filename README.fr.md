@@ -2,11 +2,11 @@
 
 **[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 > ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
 
-**128 composants d'animation UI prêts pour la production**, entièrement open source sous GPL-3.0. Aucun palier payant, aucune clé de licence — toute la bibliothèque peut être utilisée, étudiée, modifiée et redistribuée sous la GPL.
+**128 composants d'animation UI prêts pour la production**, entièrement open source sous Apache-2.0. Aucun palier payant, aucune clé de licence — toute la bibliothèque peut être utilisée, étudiée, modifiée et redistribuée sous la GPL.
 
 Conçue pour les développeurs indépendants et les workflows de codage IA : chaque composant est un fichier HTML unique et autonome, sans dépendances (≤30 Ko), que vous — ou votre agent IA — pouvez copier dans n'importe quel projet et adapter.
 
@@ -71,4 +71,4 @@ Serveur MCP et packages Agent Skill (en développement) ; plus de composants age
 
 ## Licence
 
-[GPL-3.0](LICENSE) — GPL-3.0 © CrossDIY. Les versions modifiées distribuées doivent conserver la même licence.
+[Apache-2.0](LICENSE) — Apache-2.0 © CrossDIY. Licence permissive — adaptée aux projets commerciaux web, macOS et iOS App Store.

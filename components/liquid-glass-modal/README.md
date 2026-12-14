@@ -16,7 +16,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Liquid Glass Modal** — A native modal dialog with a translucent, softly refracted surface. Category: `liquid-glass`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
+**Liquid Glass Modal** — A native modal dialog with a translucent, softly refracted surface. Category: `liquid-glass`. Original implementation, Apache-2.0. The following sections are the AI Rebuild Pack.
 
 
 True refraction (glass batch, 2026-12-09): the component bakes a rounded-rect SDF displacement field to a PNG data URL at load (re-baked on resize) and applies it with `feDisplacementMap` + `backdrop-filter: url(#uiw-refract)`, so the backdrop bends the real page behind the glass. Feature detection gates it — where `backdrop-filter: url()` is unsupported the component keeps its blur-only glass and sets `data-refract="off"`. Refraction technique inspired by bilalgursen/liquid-glass (MIT).

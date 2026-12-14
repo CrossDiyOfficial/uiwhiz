@@ -13,7 +13,7 @@ Every path has a place.
 
 ## Component
 
-**glass-breadcrumb-trail** — Every path has a place. Category: `navigation-menus`. Pro component. Original implementation, GPL-3.0.
+**glass-breadcrumb-trail** — Every path has a place. Category: `navigation-menus`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

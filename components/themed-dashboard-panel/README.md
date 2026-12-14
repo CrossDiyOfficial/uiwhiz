@@ -25,7 +25,7 @@ The following source files were opened and their actual markup, rules and logic 
 
 ## Component
 
-Name: `themed-dashboard-panel`. Category: `theme-showcases`. Subclass: block. Purpose: A complete analytics section combining formatted entrance counters, a spotlight bento grid, a sparkline, and labeled service health.
+Name: `themed-dashboard-panel`. Category: `theme-showcases`. Tier: Pro. Subclass: block. Purpose: A complete analytics section combining formatted entrance counters, a spotlight bento grid, a sparkline, and labeled service health.
 
 ## Design tokens
 

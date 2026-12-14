@@ -13,7 +13,7 @@ An isometric voxel landscape with a corner wave and pointer ripple.
 
 ## Component
 
-voxel-wave-field: An isometric voxel landscape with a corner wave and pointer ripple. Category: `backgrounds-lighting`. Original implementation, GPL-3.0; no competitor code.
+voxel-wave-field: An isometric voxel landscape with a corner wave and pointer ripple. Category: `backgrounds-lighting`. Original implementation, Apache-2.0; no competitor code.
 
 ## Design tokens
 

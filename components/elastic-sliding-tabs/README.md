@@ -14,7 +14,7 @@ Defaults are the native-auto values; theme changes can change color defaults. Ra
 
 ## Component
 
-**Elastic sliding tabs** — Four accessible tabs with a spring-like sliding indicator. Category: `navigation-menus`. Original implementation, GPL-3.0.
+**Elastic sliding tabs** — Four accessible tabs with a spring-like sliding indicator. Category: `navigation-menus`. Original implementation, Apache-2.0.
 
 ## Design tokens
 

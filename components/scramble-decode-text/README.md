@@ -14,7 +14,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Scramble Decode Text** — A headline resolves from random glyphs, one character at a time. Category: `text-animations`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
+**Scramble Decode Text** — A headline resolves from random glyphs, one character at a time. Category: `text-animations`. Original implementation, Apache-2.0. The following sections are the AI Rebuild Pack.
 
 ## Design tokens
 

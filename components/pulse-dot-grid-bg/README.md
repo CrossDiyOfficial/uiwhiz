@@ -15,7 +15,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Pulse Dot Grid Bg** — A pulsing dot field brightens around the pointer. Category: `backgrounds-lighting`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
+**Pulse Dot Grid Bg** — A pulsing dot field brightens around the pointer. Category: `backgrounds-lighting`. Original implementation, Apache-2.0. The following sections are the AI Rebuild Pack.
 
 ## Design tokens
 

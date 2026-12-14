@@ -15,7 +15,7 @@ Defaults refer to native-auto; theme changes update inherited tokens, while post
 
 ## Component
 
-**scroll-morph-navbar** — An article navigation bar that settles into a floating glass capsule on scroll. Category: `navigation-menus`. License: GPL-3.0.
+**scroll-morph-navbar** — An article navigation bar that settles into a floating glass capsule on scroll. Category: `navigation-menus`. Tier: Pro. License: MIT.
 
 ## Design tokens
 

@@ -13,7 +13,7 @@ A little clarity. A little emphasis.
 
 ## Component
 
-**liquid-floating-toolbar** — A little clarity. A little emphasis. Category: `liquid-glass`. Pro component. Original implementation, GPL-3.0.
+**liquid-floating-toolbar** — A little clarity. A little emphasis. Category: `liquid-glass`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

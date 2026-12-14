@@ -13,7 +13,7 @@ Eight glass cards on a draggable cylindrical carousel.
 
 ## Component
 
-orbit-ring-deck: Eight glass cards on a draggable cylindrical carousel. Category: `cards-containers`. Original implementation, GPL-3.0; no competitor code.
+orbit-ring-deck: Eight glass cards on a draggable cylindrical carousel. Category: `cards-containers`. Original implementation, Apache-2.0; no competitor code.
 
 ## Design tokens
 

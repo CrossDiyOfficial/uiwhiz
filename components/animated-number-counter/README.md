@@ -14,7 +14,7 @@ Defaults refer to native-auto; theme changes update inherited tokens, while post
 
 ## Component
 
-**animated-number-counter** — Three formatted statistics that count up on visibility and replay. Category: `text-animations`. License: GPL-3.0.
+**animated-number-counter** — Three formatted statistics that count up on visibility and replay. Category: `text-animations`. Tier: Pro. License: MIT.
 
 ## Design tokens
 

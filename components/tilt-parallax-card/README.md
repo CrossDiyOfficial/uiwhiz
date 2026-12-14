@@ -14,7 +14,7 @@ Defaults are the native-auto values; theme changes can change color defaults. Ra
 
 ## Component
 
-**Tilt parallax card** — A restrained 3D card with opposing glare and smooth return. Category: `cards-containers`. Original implementation, GPL-3.0.
+**Tilt parallax card** — A restrained 3D card with opposing glare and smooth return. Category: `cards-containers`. Original implementation, Apache-2.0.
 
 ## Design tokens
 

@@ -14,7 +14,7 @@ Defaults are the native-auto values; theme changes can change color defaults. Ra
 
 ## Component
 
-**Spotlight hover card** — A pointer-following spotlight illuminates a card surface and border. Category: `cards-containers`. Original implementation, GPL-3.0.
+**Spotlight hover card** — A pointer-following spotlight illuminates a card surface and border. Category: `cards-containers`. Original implementation, Apache-2.0.
 
 ## Design tokens
 

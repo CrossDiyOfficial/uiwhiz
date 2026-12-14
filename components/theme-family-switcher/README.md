@@ -14,7 +14,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Theme Family Switcher** — Seven palette families, one usable interface, with a circular theme reveal. Category: `theme-showcases`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
+**Theme Family Switcher** — Seven palette families, one usable interface, with a circular theme reveal. Category: `theme-showcases`. Original implementation, Apache-2.0. The following sections are the AI Rebuild Pack.
 
 ## Design tokens
 

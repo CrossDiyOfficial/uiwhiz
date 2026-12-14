@@ -29,7 +29,12 @@
   function reducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
+  function holidayMode() {
+    var attr = document.documentElement && document.documentElement.getAttribute('data-holiday-mode');
+    return attr || window.UIW_HOLIDAY_MODE || 'full';
+  }
   function autoOk() {
+    if (holidayMode() === 'off') return false;
     if (reducedMotion()) return false;
     if (navigator.connection && navigator.connection.saveData) return false;
     if (!navigator.hardwareConcurrency || navigator.hardwareConcurrency <= 2) return false;
@@ -39,6 +44,7 @@
   }
   function build() {
     if (document.getElementById(ROOT_ID)) return;
+    var mode = holidayMode();
     var style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = CSS;
@@ -46,6 +52,7 @@
     var root = document.createElement('div');
     root.id = ROOT_ID;
     root.setAttribute('aria-hidden', 'true');
+    if (mode === 'subtle') root.style.opacity = '0.45';
     var garland = document.createElement('div');
     garland.className = 'uiw-xmas-garland';
     var count = Math.max(8, Math.floor(window.innerWidth / 90));
@@ -54,13 +61,17 @@
       bulb.className = 'uiw-xmas-bulb';
       garland.appendChild(bulb);
     }
-    canvas = document.createElement('canvas');
     root.appendChild(garland);
-    root.appendChild(canvas);
+    if (mode !== 'subtle') {
+      canvas = document.createElement('canvas');
+      root.appendChild(canvas);
+    }
     document.body.appendChild(root);
-    ctx = canvas.getContext('2d');
-    resize();
-    seed();
+    if (canvas) {
+      ctx = canvas.getContext('2d');
+      resize();
+      seed();
+    }
   }
   function resize() {
     if (!canvas) return;
@@ -108,7 +119,7 @@
     build();
     enabled = true;
     document.getElementById(ROOT_ID).style.display = '';
-    if (!raf) raf = requestAnimationFrame(frame);
+    if (ctx && !raf) raf = requestAnimationFrame(frame);
   }
   function disable() {
     enabled = false;
@@ -121,7 +132,7 @@
     if (document.hidden) {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
-    } else if (enabled && !raf) {
+    } else if (enabled && ctx && !raf) {
       raf = requestAnimationFrame(frame);
     }
   });

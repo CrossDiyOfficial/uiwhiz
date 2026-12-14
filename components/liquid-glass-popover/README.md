@@ -14,7 +14,7 @@ A pinned, anchored glass popover with a droplet entrance and dependable focus ha
 
 ## Component
 
-**liquid-glass-popover** — A pinned, anchored glass popover with a droplet entrance and dependable focus handling. Category: `liquid-glass`. Original implementation, GPL-3.0.
+**liquid-glass-popover** — A pinned, anchored glass popover with a droplet entrance and dependable focus handling. Category: `liquid-glass`. Tier: Pro. Original MIT implementation.
 
 
 True refraction (glass batch, 2026-12-09): the component bakes a rounded-rect SDF displacement field to a PNG data URL at load (re-baked on resize) and applies it with `feDisplacementMap` + `backdrop-filter: url(#uiw-refract)`, so the backdrop bends the real page behind the glass. Feature detection gates it — where `backdrop-filter: url()` is unsupported the component keeps its blur-only glass and sets `data-refract="off"`. Refraction technique inspired by bilalgursen/liquid-glass (MIT).

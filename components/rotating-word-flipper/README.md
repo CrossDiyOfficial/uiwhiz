@@ -12,7 +12,7 @@ Language that moves with you.
 
 ## Component
 
-**rotating-word-flipper** — Language that moves with you. Category: `text-animations`. Pro component. Original implementation, GPL-3.0.
+**rotating-word-flipper** — Language that moves with you. Category: `text-animations`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

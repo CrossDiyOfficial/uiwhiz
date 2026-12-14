@@ -1,6 +1,6 @@
 # DESIGN.md — 设计令牌规范 v0.3
 
-> 服务对象：《建站模板标准 v1》（同目录 TEMPLATE-STANDARD.md）的 M1 模块。
+> Scope: UIWhiz Cross-Platform Design Token & Visual Language Specification (Web CSS + Apple SwiftUI).
 > 风格基准：Apple macOS / iOS 设计语言（HIG）。令牌前缀统一 `--uiw-*`，与 UI 组件库 CSS 变量体系同名同义。
 > 来源：apple-design-skill 核实备忘（HIG 关键数值）、开源 UI 库备忘（含 Glisse 节）、liquid-glass 吸收评估（玻璃走零 WebGL 烘焙折射路线 C）、UIWhiz 组件库规范（7 主题家族 + 高对比）、gamewebhub 现站 `src/assets/style.css`（生产实测值）；v0.3 增 Duoasa/Liquid-Glass-Design-Spec（MIT，macOS 26 原生 Liquid Glass 开放规范）三条细则与跨平台统一法。
 > 冲突处理：多源不一致时本文件只定一个值，冲突与取舍记在文末附录 A。
@@ -10,7 +10,7 @@
 
 ## 0. 机器可读令牌层（v0.2 新增，T1）
 
-`design-tokens.yaml`（`~/workspace/site-template/design-tokens.yaml`，与 tokens.css 同目录）是**令牌唯一真源**；tokens.css 的全部变量声明是生成物，由 `site-template/tools/gen-tokens.py` 生成 / 校验，生成物不手改——改令牌先改 YAML，再跑脚本校验（不一致非零退出）。
+`design-tokens.yaml`（仓库根目录 `design-tokens.yaml`，由 `node tools/gen-tokens.mjs` 编译产出 `tokens.css`、`site/assets/tokens.css`、`dist/apple/UIWhizTokens.swift` 与 `dist/tokens.json`）是**令牌唯一真源**；tokens.css 的全部变量声明是生成物，由 `site-template/tools/gen-tokens.py` 生成 / 校验，生成物不手改——改令牌先改 YAML，再跑脚本校验（不一致非零退出）。
 
 > **现状（2026-12-11 已落地，用户同日批准补建）**：YAML 真源已按现行 tokens.css 全量补建——80 枚 `--uiw-*` 令牌 + 17 枚 gamewebhub 别名，22 个上下文（基底 / 深色 / 高对比 / 断点档 / 减少动态与透明 / 低功耗降级 / 语言切换）共 205 条声明与 tokens.css 逐枚校验一致。§18.1 的跨平台生成以此文件为准；tokens.css 中非变量规则（body、.glass、媒体查询普通声明）仍手写维护，不在生成范围。
 
@@ -542,6 +542,15 @@ HIG 硬值：**iOS 触控目标 ≥ 44×44pt；macOS 指针控件高 ≥ 28pt**�
 - 不叠玻璃（§6.2）；不自创四档之外的控件高度（§8）
 - 不写不可核实的营销文案（§13）；不收录品牌图标（§14）
 - 不全屏乱动（动效预算红线，2026-12-14 批一）：每屏主导动效 ≤ 1，装饰动效不抢信息层级；不给每个按钮/每行都加动效，动效只编码状态与因果（细则 INTERACTIONS §13 编排预算、§14 agent 状态语义）
+- **去 AI 模板味构图七条红线（v0.4 新增，吸收 `gemini-frontend-design` 并固化）**：
+  1. **禁眉标胶囊（Eyebrow）**：段落直接以 `<h1>`/`<h2>` 开篇，禁止在标题上方顶 `ALL CAPS` 胶囊或细线眉标。
+  2. **禁卡片内非交互装饰 Tag / Badge**：卡片类别与元信息用克制的纯文字排版层级表达，胶囊/边框只留给真实交互控件或数据表语义状态。
+  3. **禁 Hero 底部 KPI 统计条与 `Replay` 按钮**：商业门户 Hero 保持一句直击价值的标题 + 1–2 行 ≤ 25 词副文 + 单一主 CTA，严禁在 Hero 底部垫 `3-4` 列数字块。
+  4. **工具页零营销 Hero**：工具站、控制台、文档与目录页（如 CADQuote、PropGuard、TheToolWhiz）必须直入工作台或搜索/列表本体，严禁把功能压到营销 Banner 下面。
+  5. **禁按钮墙与卡片套娃**：每张卡片或区块最多 1 个实心主 CTA（次要操作用克制描边或纯文字链接），禁止双同权高亮实心按钮并排；优先用留白和 `1px` 发丝分割线分组，不套三层圆角框。
+  6. **正文 3 档字号纪律 + 禁用 `transition: all`**：正文字号严格收敛在 3 档内，数字统一 `font-variant-numeric: tabular-nums`；所有过渡动画必须显式指定属性，严禁 `transition: all`。
+  7. **节日覆盖层非侵入红线**：商业门户与工具站默认启用 `data-holiday-mode="subtle"`（严禁全屏遮字飘雪粒子，严禁在工具页顶部插入挤占首屏的倒计时框），所有节日色板必须通过 `accent`/`on-accent` ≥ 4.5:1 自动校验。
+- **组件分类降权（Showcase-Only 清单）**：`animated-number-counter`、`spotlight-hover-card`、WebGL2 炫光背景与全屏节日粒子默认仅限 Demo/展示场景使用，**商业门户与 SaaS 产品页默认禁用**。
 
 **omitted 机制**：某站不适用本文件某章时，须在该站覆盖层显式声明 `omitted: §X + 理由`，不许默默缺章。
 
@@ -568,7 +577,12 @@ HIG 硬值：**iOS 触控目标 ≥ 44×44pt；macOS 指针控件高 ≥ 28pt**�
 
 ### 18.1 设计层——完全统一
 
-令牌、几何（圆角/间距/控件四档，§3/§4/§8）与设计原则**一份真源**：`design-tokens.yaml`（§0，2026-12-11 已补建落地，80 枚令牌 + 17 枚别名，与 tokens.css 逐枚校验一致）。由真源生成各平台产物：Web 侧 CSS 变量（`--uiw-*`，tokens.css 变量段为生成物）、OmniStudio 主题；将来做原生壳时同一真源生成 Swift 侧令牌。任何平台不许手改生成物、不许私加同义令牌；新令牌先进真源再分发。
+令牌、几何（圆角/间距/控件四档，§3/§4/§8）与设计原则**一份真源**：`design-tokens.yaml`（§0，v0.4 升级含 `editorial` 静奢主题、`--uiw-on-accent` 强对比对及组件别名桥）。由零依赖编译器 `tools/gen-tokens.mjs` 统一生成并校验全平台产物（强制拦截任何 WCAG AA `< 4.5:1` 配色）：
+- **Web / OmniStudio (Tauri)**：`tokens.css`（根生产版）+ `site/assets/tokens.css`（8 主题组件嵌入块，消除双脑裂命名）
+- **Apple 原生（macOS / iOS SwiftUI）**：`dist/apple/UIWhizTokens.swift`（自适应明暗 `Color`、4pt 间距、四档 HIG 控件高度、`Animation.interpolatingSpring`）
+- **通用机器令牌**：`dist/tokens.json`（供 Android Compose / Flutter / AI Agent 直读）
+
+任何平台不许手改生成物、不许私加未登记的 `--uiw-*` 变量；消费站点样式必须通过 `node tests/validate-site-css.mjs tokens.css <site.css>` 门禁验收。开源协议自 2026-12-14 起切换为 **Apache-2.0**，保障跨平台（含 Apple App Store 闭源商业应用）与社区协作零法律摩擦。
 
 ### 18.2 渲染层——效果对齐，不统一代码
 
@@ -626,7 +640,7 @@ OmniStudio 是 Tauri WebView，与 Web 站点同属 Web 渲染技术：令牌与
 
 ## 附录 C：v0.2 修订记录（用户 2026-12-08 23:46 拍板：T1–T10 全部采纳）
 
-来源：@eluchocha 17 仓吸收对照（`~/workspace/research_notes/eluchocha-17repos-absorption-20261208.md` §4.2）。
+来源：公开开源动效工程模式整理。
 
 | # | 内容 | 落点 |
 |---|---|---|

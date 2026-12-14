@@ -2,11 +2,11 @@
 
 **[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 > ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
 
-**本番投入可能なUIモーションコンポーネント128点**, GPL-3.0で完全オープンソース。有料プランもライセンスキーもありません — ライブラリ全体をGPLのもと自由に利用・研究・改変・再配布できます。
+**本番投入可能なUIモーションコンポーネント128点**, Apache-2.0で完全オープンソース。有料プランもライセンスキーもありません — ライブラリ全体をApache-2.0のもと自由に利用・研究・改変・再配布できます。
 
 個人開発者とAIコーディングワークフローのために作られました：各コンポーネントは依存関係ゼロの単一自己完結HTMLファイル（≤30KB）で、あなたやAIコーディングエージェントが任意のプロジェクトにコピーして適応できます。
 
@@ -71,4 +71,4 @@ MCPサーバーとAgent Skill配布パッケージ（開発中）；エージェ
 
 ## ライセンス
 
-[GPL-3.0](LICENSE) — GPL-3.0 © CrossDIY。改変版を配布する場合は同じライセンスを維持してください。
+[Apache-2.0](LICENSE) — Apache-2.0 © CrossDIY。商用 Web・macOS・iOS App Store アプリにも安心して利用できるパーミッシブライセンスです。

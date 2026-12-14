@@ -2,11 +2,11 @@
 
 **[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 > ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
 
-**128 componentes de movimento de UI prontos para produção**, totalmente de código aberto sob GPL-3.0. Sem planos pagos, sem chaves de licença — toda a biblioteca pode ser usada, estudada, modificada e redistribuída sob a GPL.
+**128 componentes de movimento de UI prontos para produção**, totalmente de código aberto sob Apache-2.0. Sem planos pagos, sem chaves de licença — toda a biblioteca pode ser usada, estudada, modificada e redistribuída sob Apache-2.0.
 
 Feita para desenvolvedores independentes e fluxos de programação com IA: cada componente é um único arquivo HTML autossuficiente, sem dependências (≤30 KB), que você — ou seu agente de IA — pode copiar para qualquer projeto e adaptar.
 
@@ -71,4 +71,4 @@ Servidor MCP e pacotes Agent Skill (em desenvolvimento); mais componentes de age
 
 ## Licença
 
-[GPL-3.0](LICENSE) — GPL-3.0 © CrossDIY. Versões modificadas distribuídas devem manter a mesma licença.
+[Apache-2.0](LICENSE) — Apache-2.0 © CrossDIY. Licença permissiva — adequada para projetos comerciais web, macOS e iOS App Store.

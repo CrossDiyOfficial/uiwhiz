@@ -15,7 +15,7 @@ Defaults refer to native-auto; theme changes update inherited tokens, while post
 
 ## Component
 
-**animated-bento-grid** — Five linked content cells in an asymmetric, responsive bento grid. Category: `cards-containers`. License: GPL-3.0.
+**animated-bento-grid** — Five linked content cells in an asymmetric, responsive bento grid. Category: `cards-containers`. Tier: Pro. License: MIT.
 
 ## Design tokens
 

@@ -1,3 +1,12 @@
+## 2026.12.14 — UIWhiz v2.0 (Apache-2.0, Single-Source Token Compiler & Apple SwiftUI)
+
+- **License migrated to Apache-2.0** (from GPL-3.0) for full compatibility with commercial web, macOS, and iOS App Store applications. Third-party MIT attributions remain intact.
+- **Single-source token compiler (`tools/gen-tokens.mjs`)**: compiles `design-tokens.yaml` into unified Web CSS (`tokens.css`, `site/assets/tokens.css`), native Apple SwiftUI tokens (`dist/apple/UIWhizTokens.swift`), and JSON (`dist/tokens.json`), with built-in WCAG AA (>= 4.5:1) contrast validation across all 12 palettes and `--check` CI drift gate.
+- **Editorial quiet-luxury palette & semantic alias bridge**: added `data-theme="editorial"` and `--uiw-on-accent`, `--uiw-success`, `--uiw-error`, resolving split semantic variable schemas.
+- **Anti-AI-Slop visual discipline & CSS gate**: added §16 Anti-AI-Slop rules in `docs/DESIGN.md` and `tests/validate-site-css.mjs` (checks 0 undefined `var(--uiw-*)` and 0 `transition: all`).
+- **Non-intrusive holiday overlay mode**: added `data-holiday-mode="subtle"` (no snow canvas / rAF loop) and `"off"` to `themes/christmas/christmas-overlay.js`.
+- **Cross-platform validator fix**: replaced `URL.pathname` with `fileURLToPath` across test validators for Windows/Linux parity.
+
 # Changelog
 
 ## 2026.12.14 — Agent batch 2: three new components (128 total)

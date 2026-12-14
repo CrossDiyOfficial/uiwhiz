@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /* UIWhiz component validator — zero deps.
    Usage: node tests/validate-component.mjs <slug> [<slug> ...]
    Checks per component dir components/<slug>/:
@@ -32,7 +33,7 @@
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const THEMES = ['native-auto', 'glass-tinted', 'monochrome-pro', 'catppuccin', 'nord', 'gruvbox', 'dracula'];
 const LEGAL_CATEGORIES = [
   'liquid-glass', 'buttons-toggles', 'cards-containers', 'navigation-menus',
@@ -89,7 +90,7 @@ for (const slug of process.argv.slice(2)) {
     headerSeries = seriesMatch ? seriesMatch[1] : null;
     if (!h.includes(slug)) err(slug, 'header missing slug');
     if (!/category:/i.test(h)) err(slug, 'header missing category:');
-    if (!/source:/i.test(h) || !/MIT|GSAP|GPL-3.0/i.test(h)) err(slug, 'header missing source/license');
+    if (!/source:/i.test(h) || !/MIT|Apache-2\.0|GSAP|GPL-3\.0/i.test(h)) err(slug, 'header missing source/license');
     else ok(slug, 'header comment complete');
 
     let registryOk = true;

@@ -14,7 +14,7 @@ A WebGL2 fog-and-light background: drifting fbm fog layers with a soft god-ray g
 
 ## Component
 
-fog-light-background: A WebGL2 fog-and-light background: drifting fbm fog layers with a soft god-ray glow for atmospheric heroes. Category: `backgrounds-lighting`. Series: `glsl-backgrounds` (#103). Original implementation written in-house, GPL-3.0; the effect direction was inspired by the MIT-licensed glsl-studies collection, no shader code was copied.
+fog-light-background: A WebGL2 fog-and-light background: drifting fbm fog layers with a soft god-ray glow for atmospheric heroes. Category: `backgrounds-lighting`. Series: `glsl-backgrounds` (#103). Original implementation written in-house, Apache-2.0; the effect direction was inspired by the MIT-licensed glsl-studies collection, no shader code was copied.
 
 ## Design tokens
 

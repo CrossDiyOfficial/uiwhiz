@@ -12,7 +12,7 @@ Find the finer point.
 
 ## Component
 
-**magnetic-vernier-scrubber** — Find the finer point. Category: `inputs-feedback`. Pro component. Original implementation, GPL-3.0.
+**magnetic-vernier-scrubber** — Find the finer point. Category: `inputs-feedback`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

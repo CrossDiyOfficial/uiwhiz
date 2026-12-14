@@ -1,6 +1,6 @@
 # INTERACTIONS.md — 交互规范 v0.1（草案，待用户评审）
 
-> 服务对象：《建站模板标准 v1》（同目录 TEMPLATE-STANDARD.md）的模块验证；与 DESIGN.md 并排：DESIGN.md 管视觉令牌，本文件管**交互令牌 + 行为模式**。
+> 定位：UIWhiz 交互令牌与行为模式规范；与 DESIGN.md 并排：DESIGN.md 管视觉令牌，本文件管**交互令牌 + 行为模式**。
 > 时序/曲线数值不在此重定义，一律引用 DESIGN.md §7 令牌：`--uiw-dur-1..4`、`--uiw-ease`、`--uiw-ease-out`、`--uiw-spring`、`--uiw-ease-out-expo`、`--uiw-ease-inout-cubic`、`--uiw-stagger-step/max`、`--uiw-spring-stiffness/damping/mass`、`--uiw-exit-ratio`（2026-12-14 批一补落 design-tokens.yaml）。本文件只定**行为**与行为专属参数（防抖、阈值、弹簧物理量等）。
 > 出处：HIG 交互口径（apple-design-skill 核实备忘：44pt 触控 / 28pt 指针、焦点与手势原则）；liquid-glass 吸收评估（弹簧物理、按压/回弹/涟漪/滚动淡入、rAF 节流纪律、C 路线折射边界）；Glisse scroll-area 细节规格（经 DESIGN.md §6.1 转写）；UI 组件库既有动效口径。
 > 红线（全篇适用）：只动 `transform` / `opacity` 做动画；**禁止全页常驻 rAF**；任何信息与操作不得只在 hover 时出现；触控命中 ≥ `--uiw-tap-min`（DESIGN.md §8）。
@@ -268,7 +268,7 @@ AI Agent 界面（第 9 品类）的动效只编码状态，不做装饰；状�
 
 ## 附录 A：模式 → 模块验证清单（M2–M12）
 
-逐模块验收时按此表勾：每行模式须在其模块内实测（含兼容矩阵：Win/macOS/Android/iOS × Chrome/Safari/Firefox/Edge × 鼠标/触摸/键盘，见 TEMPLATE-STANDARD.md 第五节）。
+逐模块验收时按此表勾：每行模式须在其模块内实测（含兼容矩阵：Win/macOS/Android/iOS × Chrome/Safari/Firefox/Edge × 鼠标/触摸/键盘）。
 
 | 模块 | 必验模式 |
 |---|---|

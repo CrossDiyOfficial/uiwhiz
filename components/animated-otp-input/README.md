@@ -14,7 +14,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Animated Otp Input** — Six accessible digit boxes with paste distribution and animated feedback. Category: `inputs-feedback`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
+**Animated Otp Input** — Six accessible digit boxes with paste distribution and animated feedback. Category: `inputs-feedback`. Original implementation, Apache-2.0. The following sections are the AI Rebuild Pack.
 
 ## Design tokens
 

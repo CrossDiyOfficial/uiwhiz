@@ -28,7 +28,7 @@ The following source files were opened and their actual markup, rules and logic 
 
 ## Component
 
-Name: `themed-glass-auth-card`. Category: `theme-showcases`. Subclass: block. Purpose: A demo-only login/register section with an edge-lit glass card, floating labels, password visibility, and a simulated morphing submit flow.
+Name: `themed-glass-auth-card`. Category: `theme-showcases`. Tier: Pro. Subclass: block. Purpose: A demo-only login/register section with an edge-lit glass card, floating labels, password visibility, and a simulated morphing submit flow.
 
 ## Design tokens
 

@@ -12,7 +12,7 @@ Five places to lose yourself.
 
 ## Component
 
-**expanding-flex-gallery** — Five places to lose yourself. Category: `cards-containers`. Pro component. Original implementation, GPL-3.0.
+**expanding-flex-gallery** — Five places to lose yourself. Category: `cards-containers`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

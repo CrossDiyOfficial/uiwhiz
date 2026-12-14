@@ -13,7 +13,7 @@ A full-bleed particle hero with magnetic repulsion, theme-aware colors, and visi
 
 ## Component
 
-**magnetic-particle-field** — A full-bleed particle hero with magnetic repulsion, theme-aware colors, and visibility-aware rendering. Category: `backgrounds-lighting`. Original implementation, GPL-3.0.
+**magnetic-particle-field** — A full-bleed particle hero with magnetic repulsion, theme-aware colors, and visibility-aware rendering. Category: `backgrounds-lighting`. Tier: Pro. Original MIT implementation.
 
 ## Design tokens
 

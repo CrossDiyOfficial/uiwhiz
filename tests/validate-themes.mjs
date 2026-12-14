@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /* UIWhiz theme-pack validator — zero deps.
    Supplements tests/validate-component.mjs for holiday theme packs in
    themes/<slug>/ (Christmas paradigm: tokens + overlay + demo + README).
@@ -17,7 +18,7 @@
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CORE_TOKENS = ['--uiw-bg', '--uiw-surface', '--uiw-surface-2', '--uiw-text', '--uiw-text-muted', '--uiw-border', '--uiw-accent', '--uiw-accent-2', '--uiw-success', '--uiw-error'];
 const OVERLAY_CAP = 12 * 1024;
 let fail = 0, checks = 0;

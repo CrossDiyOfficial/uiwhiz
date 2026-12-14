@@ -5,7 +5,7 @@
   "counts": {
     "total": 128
   },
-  "license": "GPL-3.0",
+  "license": "Apache-2.0",
   "repository": "https://github.com/CrossDiyOfficial/uiwhiz",
   "themes": [
     "native-auto",

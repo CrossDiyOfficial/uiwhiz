@@ -13,7 +13,7 @@ A workspace with room to think.
 
 ## Component
 
-**collapsible-glass-sidebar** — A workspace with room to think. Category: `navigation-menus`. Pro component. Original implementation, GPL-3.0.
+**collapsible-glass-sidebar** — A workspace with room to think. Category: `navigation-menus`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

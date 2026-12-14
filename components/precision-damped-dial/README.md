@@ -12,7 +12,7 @@ A tactile rotary control with angular dragging, detents, and complete slider key
 
 ## Component
 
-**precision-damped-dial** — A tactile rotary control with angular dragging, detents, and complete slider keyboard semantics. Category: `buttons-toggles`. Original implementation, GPL-3.0.
+**precision-damped-dial** — A tactile rotary control with angular dragging, detents, and complete slider keyboard semantics. Category: `buttons-toggles`. Tier: Pro. Original MIT implementation.
 
 ## Design tokens
 

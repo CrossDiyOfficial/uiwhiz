@@ -14,7 +14,7 @@ Defaults refer to native-auto; theme changes update inherited tokens, while post
 
 ## Component
 
-**split-spring-headline** — A word-safe, bilingual headline with staggered spring lettering. Category: `text-animations`. License: GPL-3.0.
+**split-spring-headline** — A word-safe, bilingual headline with staggered spring lettering. Category: `text-animations`. Tier: Pro. License: MIT.
 
 ## Design tokens
 

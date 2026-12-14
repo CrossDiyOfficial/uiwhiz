@@ -12,7 +12,7 @@ Three pricing tiers with stable price rows, a billing switch, and a flowing reco
 
 ## Component
 
-**pricing-tier-cards** — Three pricing tiers with stable price rows, a billing switch, and a flowing recommended border. Category: `cards-containers`. Original implementation, GPL-3.0.
+**pricing-tier-cards** — Three pricing tiers with stable price rows, a billing switch, and a flowing recommended border. Category: `cards-containers`. Tier: Pro. Original MIT implementation.
 
 ## Design tokens
 

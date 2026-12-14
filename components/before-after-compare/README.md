@@ -12,7 +12,7 @@ One landscape. A different light.
 
 ## Component
 
-**before-after-compare** — One landscape. A different light. Category: `cards-containers`. Pro component. Original implementation, GPL-3.0.
+**before-after-compare** — One landscape. A different light. Category: `cards-containers`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

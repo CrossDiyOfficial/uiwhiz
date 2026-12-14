@@ -15,7 +15,7 @@ Defaults refer to native-auto; theme changes update inherited tokens, while post
 
 ## Component
 
-**background-beams-hero** — A readable hero framed by travelling SVG light beams or static corner cones. Category: `backgrounds-lighting`. License: GPL-3.0.
+**background-beams-hero** — A readable hero framed by travelling SVG light beams or static corner cones. Category: `backgrounds-lighting`. Tier: Pro. License: MIT.
 
 ## Design tokens
 

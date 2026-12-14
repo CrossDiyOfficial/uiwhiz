@@ -12,7 +12,7 @@ A keyboard-first spotlight search with filtered suggestions and reliable touch s
 
 ## Component
 
-**spotlight-search-input** — A keyboard-first spotlight search with filtered suggestions and reliable touch selection. Category: `inputs-feedback`. Original implementation, GPL-3.0.
+**spotlight-search-input** — A keyboard-first spotlight search with filtered suggestions and reliable touch selection. Category: `inputs-feedback`. Tier: Pro. Original MIT implementation.
 
 ## Design tokens
 

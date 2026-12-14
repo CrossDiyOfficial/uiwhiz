@@ -14,7 +14,7 @@ Defaults refer to native-auto; theme changes update inherited tokens, while post
 
 ## Component
 
-**morph-submit-button** — A submit control that moves through sending, success and error states. Category: `buttons-toggles`. License: GPL-3.0.
+**morph-submit-button** — A submit control that moves through sending, success and error states. Category: `buttons-toggles`. Tier: Pro. License: MIT.
 
 ## Design tokens
 

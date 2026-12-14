@@ -13,7 +13,7 @@ A five-step checkout progress indicator arranged along a helix.
 
 ## Component
 
-helix-steps: A five-step checkout progress indicator arranged along a helix. Category: `navigation-menus`. Original implementation, GPL-3.0; no competitor code.
+helix-steps: A five-step checkout progress indicator arranged along a helix. Category: `navigation-menus`. Original implementation, Apache-2.0; no competitor code.
 
 ## Design tokens
 

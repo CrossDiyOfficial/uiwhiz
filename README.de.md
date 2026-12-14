@@ -2,11 +2,11 @@
 
 **[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 > ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
 
-**128 produktionsreife UI-Motion-Komponenten**, vollständig Open Source unter GPL-3.0. Keine Bezahlstufen, keine Lizenzschlüssel — die gesamte Bibliothek darf gemäß GPL frei genutzt, studiert, verändert und weiterverbreitet werden.
+**128 produktionsreife UI-Motion-Komponenten**, vollständig Open Source unter Apache-2.0. Keine Bezahlstufen, keine Lizenzschlüssel — die gesamte Bibliothek darf gemäß GPL frei genutzt, studiert, verändert und weiterverbreitet werden.
 
 Für unabhängige Entwickler und KI-Coding-Workflows: Jede Komponente ist eine einzelne, eigenständige HTML-Datei ohne Abhängigkeiten (≤30 KB), die Sie — oder Ihr KI-Coding-Agent — in jedes Projekt kopieren und anpassen können.
 
@@ -71,4 +71,4 @@ MCP-Server und Agent-Skill-Verteilung (in Entwicklung); mehr Agenten-/Enterprise
 
 ## Lizenz
 
-[GPL-3.0](LICENSE) — GPL-3.0 © CrossDIY. Verteilte veränderte Versionen müssen unter derselben Lizenz bleiben.
+[Apache-2.0](LICENSE) — Apache-2.0 © CrossDIY. Freizügige Lizenz — geeignet für kommerzielle Web-, macOS- und iOS-App-Store-Projekte.

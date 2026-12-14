@@ -14,7 +14,7 @@ Defaults refer to native-auto; theme changes update inherited tokens, while post
 
 ## Component
 
-**stackable-toast-queue** — A pausable notification queue with a compact depth stack and an expanded list. Category: `inputs-feedback`. License: GPL-3.0.
+**stackable-toast-queue** — A pausable notification queue with a compact depth stack and an expanded list. Category: `inputs-feedback`. Tier: Pro. License: MIT.
 
 ## Design tokens
 

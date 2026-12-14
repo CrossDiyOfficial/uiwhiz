@@ -2,11 +2,11 @@
 
 **[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 > ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
 
-**프로덕션에 바로 쓸 수 있는 UI 모션 컴포넌트 128개**, GPL-3.0으로 완전 오픈소스입니다. 유료 등급도 라이선스 키도 없습니다 — 전체 라이브러리를 GPL에 따라 자유롭게 사용·연구·수정·재배포할 수 있습니다.
+**프로덕션에 바로 쓸 수 있는 UI 모션 컴포넌트 128개**, Apache-2.0으로 완전 오픈소스입니다. 유료 등급도 라이선스 키도 없습니다 — 전체 라이브러리를 Apache-2.0에 따라 자유롭게 사용·연구·수정·재배포할 수 있습니다.
 
 독립 개발자와 AI 코딩 워크플로를 위해 만들었습니다: 각 컴포넌트는 의존성 없는 단일 자립형 HTML 파일(≤30KB)로, 여러분이나 AI 코딩 에이전트가 어떤 프로젝트에도 복사해 adapt할 수 있습니다.
 
@@ -71,4 +71,4 @@ MCP 서버와 Agent Skill 배포 패키지(개발 중); 에이전트/엔터프�
 
 ## 라이선스
 
-[GPL-3.0](LICENSE) — GPL-3.0 © CrossDIY. 수정본을 배포할 때는 동일 라이선스를 유지하세요.
+[Apache-2.0](LICENSE) — Apache-2.0 © CrossDIY. 상용 웹·macOS·iOS App Store 배포에도 적합한 허용적 오픈소스 라이선스입니다.

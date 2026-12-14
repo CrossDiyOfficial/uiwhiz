@@ -15,7 +15,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Aurora Mesh Bg** — Three softly drifting aurora blobs frame a readable foreground. Category: `backgrounds-lighting`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
+**Aurora Mesh Bg** — Three softly drifting aurora blobs frame a readable foreground. Category: `backgrounds-lighting`. Original implementation, Apache-2.0. The following sections are the AI Rebuild Pack.
 
 ## Design tokens
 

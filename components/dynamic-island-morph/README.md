@@ -13,7 +13,7 @@ A glass island that shifts between quiet time, notifications, music, and a count
 
 ## Component
 
-**dynamic-island-morph** — A glass island that shifts between quiet time, notifications, music, and a countdown. Category: `liquid-glass`. Original implementation, GPL-3.0.
+**dynamic-island-morph** — A glass island that shifts between quiet time, notifications, music, and a countdown. Category: `liquid-glass`. Tier: Pro. Original MIT implementation.
 
 ## Design tokens
 

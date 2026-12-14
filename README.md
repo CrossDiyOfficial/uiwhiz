@@ -2,11 +2,10 @@
 
 **[English](README.md) · [中文](README.zh.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Español](README.es.md) · [한국어](README.ko.md) · [日本語](README.ja.md)**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 **128 production-ready UI motion components**, fully open source under
-[GPL-3.0](LICENSE). No paid tiers, no license keys — the whole library is
-free to use, study, modify, and redistribute under the GPL.
+[Apache-2.0](LICENSE). No paid tiers, no license keys — permissive for commercial web, macOS, and iOS App Store projects.
 
 Built for independent developers and AI coding workflows: every component is
 a **single self-contained HTML file with zero dependencies** (≤30 KB) that
@@ -156,5 +155,4 @@ node tests/validate-themes.mjs      # 21 holiday packs, 168 checks
 
 ## License
 
-[GPL-3.0](LICENSE) © CrossDIY. If you distribute modified versions, keep
-them under the same license.
+[Apache-2.0](LICENSE) © CrossDIY. Permissive open-source license suitable for commercial web, macOS, and iOS App Store distribution.

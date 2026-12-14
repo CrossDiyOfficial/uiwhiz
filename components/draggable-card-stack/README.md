@@ -13,7 +13,7 @@ A four-card deck with pointer-driven rotation, a spring release, and an accessib
 
 ## Component
 
-**draggable-card-stack** — A four-card deck with pointer-driven rotation, a spring release, and an accessible cycling path. Category: `cards-containers`. Original implementation, GPL-3.0.
+**draggable-card-stack** — A four-card deck with pointer-driven rotation, a spring release, and an accessible cycling path. Category: `cards-containers`. Tier: Pro. Original MIT implementation.
 
 ## Design tokens
 

@@ -12,7 +12,7 @@ Build your own constellation.
 
 ## Component
 
-**animated-tag-combobox** — Build your own constellation. Category: `inputs-feedback`. Pro component. Original implementation, GPL-3.0.
+**animated-tag-combobox** — Build your own constellation. Category: `inputs-feedback`. Pro component. Original MIT implementation.
 
 ## Design tokens
 

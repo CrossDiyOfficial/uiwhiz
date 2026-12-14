@@ -27,7 +27,7 @@ The following source files were opened and their actual markup, rules and logic 
 
 ## Component
 
-Name: `themed-hero-showcase`. Category: `theme-showcases`. Subclass: block. Purpose: A SaaS hero with a landed glass navbar, spring headline, magnetic primary action, and token-colored beams.
+Name: `themed-hero-showcase`. Category: `theme-showcases`. Tier: Pro. Subclass: block. Purpose: A SaaS hero with a landed glass navbar, spring headline, magnetic primary action, and token-colored beams.
 
 ## Design tokens
 
