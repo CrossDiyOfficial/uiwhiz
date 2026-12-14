@@ -6,7 +6,7 @@
 
 > ⚠️ Machine-translated from the [English README](README.md) — `pending native review`. Corrections via pull request are welcome.
 
-**125 composants d'animation UI prêts pour la production**, entièrement open source sous GPL-3.0. Aucun palier payant, aucune clé de licence — toute la bibliothèque peut être utilisée, étudiée, modifiée et redistribuée sous la GPL.
+**128 composants d'animation UI prêts pour la production**, entièrement open source sous GPL-3.0. Aucun palier payant, aucune clé de licence — toute la bibliothèque peut être utilisée, étudiée, modifiée et redistribuée sous la GPL.
 
 Conçue pour les développeurs indépendants et les workflows de codage IA : chaque composant est un fichier HTML unique et autonome, sans dépendances (≤30 Ko), que vous — ou votre agent IA — pouvez copier dans n'importe quel projet et adapter.
 
@@ -16,14 +16,14 @@ Conçue pour les développeurs indépendants et les workflows de codage IA : cha
 - **Jetons de design comme source unique de vérité (variables CSS `--uiw-*`, voir design-tokens.yaml)**
 - **Spécifications lisibles par machine : docs/DESIGN.md et docs/INTERACTIONS.md**
 - **Contrat de données unifié (uiw-params + postMessage)**
-- **Auto-vérification : node tests/validate-component.mjs valide les 125 composants**
+- **Auto-vérification : node tests/validate-component.mjs valide les 128 composants**
 - **24 composants d'interface pour agents IA**
 
 ## Pour les agents IA
 
 Cette bibliothèque est conçue pour être déployée par des agents de codage IA, pas seulement lue par des humains. Faites lire à votre agent ces fichiers, dans cet ordre :
 
-1. [`llms.txt`](llms.txt) — point d'entrée de l'agent : catalogue complet des 125 composants avec résumés et liens vers chaque page de spécification.
+1. [`llms.txt`](llms.txt) — point d'entrée de l'agent : catalogue complet des 128 composants avec résumés et liens vers chaque page de spécification.
 2. [`manifest.json`](manifest.json) — catalogue lisible par machine : métadonnées des composants, schémas de paramètres, familles de thèmes et jetons de design.
 3. [`design-tokens.yaml`](design-tokens.yaml) + [`site/assets/tokens.css`](site/assets/tokens.css) — source unique de vérité des jetons `--uiw-*` ; surchargez les variables plutôt que de modifier les composants.
 4. [`docs/DESIGN.md`](docs/DESIGN.md) et [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — règles du système de design et d'interaction écrites pour être consommées directement par les agents.
@@ -34,7 +34,7 @@ Cette bibliothèque est conçue pour être déployée par des agents de codage I
 Laissez ensuite l'agent vérifier son propre travail :
 
 ```bash
-node tools/validate.mjs            # les 125 composants
+node tools/validate.mjs            # les 128 composants
 node tests/validate-themes.mjs     # 21 packs de fêtes, 168 vérifications
 ```
 
@@ -42,7 +42,7 @@ Dans la feuille de route (pas encore dans le dépôt) : `llms-full.txt`, serveur
 
 ## Contenu
 
-| AI Agent / Liquid glass / Cards / Inputs / Backgrounds / Navigation / Buttons / Promotions / Mobile / Text / Charts / Themes | 24/16/16/15/11/10/7/6/6/5/5/4 = **125** |
+| AI Agent / Liquid glass / Cards / Inputs / Backgrounds / Navigation / Buttons / Promotions / Mobile / Text / Charts / Themes | 24/16/16/15/11/10/7/6/6/5/5/4 = **128** |
 
 Plus 21 packs de thèmes de fêtes (themes/) et 7 familles de thèmes + mode contraste élevé, respectant prefers-reduced-motion. Les composants sont testés sur de vrais sites de production et maintenus activement.
 
@@ -61,7 +61,7 @@ Ouvrez un composant directement dans le navigateur ou copiez le fichier dans vot
 
 ```bash
 open components/elastic-sliding-tabs/index.html
-node tests/validate-component.mjs   # 125
+node tests/validate-component.mjs   # 128
 node tests/validate-themes.mjs      # 21 packs, 168 checks
 ```
 

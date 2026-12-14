@@ -518,6 +518,18 @@
     "web-search-trail": {
       "name": "网络搜索轨迹",
       "summary": "网络搜索轨迹，含查询、找到的来源、相关性与已用标记。"
+    },
+    "agent-tree": {
+      "name": "Agent 层级树",
+      "summary": "编排者到子 agent 的层级树，成本逐枝汇总，可折叠成一行摘要。"
+    },
+    "agent-handoff": {
+      "name": "Agent 交接卡",
+      "summary": "交接卡：任务、上下文摘要、已完成/待办、接受或退回。"
+    },
+    "context-meter": {
+      "name": "上下文占用条",
+      "summary": "分段堆叠的上下文窗口占用条，含阈值变色与压缩建议。"
     }
   }
 }

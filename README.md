@@ -4,7 +4,7 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
-**125 production-ready UI motion components**, fully open source under
+**128 production-ready UI motion components**, fully open source under
 [GPL-3.0](LICENSE). No paid tiers, no license keys — the whole library is
 free to use, study, modify, and redistribute under the GPL.
 
@@ -28,9 +28,9 @@ you — or your AI coding agent — can copy into any project and adapt.
   consistent `postMessage` + CSS-variable interface.
 - **Self-verifying** — `node tests/validate-component.mjs` runs the full
   validator suite (contrast ≥4.5:1, reduced-motion, single-file and
-  zero-dependency checks) across all 125 components; theme packs are
+  zero-dependency checks) across all 128 components; theme packs are
   checked by `node tests/validate-themes.mjs` (168 checks).
-- **AI Agent interface category** — 24 components purpose-built for agent
+- **AI Agent interface category** — 27 components purpose-built for agent
   UIs: approval gates, tool-call rows, reasoning trails, trace views,
   run-cost meters, parallel-agent boards, model pickers, and more.
 
@@ -39,7 +39,7 @@ you — or your AI coding agent — can copy into any project and adapt.
 This library is built to be deployed by AI coding agents, not just read by
 humans. Point your agent at these files, in this order:
 
-1. [`llms.txt`](llms.txt) — the agent entry point: full catalog of all 125
+1. [`llms.txt`](llms.txt) — the agent entry point: full catalog of all 128
    components with summaries and links to each spec page.
 2. [`manifest.json`](manifest.json) — machine-readable catalog: component
    metadata, parameter schemas, theme families and design tokens.
@@ -62,7 +62,7 @@ humans. Point your agent at these files, in this order:
 Then let the agent verify its own work:
 
 ```bash
-node tools/validate.mjs            # all 125 components
+node tools/validate.mjs            # all 128 components
 node tests/validate-themes.mjs     # 21 holiday packs, 168 checks
 ```
 
@@ -73,7 +73,7 @@ Agent Skill distribution packages.
 
 | Category | Components |
 | --- | ---: |
-| AI Agent interface | 24 |
+| AI Agent interface | 27 |
 | Liquid glass | 16 |
 | Cards & containers | 16 |
 | Inputs & feedback | 15 |
@@ -85,7 +85,7 @@ Agent Skill distribution packages.
 | Text animations | 5 |
 | Charts & diagrams | 5 |
 | Theme showcases | 4 |
-| **Total** | **125** |
+| **Total** | **128** |
 
 Plus **21 holiday theme packs** in [`themes/`](themes/) (Christmas, Lunar
 New Year, Hanami, Día de Muertos, Oktoberfest, …) with a machine-readable
@@ -115,7 +115,7 @@ sites, where they're tested with real traffic before landing here:
 Component names, summaries and category labels ship in **8 languages**
 in [`i18n/`](i18n/): English (`en`, source), 中文 (`zh`), Deutsch (`de`),
 Português (`pt`), Français (`fr`), Español (`es`), 한국어 (`ko`) and
-日本語 (`ja`). Each file covers all 125 components and 15 categories:
+日本語 (`ja`). Each file covers all 128 components and 15 categories:
 
 ```json
 { "locale": "ja", "status": "...",
@@ -142,7 +142,7 @@ match your brand. To retheme everything at once, drop in
 Run the validators:
 
 ```bash
-node tests/validate-component.mjs   # all 125 components
+node tests/validate-component.mjs   # all 128 components
 node tests/validate-themes.mjs      # 21 holiday packs, 168 checks
 ```
 

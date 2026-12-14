@@ -518,6 +518,18 @@
     "web-search-trail": {
       "name": "Trace de recherche web",
       "summary": "Une trace de recherche web avec requêtes, sources trouvées, pertinence et marqueurs utilisés."
+    },
+    "agent-tree": {
+      "name": "Arbre d'agents",
+      "summary": "Arbre hiérarchique avec coût cumulé par branche et repli en une ligne."
+    },
+    "agent-handoff": {
+      "name": "Passation d'agent",
+      "summary": "Carte de passation : tâche, résumé de contexte, fait/à faire, accepter ou retourner."
+    },
+    "context-meter": {
+      "name": "Jauge de contexte",
+      "summary": "Occupation empilée de la fenêtre de contexte avec seuils et conseil de compaction."
     }
   }
 }

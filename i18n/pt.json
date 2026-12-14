@@ -518,6 +518,18 @@
     "web-search-trail": {
       "name": "Trilha de busca na web",
       "summary": "Uma trilha de busca na web com consultas, fontes encontradas, relevância e marcadores de uso."
+    },
+    "agent-tree": {
+      "name": "Árvore de agentes",
+      "summary": "Árvore hierárquica com custo acumulado por ramo e recolhimento em uma linha."
+    },
+    "agent-handoff": {
+      "name": "Passagem de agente",
+      "summary": "Cartão de passagem com tarefa, resumo de contexto, feito/a fazer, aceitar ou devolver."
+    },
+    "context-meter": {
+      "name": "Medidor de contexto",
+      "summary": "Ocupação empilhada da janela de contexto com limites e sugestão de compactação."
     }
   }
 }

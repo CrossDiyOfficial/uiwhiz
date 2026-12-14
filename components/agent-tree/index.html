@@ -1,0 +1,201 @@
+<!--
+slug: agent-tree
+category: agent-interface
+series: ai-agent
+source: original — in-house implementation for agent batch 2 (competitor gap catch-up); category method only, no third-party code
+license: GPL-3.0
+Parameters: see uiw-params JSON below.
+  --uiw-accent: color, default #0b5fff — Accent color
+  --uiw-radius-lg: range 8..48 step 1 (px), default 20px — Card corner radius
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="native-auto">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agent Tree · UIWhiz</title>
+<style>/* UIWhiz canonical theme tokens — embed this block verbatim into every component.
+   Themes (data-theme): native-auto (default) / glass-tinted / monochrome-pro /
+   catppuccin / nord / gruvbox / dracula. Mode: data-contrast="high".
+   Contrast: --uiw-text and --uiw-text-muted vs --uiw-bg >= 4.5:1 in every theme. */
+:root {
+  --uiw-radius: 12px;
+  --uiw-radius-lg: 20px;
+  --uiw-blur: 16px;
+  --uiw-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  --uiw-duration: .35s;
+  --uiw-easing: cubic-bezier(.22, 1, .36, 1);
+  --uiw-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root, :root[data-theme="native-auto"] {
+  --uiw-bg: #f7f8fa; --uiw-surface: #ffffff; --uiw-surface-2: #eceff3;
+  --uiw-text: #16191d; --uiw-text-muted: #4d5764; --uiw-border: #d4dae1;
+  --uiw-accent: #0b5fff; --uiw-accent-2: #7c3aed;
+  --uiw-success: #067647; --uiw-error: #c81e1e;
+}
+:root[data-theme="glass-tinted"] {
+  --uiw-bg: #0e141d; --uiw-surface: #182230; --uiw-surface-2: #1f2d40;
+  --uiw-text: #eef3f9; --uiw-text-muted: #a7b6c6; --uiw-border: #2c3e55;
+  --uiw-accent: #6cb2ff; --uiw-accent-2: #b18cff;
+  --uiw-success: #4ade80; --uiw-error: #ff7a72;
+}
+:root[data-theme="monochrome-pro"] {
+  --uiw-bg: #101010; --uiw-surface: #1a1a1a; --uiw-surface-2: #242424;
+  --uiw-text: #f4f4f4; --uiw-text-muted: #b5b5b5; --uiw-border: #333333;
+  --uiw-accent: #e8e8e8; --uiw-accent-2: #9a9a9a;
+  --uiw-success: #d4d4d4; --uiw-error: #fafafa;
+}
+:root[data-theme="catppuccin"] {
+  --uiw-bg: #1e1e2e; --uiw-surface: #313244; --uiw-surface-2: #45475a;
+  --uiw-text: #cdd6f4; --uiw-text-muted: #a6adc8; --uiw-border: #585b70;
+  --uiw-accent: #89b4fa; --uiw-accent-2: #cba6f7;
+  --uiw-success: #a6e3a1; --uiw-error: #f38ba8;
+}
+:root[data-theme="nord"] {
+  --uiw-bg: #2e3440; --uiw-surface: #3b4252; --uiw-surface-2: #434c5e;
+  --uiw-text: #eceff4; --uiw-text-muted: #d8dee9; --uiw-border: #4c566a;
+  --uiw-accent: #88c0d0; --uiw-accent-2: #81a1c1;
+  --uiw-success: #a3be8c; --uiw-error: #bf616a;
+}
+:root[data-theme="gruvbox"] {
+  --uiw-bg: #282828; --uiw-surface: #3c3836; --uiw-surface-2: #504945;
+  --uiw-text: #ebdbb2; --uiw-text-muted: #d5c4a1; --uiw-border: #665c54;
+  --uiw-accent: #fabd2f; --uiw-accent-2: #fe8019;
+  --uiw-success: #b8bb26; --uiw-error: #fb4934;
+}
+:root[data-theme="dracula"] {
+  --uiw-bg: #282a36; --uiw-surface: #343746; --uiw-surface-2: #44475a;
+  --uiw-text: #f8f8f2; --uiw-text-muted: #bfc4e0; --uiw-border: #44475a;
+  --uiw-accent: #bd93f9; --uiw-accent-2: #ff79c6;
+  --uiw-success: #50fa7b; --uiw-error: #ff5555;
+}
+:root[data-theme="christmas"] {
+  --uiw-bg: #12211a; --uiw-surface: #1b2f23; --uiw-surface-2: #274434;
+  --uiw-text: #f6f0dd; --uiw-text-muted: #cfc39f; --uiw-border: #3d5c46;
+  --uiw-accent: #e5484d; --uiw-accent-2: #f2c14e;
+  --uiw-success: #57d977; --uiw-error: #ff8589;
+}
+:root[data-contrast="high"] {
+  --uiw-bg: #000000; --uiw-surface: #000000; --uiw-surface-2: #111111;
+  --uiw-text: #ffffff; --uiw-text-muted: #e8e8e8; --uiw-border: #ffffff;
+  --uiw-accent: #ffd700; --uiw-accent-2: #00ffff;
+  --uiw-success: #00ff88; --uiw-error: #ff6b6b;
+}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--uiw-bg);color:var(--uiw-text);font:16px/1.55 var(--uiw-font)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem;border-bottom:1px solid var(--uiw-border)}
+button,input,select,textarea{font:inherit;color:var(--uiw-text)}
+button{cursor:pointer;background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.5rem .8rem;transition:border-color var(--uiw-duration) var(--uiw-easing),background var(--uiw-duration) var(--uiw-easing)}
+button:hover{border-color:var(--uiw-accent)}button:disabled{opacity:.45;cursor:not-allowed}
+button[aria-pressed="true"]{background:var(--uiw-accent);color:var(--uiw-bg)}
+:focus-visible{outline:3px solid var(--uiw-accent-2);outline-offset:3px}
+main{padding:2rem 1rem 3rem;display:grid;place-items:start center}.demo{width:min(100%,760px)}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.2;margin:.3rem 0}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--uiw-text-muted)}
+.lede{color:var(--uiw-text-muted)}.card{background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius-lg);box-shadow:var(--uiw-shadow);padding:1.1rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input,select{background:var(--uiw-surface);border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);padding:.55rem .7rem}
+input[aria-invalid="true"]{border-color:var(--uiw-error);box-shadow:0 0 0 2px var(--uiw-error)}
+label{font-weight:600}.hint{color:var(--uiw-text-muted);font-size:.88rem}
+.primary{background:var(--uiw-accent);color:var(--uiw-bg);border-color:transparent;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.meter{height:1.1rem;background:var(--uiw-surface-2);border-radius:999px;overflow:hidden}
+.fill{height:100%;background:var(--uiw-accent);border-radius:999px;transition:width var(--uiw-duration) var(--uiw-easing)}
+.fill.hot{background:var(--uiw-error)}.big{font-size:1.9rem;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin-bottom:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+</style>
+<style>:root{--uiw-dur-1:100ms;--uiw-dur-2:200ms;--uiw-dur-3:300ms;--uiw-dur-4:500ms;--uiw-ease:cubic-bezier(.32,.72,0,1);--uiw-ease-out:cubic-bezier(.25,.8,.25,1);--uiw-spring:cubic-bezier(.34,1.4,.44,1);--uiw-ease-out-expo:cubic-bezier(.16,1,.3,1);--uiw-ease-inout-cubic:cubic-bezier(.65,0,.35,1);--uiw-stagger:40ms;--uiw-exit-ratio:.7}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root[data-power="low"] *, :root[data-power="low"] *::before, :root[data-power="low"] *::after{animation:none!important;transition-duration:var(--uiw-dur-2)!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.tree{list-style:none;margin:0;padding:0}
+.node{position:relative}
+.row{display:flex;align-items:center;gap:.55rem;padding:.5rem .6rem;border:1px solid var(--uiw-border);border-radius:var(--uiw-radius);background:var(--uiw-surface);margin:.35rem 0;transition:border-color var(--uiw-dur-2) var(--uiw-ease-out)}
+.row:hover{border-color:var(--uiw-accent)}
+.kids{list-style:none;margin:0 0 0 1.35rem;padding:0 0 0 .9rem;border-left:1px solid var(--uiw-border)}
+.toggle{width:1.7rem;height:1.7rem;padding:0;display:grid;place-items:center;flex:none;border-radius:.5rem}
+.toggle svg{transition:transform var(--uiw-dur-2) var(--uiw-spring)}
+.toggle[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.toggle.leaf{visibility:hidden}
+.dot{width:.6rem;height:.6rem;border-radius:50%;flex:none;background:var(--uiw-text-muted)}
+.dot.running{background:var(--uiw-accent);animation:pulse 1.6s var(--uiw-ease-inout-cubic) infinite}
+.dot.done{background:var(--uiw-success)}.dot.error{background:var(--uiw-error)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.name{font-weight:700}.role{color:var(--uiw-text-muted);font-size:.85rem}
+.meta{margin-left:auto;display:flex;gap:.9rem;color:var(--uiw-text-muted);font-size:.88rem;white-space:nowrap}
+.meta b{color:var(--uiw-text)}
+.summary{color:var(--uiw-text-muted);font-size:.88rem}
+.total{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--uiw-border)}
+@media (max-width:560px){.role{display:none}.meta{gap:.5rem}}
+</style></head>
+<body><nav class="toolbar" aria-label="Demo appearance"><button type="button" data-theme-button="native-auto" aria-pressed="true">native-auto</button><button type="button" data-theme-button="glass-tinted" aria-pressed="false">glass-tinted</button><button type="button" data-theme-button="monochrome-pro" aria-pressed="false">monochrome-pro</button><button type="button" data-theme-button="catppuccin" aria-pressed="false">catppuccin</button><button type="button" data-theme-button="nord" aria-pressed="false">nord</button><button type="button" data-theme-button="gruvbox" aria-pressed="false">gruvbox</button><button type="button" data-theme-button="dracula" aria-pressed="false">dracula</button><button type="button" data-theme-button="christmas" aria-pressed="false">christmas</button><button id="contrast" type="button" aria-pressed="false">High contrast</button></nav>
+<main><div class="demo"><span class="eyebrow">AI Agent Interface · 126</span><h1>Agent Tree</h1><p class="lede">Orchestrator-to-subagent hierarchy with per-branch cost roll-up and one-line collapse.</p>
+<div class="card"><ul class="tree" id="tree" role="tree" aria-label="Agent hierarchy"></ul>
+<div class="total"><span class="hint">Branch costs roll up to the orchestrator.</span><span class="mono" id="grand"></span></div></div>
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+</div></main>
+<script type="application/json" id="uiw-params">[{"var": "--uiw-accent", "label": "Accent color", "type": "color", "default": "#0b5fff"}, {"var": "--uiw-radius-lg", "label": "Card corner radius", "type": "range", "min": 8, "max": 48, "step": 1, "unit": "px", "default": 20}]</script>
+<script type="application/json" id="uiw-data">{"root": {"id": "orch", "name": "Orchestrator", "role": "planner", "status": "running", "cost": 0.42, "seconds": 96, "children": [{"id": "research", "name": "Research agent", "role": "web scan", "status": "done", "cost": 0.61, "seconds": 143, "children": [{"id": "scan", "name": "Source scanner", "role": "fetch", "status": "done", "cost": 0.18, "seconds": 58, "children": []}, {"id": "rank", "name": "Ranker", "role": "score", "status": "done", "cost": 0.09, "seconds": 31, "children": []}]}, {"id": "build", "name": "Build agent", "role": "implement", "status": "running", "cost": 1.24, "seconds": 210, "children": [{"id": "code", "name": "Coder", "role": "write", "status": "running", "cost": 0.87, "seconds": 164, "children": []}, {"id": "test", "name": "Tester", "role": "verify", "status": "queued", "cost": 0, "seconds": 0, "children": []}]}, {"id": "review", "name": "Review agent", "role": "audit", "status": "queued", "cost": 0, "seconds": 0, "children": []}]}}</script>
+<script>
+const root=document.documentElement;
+const themes=['native-auto','glass-tinted','monochrome-pro','catppuccin','nord','gruvbox','dracula','christmas'];
+function setTheme(t){if(!themes.includes(t))return;root.dataset.theme=t;document.querySelectorAll('[data-theme-button]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeButton===t)));}
+function setContrast(v){const h=v===true||v==='high';if(h)root.dataset.contrast='high';else delete root.dataset.contrast;document.getElementById('contrast').setAttribute('aria-pressed',String(h));}
+document.querySelectorAll('[data-theme-button]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeButton)));
+document.getElementById('contrast').addEventListener('click',()=>setContrast(root.dataset.contrast!=='high'));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const live=document.getElementById('live');const say=m=>{live.textContent=m;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.addEventListener('message',({data})=>{if(!data||typeof data!=='object')return;
+ if(data.type==='uiw-theme')setTheme(data.theme);
+ if(data.type==='uiw-contrast')setContrast(data.value);
+ if(data.type==='uiw-power'){if(data.value==='low')root.dataset.power='low';else delete root.dataset.power;}
+ if(data.type==='uiw-vars'&&data.vars&&typeof data.vars==='object'){Object.entries(data.vars).forEach(([n,v])=>{if(/^--uiw-[a-z0-9-]+$/.test(n)&&(typeof v==='string'||typeof v==='number'))root.style.setProperty(n,String(v));});}
+ if(data.type==='uiw-data'&&typeof window.__uiwApplyData==='function')window.__uiwApplyData(data.data);});
+
+
+let DATA=JSON.parse(document.getElementById('uiw-data').textContent);
+const collapsed=new Set();
+const fmt$=v=>'$'+v.toFixed(2), fmtT=s=>s>=60?Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s':s+'s';
+function roll(n){let c=n.cost||0,s=n.seconds||0,count=1;const st={};st[n.status]=1;
+ (n.children||[]).forEach(k=>{const r=roll(k);c+=r.cost;s=Math.max(s,r.seconds);count+=r.count;Object.entries(r.st).forEach(([k2,v])=>st[k2]=(st[k2]||0)+v);});
+ return{cost:c,seconds:s,count,st};}
+function nodeHTML(n,depth){
+ const kids=n.children||[], r=roll(n), isC=collapsed.has(n.id);
+ const summary=isC&&kids.length?` <span class="summary">· ${r.count-1} agents · ${Object.entries(r.st).map(([k,v])=>v+' '+k).join(', ')}</span>`:'';
+ let h=`<li class="node" role="treeitem" aria-expanded="${kids.length?!isC:'false'}" data-id="${esc(n.id)}">
+ <div class="row" style="margin-left:${depth*0}px">
+ <button type="button" class="toggle${kids.length?'':' leaf'}" data-toggle="${esc(n.id)}" aria-expanded="${!isC}" aria-label="${isC?'Expand':'Collapse'} ${esc(n.name)} branch" ${kids.length?'':'tabindex="-1" aria-hidden="true"'}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+ <span class="dot ${esc(n.status)}" aria-hidden="true"></span>
+ <span><span class="name">${esc(n.name)}</span> <span class="role">${esc(n.role||'')}</span>${summary}</span>
+ <span class="meta mono"><span>${esc(n.status)}</span><span>${fmtT(r.seconds)}</span><b>${fmt$(r.cost)}</b></span></div>`;
+ if(kids.length&&!isC)h+=`<ul class="kids" role="group">${kids.map(k=>nodeHTML(k,depth+1)).join('')}</ul>`;
+ return h+'</li>';}
+function render(flipFrom){
+ const tree=document.getElementById('tree');
+ tree.innerHTML=nodeHTML(DATA.root,0);
+ const g=roll(DATA.root);
+ document.getElementById('grand').textContent=`${g.count} agents · ${fmtT(g.seconds)} · ${fmt$(g.cost)} total`;
+ tree.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>toggle(b.dataset.toggle)));
+ if(flipFrom&&!RM&&root.dataset.power!=='low'){
+  tree.querySelectorAll('.node').forEach(el=>{const prev=flipFrom.get(el.dataset.id);if(prev==null)return;
+   const dy=prev-el.getBoundingClientRect().top;if(!dy)return;
+   el.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.16,1,.3,1)'});});}}
+function toggle(id){
+ const before=new Map();document.querySelectorAll('#tree .node').forEach(el=>before.set(el.dataset.id,el.getBoundingClientRect().top));
+ collapsed.has(id)?collapsed.delete(id):collapsed.add(id);
+ render(before);
+ say((collapsed.has(id)?'Collapsed ':'Expanded ')+id+' branch');
+ const btn=document.querySelector(`[data-toggle="${CSS.escape(id)}"]`);if(btn)btn.focus();}
+document.getElementById('tree').addEventListener('keydown',e=>{
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ const btns=[...document.querySelectorAll('#tree .toggle:not(.leaf)')];
+ const i=btns.indexOf(document.activeElement);if(i<0)return;e.preventDefault();
+ const n=btns[i+(e.key==='ArrowDown'?1:-1)];if(n)n.focus();});
+window.__uiwApplyData=d=>{if(d&&d.root){DATA=d;collapsed.clear();render();}};
+window.__uiwAgentTree={toggle,total:()=>roll(DATA.root),collapsed:()=>[...collapsed]};
+render();
+
+</script></body></html>

@@ -518,6 +518,18 @@
     "web-search-trail": {
       "name": "Web Search Trail",
       "summary": "A web search trail with queries, found sources, relevance, and used markers."
+    },
+    "agent-tree": {
+      "name": "Agent tree",
+      "summary": "Hierarchy tree with per-branch cost roll-up and one-line collapse."
+    },
+    "agent-handoff": {
+      "name": "Agent handoff",
+      "summary": "Handoff card with task, context summary, done/to-do, accept or return."
+    },
+    "context-meter": {
+      "name": "Context meter",
+      "summary": "Stacked context-window occupancy with thresholds and compaction hint."
     }
   }
 }

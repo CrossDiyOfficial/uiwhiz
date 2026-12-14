@@ -518,6 +518,18 @@
     "web-search-trail": {
       "name": "Websuch-Spur",
       "summary": "Eine Websuch-Spur mit Anfragen, gefundenen Quellen, Relevanz und Verwendet-Markierungen."
+    },
+    "agent-tree": {
+      "name": "Agenten-Baum",
+      "summary": "Hierarchiebaum mit Kosten-Rollup pro Zweig und Einzeilen-Einklappen."
+    },
+    "agent-handoff": {
+      "name": "Agenten-Übergabe",
+      "summary": "Übergabekarte mit Aufgabe, Kontext, Erledigt/Offen, Annehmen oder Zurückgeben."
+    },
+    "context-meter": {
+      "name": "Kontext-Meter",
+      "summary": "Gestapelte Kontextfenster-Belegung mit Schwellen und Kompaktierungs-Hinweis."
     }
   }
 }

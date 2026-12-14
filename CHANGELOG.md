@@ -1,14 +1,20 @@
 # Changelog
 
-## 2026.12.14 — Motion spec batch 1 (tokens + FLIP/orchestration/agent semantics)
+## 2026.12.14 — Agent batch 2: three new components (128 total)
 
-- design-tokens.yaml motion group: added stagger (40ms step, max 8),
-  spring physics (stiffness 500 / damping 32 / mass 1), exit-ratio 0.7,
-  and the two §7.1 easing aliases (ease-out-expo, ease-inout-cubic).
-  Values live only in the yaml; gen-tokens validates 214 declarations.
-- INTERACTIONS.md: new §12 FLIP layout animation, §13 timeline
-  orchestration budget, §14 agent state-semantics motion; motion-budget
-  red line added to DESIGN.md §16 Don'ts (one dominant motion per screen).
+- Added `agent-tree` (#126): orchestrator-to-subagent hierarchy with
+  per-branch cost/duration roll-up and FLIP-animated collapse to a
+  one-line summary.
+- Added `agent-handoff` (#127): agent-to-agent handoff card (route,
+  task, context summary, done/to-do, accept/return); pending state is
+  a static highlight, never blinking.
+- Added `context-meter` (#128): stacked context-window occupancy
+  (system/tools/history/files) with 75%/90% thresholds and a
+  compaction suggestion slot.
+- All three: single-file zero-dependency, `uiw-params` + `uiw-data`
+  contracts, 7 themes + high contrast, reduced-motion and low-power
+  degradation, 8-language i18n entries. Validator passes across all
+  128 components.
 
 ## 2026.12.14 — License/tier metadata cleanup
 

@@ -1,6 +1,6 @@
 # UIWhiz — zero-dependency UI motion components
 
-> 125 single-file HTML/CSS/JS components, fully open source under GPL-3.0, 7 theme families plus high contrast, built for independent developers and AI coding agents. Every component is zero-dependency, <= 30 KB, contrast >= 4.5:1, and honors reduced motion/transparency.
+> 128 single-file HTML/CSS/JS components, fully open source under GPL-3.0, 7 theme families plus high contrast, built for independent developers and AI coding agents. Every component is zero-dependency, <= 30 KB, contrast >= 4.5:1, and honors reduced motion/transparency.
 
 ## Machine-readable entry points
 
@@ -182,3 +182,6 @@
 - [Form Validation](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/form-validation/README.md): A form validation pattern set: blur-first inline errors, live forgiveness, submit summary. (GPL-3.0)
 - [Tree Select](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/tree-select/README.md): A tree select for hierarchical single choice with filter and keyboard support. (GPL-3.0)
 - [Autocomplete](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/autocomplete/README.md): An autocomplete combobox with highlighting and a complete keyboard model. (GPL-3.0)
+- [Agent Tree](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-tree/README.md): A hierarchy tree of agents with status, rolled-up cost and duration per branch, and FLIP-animated collapse to a one-line summary. (GPL-3.0)
+- [Agent Handoff](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-handoff/README.md): An agent-to-agent handoff card with route, task, context summary, done/to-do lists, and accept/return actions; pending state is a static highlight, never blinking. (GPL-3.0)
+- [Context Meter](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/context-meter/README.md): A stacked context-window meter (system / tools / history / files) with threshold states, a compaction suggestion slot, and tabular-mono numbers. (GPL-3.0)

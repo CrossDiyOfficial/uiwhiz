@@ -518,6 +518,18 @@
     "web-search-trail": {
       "name": "Rastro de búsqueda web",
       "summary": "Un rastro de búsqueda web con consultas, fuentes encontradas, relevancia y marcas de uso."
+    },
+    "agent-tree": {
+      "name": "Árbol de agentes",
+      "summary": "Árbol jerárquico con costo acumulado por rama y plegado en una línea."
+    },
+    "agent-handoff": {
+      "name": "Entrega de agente",
+      "summary": "Tarjeta de entrega con tarea, resumen de contexto, hecho/pendiente, aceptar o devolver."
+    },
+    "context-meter": {
+      "name": "Medidor de contexto",
+      "summary": "Ocupación apilada de la ventana de contexto con umbrales y sugerencia de compactación."
     }
   }
 }

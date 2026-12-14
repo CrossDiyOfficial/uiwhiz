@@ -3,9 +3,7 @@
   "schema": 1,
   "site": "https://github.com/CrossDiyOfficial/uiwhiz",
   "counts": {
-    "total": 125,
-    "free": 35,
-    "pro": 90
+    "total": 128
   },
   "license": "GPL-3.0",
   "repository": "https://github.com/CrossDiyOfficial/uiwhiz",
@@ -5394,6 +5392,99 @@
       ],
       "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/web-search-trail/README.md",
       "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/web-search-trail",
+      "source": "open-source"
+    },
+    {
+      "slug": "agent-tree",
+      "number": 126,
+      "name": "Agent Tree",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 16159,
+      "summary": "A hierarchy tree of agents with status, rolled-up cost and duration per branch, and FLIP-animated collapse to a one-line summary.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-tree/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/agent-tree",
+      "source": "open-source"
+    },
+    {
+      "slug": "agent-handoff",
+      "number": 127,
+      "name": "Agent Handoff",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 14336,
+      "summary": "An agent-to-agent handoff card with route, task, context summary, done/to-do lists, and accept/return actions; pending state is a static highlight, never blinking.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/agent-handoff/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/agent-handoff",
+      "source": "open-source"
+    },
+    {
+      "slug": "context-meter",
+      "number": 128,
+      "name": "Context Meter",
+      "category": "AI Agent Interface",
+      "subclass": "component",
+      "series": "ai-agent",
+      "bytes": 14436,
+      "summary": "A stacked context-window meter (system / tools / history / files) with threshold states, a compaction suggestion slot, and tabular-mono numbers.",
+      "params": [
+        {
+          "var": "--uiw-accent",
+          "label": "Accent color",
+          "type": "color",
+          "default": "#0b5fff"
+        },
+        {
+          "var": "--uiw-radius-lg",
+          "label": "Card corner radius",
+          "type": "range",
+          "min": 8,
+          "max": 48,
+          "step": 1,
+          "unit": "px",
+          "default": 20
+        }
+      ],
+      "doc": "https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/context-meter/README.md",
+      "page": "https://github.com/CrossDiyOfficial/uiwhiz/tree/main/components/context-meter",
       "source": "open-source"
     }
   ]
