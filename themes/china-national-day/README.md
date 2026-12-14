@@ -1,4 +1,4 @@
-# China National Day theme pack (Pro asset)
+# China National Day theme pack
 
 Flag-red skin (brighter than the Lunar New Year lacquer) with gold stars tumbling down — Golden Week, October 1.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the China National Day pack.

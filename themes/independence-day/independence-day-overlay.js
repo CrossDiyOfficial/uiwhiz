@@ -1,4 +1,4 @@
-/* UIWhiz Independence Day (US) overlay — Navy-night skin with red-white-and-blue fireworks — the Fourth of July, backyard grills and summer sales. (Pro asset of the Independence Day (US) pack).
+/* UIWhiz Independence Day (US) overlay — Navy-night skin with red-white-and-blue fireworks — the Fourth of July, backyard grills and summer sales..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

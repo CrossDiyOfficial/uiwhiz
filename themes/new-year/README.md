@@ -1,4 +1,4 @@
-# New Year theme pack (Pro asset)
+# New Year theme pack
 
 Midnight-navy skin with gold fireworks and falling confetti light — for the January 1 countdown and any “new year, new start” moment.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the New Year pack.

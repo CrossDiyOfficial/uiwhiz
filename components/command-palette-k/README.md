@@ -14,7 +14,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Command Palette K** — A searchable native command dialog with complete keyboard navigation. Category: `navigation-menus`. Tier: pro. Original implementation, MIT. The following sections are the AI Rebuild Pack.
+**Command Palette K** — A searchable native command dialog with complete keyboard navigation. Category: `navigation-menus`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
 
 ## Design tokens
 

@@ -1,4 +1,4 @@
-/* UIWhiz Independence Day (US) skin — theme tokens (Pro asset of the Independence Day (US) pack).
+/* UIWhiz Independence Day (US) skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="independence-day" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

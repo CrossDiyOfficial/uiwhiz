@@ -5280,7 +5280,7 @@
       "subclass": "component",
       "series": "ai-agent",
       "bytes": 11908,
-      "summary": "Numbered citations with hover/focus source cards and a stacked source list. Free tier.",
+      "summary": "Numbered citations with hover/focus source cards and a stacked source list.",
       "params": [
         {
           "var": "--uiw-accent",

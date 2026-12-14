@@ -1,4 +1,4 @@
-/* UIWhiz Día de Muertos skin — theme tokens (Pro asset of the Día de Muertos pack).
+/* UIWhiz Día de Muertos skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="dia-de-muertos" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

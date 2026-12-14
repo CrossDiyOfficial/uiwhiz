@@ -159,7 +159,7 @@
 - [Model Picker](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/model-picker/README.md): A model picker with speed/quality/cost ratings and thinking-effort control. (GPL-3.0)
 - [Inline Text Diff](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/inline-text-diff/README.md): Inline text diff with per-change accept/reject and a live result preview. (GPL-3.0)
 - [Terminal Stream](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/terminal-stream/README.md): A streaming terminal log with pause, autoscroll toggle, clear, and copy. (GPL-3.0)
-- [Citation Source](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/citation-source/README.md): Numbered citations with hover/focus source cards and a stacked source list. Free tier. (GPL-3.0)
+- [Citation Source](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/citation-source/README.md): Numbered citations with hover/focus source cards and a stacked source list. (GPL-3.0)
 - [Response Versions](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/response-versions/README.md): Response version switching with restore and per-version notes. (GPL-3.0)
 - [Feedback Sheet](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/feedback-sheet/README.md): A feedback sheet with reason chips, optional comment, and submitted state. (GPL-3.0)
 - [Web Search Trail](https://github.com/CrossDiyOfficial/uiwhiz/blob/main/components/web-search-trail/README.md): A web search trail with queries, found sources, relevance, and used markers. (GPL-3.0)

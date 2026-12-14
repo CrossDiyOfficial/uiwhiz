@@ -1,4 +1,4 @@
-# St Patrick’s Day theme pack (Pro asset)
+# St Patrick’s Day theme pack
 
 Deep emerald skin with shamrocks drifting down — March 17, parades from Dublin to Chicago.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the St Patrick’s Day pack.

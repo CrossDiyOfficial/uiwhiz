@@ -13,7 +13,7 @@ Six tactile glass destination keys with exclusive toggle selection.
 
 ## Component
 
-glass-keys-grid: Six tactile glass destination keys with exclusive toggle selection. Category: `cards-containers`. Original MIT implementation; no competitor code.
+glass-keys-grid: Six tactile glass destination keys with exclusive toggle selection. Category: `cards-containers`. Original implementation, GPL-3.0; no competitor code.
 
 ## Design tokens
 

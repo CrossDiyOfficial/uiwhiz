@@ -1,4 +1,4 @@
-/* UIWhiz Dragon Boat Festival skin — theme tokens (Pro asset of the Dragon Boat Festival pack).
+/* UIWhiz Dragon Boat Festival skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="dragon-boat" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

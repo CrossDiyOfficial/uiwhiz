@@ -1,4 +1,4 @@
-/* UIWhiz Lunar New Year overlay — Deep lacquer-red skin, a row of glowing lanterns and drifting gold dust — Spring Festival in China, Seollal in Korea. (Pro asset of the Lunar New Year pack).
+/* UIWhiz Lunar New Year overlay — Deep lacquer-red skin, a row of glowing lanterns and drifting gold dust — Spring Festival in China, Seollal in Korea..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

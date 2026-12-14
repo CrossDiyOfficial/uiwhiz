@@ -1,4 +1,4 @@
-# Día de Muertos theme pack (Pro asset)
+# Día de Muertos theme pack
 
 Deep purple skin, marigold petals falling and candlelight flickering along the bottom — ofrendas, remembrance and colour, Nov 1–2.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Día de Muertos pack.

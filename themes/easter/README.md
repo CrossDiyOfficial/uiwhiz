@@ -1,4 +1,4 @@
-# Easter theme pack (Pro asset)
+# Easter theme pack
 
 A rare light skin: warm cream, pastel petals drifting past — Easter eggs, spring flowers and long-weekend sales.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Easter pack.

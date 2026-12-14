@@ -1,4 +1,4 @@
-/* UIWhiz Hanami (Cherry Blossom) skin — theme tokens (Pro asset of the Hanami (Cherry Blossom) pack).
+/* UIWhiz Hanami (Cherry Blossom) skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="hanami" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

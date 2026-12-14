@@ -1,4 +1,4 @@
-/* UIWhiz New Year overlay — Midnight-navy skin with gold fireworks and falling confetti light — for the January 1 countdown and any “new year, new start” moment. (Pro asset of the New Year pack).
+/* UIWhiz New Year overlay — Midnight-navy skin with gold fireworks and falling confetti light — for the January 1 countdown and any “new year, new start” moment..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

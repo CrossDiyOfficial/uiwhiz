@@ -1,4 +1,4 @@
-/* UIWhiz Easter overlay — A rare light skin: warm cream, pastel petals drifting past — Easter eggs, spring flowers and long-weekend sales. (Pro asset of the Easter pack).
+/* UIWhiz Easter overlay — A rare light skin: warm cream, pastel petals drifting past — Easter eggs, spring flowers and long-weekend sales..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

@@ -14,7 +14,7 @@ Defaults are the native-auto values; theme changes can change color defaults. Ra
 
 ## Component
 
-**Specular border button** — A travelling border beam with a static accent fallback. Category: `buttons-toggles`. Original implementation, MIT.
+**Specular border button** — A travelling border beam with a static accent fallback. Category: `buttons-toggles`. Original implementation, GPL-3.0.
 
 ## Design tokens
 

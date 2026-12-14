@@ -1,4 +1,4 @@
-# Hanami (Cherry Blossom) theme pack (Pro asset)
+# Hanami (Cherry Blossom) theme pack
 
 Pale-blossom light skin, sakura petals swaying down — the few short weeks when Japan picnics under the cherry trees.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Hanami (Cherry Blossom) pack.

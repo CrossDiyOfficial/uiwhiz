@@ -1,4 +1,4 @@
-/* UIWhiz Valentine’s Day overlay — Deep wine skin with hearts floating up — February 14, and the white-day / rose-day echoes that follow it in East Asia. (Pro asset of the Valentine’s Day pack).
+/* UIWhiz Valentine’s Day overlay — Deep wine skin with hearts floating up — February 14, and the white-day / rose-day echoes that follow it in East Asia..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

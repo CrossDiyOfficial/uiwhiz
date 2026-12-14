@@ -1,4 +1,4 @@
-/* UIWhiz Dragon Boat Festival overlay — Deep river-teal skin: slow ripples spreading, leaves drifting — dragon boats, zongzi and mugwort on the fifth day of the fifth moon. (Pro asset of the Dragon Boat Festival pack).
+/* UIWhiz Dragon Boat Festival overlay — Deep river-teal skin: slow ripples spreading, leaves drifting — dragon boats, zongzi and mugwort on the fifth day of the fifth moon..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

@@ -1,4 +1,4 @@
-/* UIWhiz Hanami (Cherry Blossom) overlay — Pale-blossom light skin, sakura petals swaying down — the few short weeks when Japan picnics under the cherry trees. (Pro asset of the Hanami (Cherry Blossom) pack).
+/* UIWhiz Hanami (Cherry Blossom) overlay — Pale-blossom light skin, sakura petals swaying down — the few short weeks when Japan picnics under the cherry trees..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

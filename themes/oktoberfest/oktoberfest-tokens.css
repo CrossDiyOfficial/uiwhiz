@@ -1,4 +1,4 @@
-/* UIWhiz Oktoberfest skin — theme tokens (Pro asset of the Oktoberfest pack).
+/* UIWhiz Oktoberfest skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="oktoberfest" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

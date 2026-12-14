@@ -1,4 +1,4 @@
-/* UIWhiz Halloween overlay — Near-black purple skin: bats flap through drifting fog while pumpkin light glows in the corners — October 31. (Pro asset of the Halloween pack).
+/* UIWhiz Halloween overlay — Near-black purple skin: bats flap through drifting fog while pumpkin light glows in the corners — October 31..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

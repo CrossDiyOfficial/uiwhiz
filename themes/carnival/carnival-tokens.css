@@ -1,4 +1,4 @@
-/* UIWhiz Carnival skin — theme tokens (Pro asset of the Carnival pack).
+/* UIWhiz Carnival skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="carnival" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

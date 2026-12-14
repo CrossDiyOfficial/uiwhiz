@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.14 — License/tier metadata cleanup
+
+- Removed retired Free/Pro tier fields from all 125 component headers,
+  component READMEs, and the 21 holiday packs (including `holidays.json`
+  and the pack generator); the validator no longer requires a tier field.
+- Corrected component READMEs that still said MIT to GPL-3.0, matching
+  the repository LICENSE. Third-party MIT attributions are unchanged.
+- Validator suite passes across all 125 components.
+
 ## 2026.12.13 — Full open-source release (GPL-3.0)
 
 - The entire library — all 125 components and 21 holiday theme packs — is

@@ -14,7 +14,7 @@ A WebGL2 frost-crystal background: voronoi ice facets, fern frost and sparkle fo
 
 ## Component
 
-frost-crystal-background: A WebGL2 frost-crystal background: voronoi ice facets, fern frost and sparkle for winter and glass themes. Category: `backgrounds-lighting`. Series: `glsl-backgrounds` (#102). Original MIT implementation written in-house; the effect direction was inspired by the MIT-licensed glsl-studies collection, no shader code was copied.
+frost-crystal-background: A WebGL2 frost-crystal background: voronoi ice facets, fern frost and sparkle for winter and glass themes. Category: `backgrounds-lighting`. Series: `glsl-backgrounds` (#102). Original implementation written in-house, GPL-3.0; the effect direction was inspired by the MIT-licensed glsl-studies collection, no shader code was copied.
 
 ## Design tokens
 

@@ -1,4 +1,4 @@
-/* UIWhiz New Year skin — theme tokens (Pro asset of the New Year pack).
+/* UIWhiz New Year skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="new-year" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

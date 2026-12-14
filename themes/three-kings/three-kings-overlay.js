@@ -1,4 +1,4 @@
-/* UIWhiz Three Kings Day overlay — Midnight blue under one bright guiding star, gold dust twinkling — Epiphany, January 6, when the Reyes Magos leave gifts in shoes across Spain and Latin America. (Pro asset of the Three Kings Day pack).
+/* UIWhiz Three Kings Day overlay — Midnight blue under one bright guiding star, gold dust twinkling — Epiphany, January 6, when the Reyes Magos leave gifts in shoes across Spain and Latin America..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

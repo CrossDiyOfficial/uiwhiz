@@ -1,4 +1,4 @@
-/* UIWhiz São João / Festas Juninas skin — theme tokens (Pro asset of the São João / Festas Juninas pack).
+/* UIWhiz São João / Festas Juninas skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="sao-joao" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

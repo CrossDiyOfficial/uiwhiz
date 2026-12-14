@@ -3,7 +3,7 @@
    Usage: node tests/validate-component.mjs <slug> [<slug> ...]
    Checks per component dir components/<slug>/:
    - index.html + README.md exist
-   - header comment carries slug / category / tier / source+license
+   - header comment carries slug / category / source+license
    - zero external requests (no http(s) refs outside comments, no link/script src/@import/url()/fetch;
      same-document url(#id) fragment refs whitelisted when literal, entity-encoded url( is an evasion FAIL)
    - canonical theme blocks: 7 data-theme sets + data-contrast="high"
@@ -89,7 +89,6 @@ for (const slug of process.argv.slice(2)) {
     headerSeries = seriesMatch ? seriesMatch[1] : null;
     if (!h.includes(slug)) err(slug, 'header missing slug');
     if (!/category:/i.test(h)) err(slug, 'header missing category:');
-    if (!/tier:\s*(free|pro)/i.test(h)) err(slug, 'header missing tier:');
     if (!/source:/i.test(h) || !/MIT|GSAP|GPL-3.0/i.test(h)) err(slug, 'header missing source/license');
     else ok(slug, 'header comment complete');
 

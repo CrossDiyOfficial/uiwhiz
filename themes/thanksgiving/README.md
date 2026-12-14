@@ -1,4 +1,4 @@
-# Thanksgiving (US) theme pack (Pro asset)
+# Thanksgiving (US) theme pack
 
 Harvest-brown skin with autumn leaves tumbling down — the fourth Thursday of November, and the shopping weekend that follows it.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Thanksgiving (US) pack.

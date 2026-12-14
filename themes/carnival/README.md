@@ -1,4 +1,4 @@
-# Carnival theme pack (Pro asset)
+# Carnival theme pack
 
 Royal-purple skin under a rain of purple-green-gold confetti — Rio and Salvador, Cologne and Mainz, Nice and New Orleans.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Carnival pack.

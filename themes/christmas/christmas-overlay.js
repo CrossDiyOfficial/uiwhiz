@@ -1,4 +1,4 @@
-/* UIWhiz Christmas overlay — garland lights + snow (Pro asset of the Christmas pack).
+/* UIWhiz Christmas overlay — garland lights + snow.
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

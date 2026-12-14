@@ -1,4 +1,4 @@
-# Mid-Autumn Festival theme pack (Pro asset)
+# Mid-Autumn Festival theme pack
 
 A full moon hangs over an indigo skin while autumn leaves drift down — mooncakes, family reunions and Chuseok harvest thanks.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Mid-Autumn Festival pack.

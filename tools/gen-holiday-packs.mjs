@@ -374,7 +374,7 @@ function overlayJs(p) {
   const css = '#' + P + '-overlay { position: fixed; inset: 0; z-index: 9990; pointer-events: none; }\n'
     + '#' + P + '-overlay canvas { position: absolute; inset: 0; width: 100%; height: 100%; }\n'
     + garlandCss(p, P + '-overlay') + extraCss(p, P + '-overlay');
-  return '/* UIWhiz ' + p.name + ' overlay — ' + p.blurb + ' (Pro asset of the ' + p.name + ' pack).\n'
+  return '/* UIWhiz ' + p.name + ' overlay — ' + p.blurb + '.\n'
     + '   Decorative only: aria-hidden, pointer-events none, no network requests.\n'
     + '   Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,\n'
     + '   hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.\n'
@@ -415,7 +415,7 @@ function tokensCss(p) {
   const pal = p.palette, pre = p.slug.replace(/-/g, '');
   const rt = ratio(pal.text, pal.bg).toFixed(1), rm = ratio(pal.muted, pal.bg).toFixed(1);
   const deco = p.deco.map(([label, hex]) => '  --uiw-' + pre + '-' + label + ': ' + hex + ';').join('\n');
-  return '/* UIWhiz ' + p.name + ' skin — theme tokens (Pro asset of the ' + p.name + ' pack).\n'
+  return '/* UIWhiz ' + p.name + ' skin — theme tokens.\n'
     + '   Integration: include this file AFTER the canonical UIWhiz tokens, then set\n'
     + '   data-theme="' + p.slug + '" on <html>. Every component that reads the shared\n'
     + '   --uiw-* tokens re-skins at once.\n'
@@ -475,7 +475,7 @@ function readmeMd(p) {
     .map(([k, v]) => '| `' + k + '` | `' + v + '` |' + (k === '--uiw-text' ? ' ≈' + rt + ':1 on bg' : k === '--uiw-text-muted' ? ' ≈' + rm + ':1 on bg' : '') + ' |').join('\n');
   const deco = p.deco.map(([label, hex]) => '`--uiw-' + p.slug.replace(/-/g, '') + '-' + label + ' ' + hex + '`').join(', ');
   const cal = p.calendar;
-  return '# ' + p.name + ' theme pack (Pro asset)\n\n'
+  return '# ' + p.name + ' theme pack\n\n'
     + p.blurb + '\n\n'
     + 'A seasonal skin for the whole UIWhiz library plus a decorative overlay. The skin is a\ntheme asset, not a component, and is not counted in the component total.\n\n'
     + '## Contents\n\n| File | What it is |\n| --- | --- |\n'
@@ -497,14 +497,13 @@ function readmeMd(p) {
     + 'The overlay is decorative only (`aria-hidden="true"`, `pointer-events: none`). It\nauto-starts only when ALL of these hold: no `prefers-reduced-motion`, no data-saver,\n`hardwareConcurrency > 2`, `deviceMemory` (when reported) `> 2`, viewport at least\n1024px wide. On low-end devices it stays off by default until a host explicitly calls\n`' + p.api + '.enable()` — and `prefers-reduced-motion` overrides even that. The\nanimation loop pauses while the tab is hidden.\n\n'
     + '## Downstream notes\n\n'
     + '- gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip\n  `data-theme` inside the season window above, drop in the overlay script — no\n  component changes. The promotion components (#66–#71) pair with every pack.\n'
-    + '- The skin is a Pro asset of the ' + p.name + ' pack.\n';
 }
 
 /* ---------- calendar JSON ---------- */
 const ORDER = ['new-year', 'three-kings', 'lunar-new-year', 'valentines', 'carnival', 'st-patricks', 'hanami', 'easter', 'dragon-boat', 'sao-joao', 'independence-day', 'bastille-day', 'star-festival', 'obon', 'mid-autumn', 'oktoberfest', 'china-national-day', 'halloween', 'dia-de-muertos', 'thanksgiving', 'christmas'];
 function calendarEntry(p) {
   return {
-    slug: p.slug, name: p.name, native: p.native, tier: 'pro', api: p.api,
+    slug: p.slug, name: p.name, native: p.native, api: p.api,
     cultures: p.cultures,
     palette: { bg: p.palette.bg, surface: p.palette.surface, text: p.palette.text, accent: p.palette.accent, accent2: p.palette.accent2 },
     blurb: p.blurb,

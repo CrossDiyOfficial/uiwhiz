@@ -1,4 +1,4 @@
-/* UIWhiz Star Festival (Qixi / Tanabata) skin — theme tokens (Pro asset of the Star Festival (Qixi / Tanabata) pack).
+/* UIWhiz Star Festival (Qixi / Tanabata) skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="star-festival" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

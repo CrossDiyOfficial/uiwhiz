@@ -1,4 +1,4 @@
-/* UIWhiz Obon overlay — Quiet water at night: paper lanterns drift and glow on the surface — tōrō nagashi, the floating-lantern farewell of Obon. (Pro asset of the Obon pack).
+/* UIWhiz Obon overlay — Quiet water at night: paper lanterns drift and glow on the surface — tōrō nagashi, the floating-lantern farewell of Obon..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

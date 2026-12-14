@@ -1,4 +1,4 @@
-# Independence Day (US) theme pack (Pro asset)
+# Independence Day (US) theme pack
 
 Navy-night skin with red-white-and-blue fireworks — the Fourth of July, backyard grills and summer sales.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Independence Day (US) pack.

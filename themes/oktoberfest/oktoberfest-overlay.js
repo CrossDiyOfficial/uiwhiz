@@ -1,4 +1,4 @@
-/* UIWhiz Oktoberfest overlay — Bavarian blue-and-white bunting over a warm beer-hall brown, foam bubbles rising — O’zapft is! (Pro asset of the Oktoberfest pack).
+/* UIWhiz Oktoberfest overlay — Bavarian blue-and-white bunting over a warm beer-hall brown, foam bubbles rising — O’zapft is!.
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

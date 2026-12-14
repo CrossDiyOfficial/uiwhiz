@@ -1,4 +1,4 @@
-/* UIWhiz São João / Festas Juninas overlay — Warm June-night skin: strings of paper flags overhead and little balloons rising — bonfires, quadrilha dances and sweet corn. (Pro asset of the São João / Festas Juninas pack).
+/* UIWhiz São João / Festas Juninas overlay — Warm June-night skin: strings of paper flags overhead and little balloons rising — bonfires, quadrilha dances and sweet corn..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

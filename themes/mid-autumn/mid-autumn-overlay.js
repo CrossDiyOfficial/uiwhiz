@@ -1,4 +1,4 @@
-/* UIWhiz Mid-Autumn Festival overlay — A full moon hangs over an indigo skin while autumn leaves drift down — mooncakes, family reunions and Chuseok harvest thanks. (Pro asset of the Mid-Autumn Festival pack).
+/* UIWhiz Mid-Autumn Festival overlay — A full moon hangs over an indigo skin while autumn leaves drift down — mooncakes, family reunions and Chuseok harvest thanks..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

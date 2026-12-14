@@ -1,4 +1,4 @@
-/* UIWhiz Three Kings Day skin — theme tokens (Pro asset of the Three Kings Day pack).
+/* UIWhiz Three Kings Day skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="three-kings" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

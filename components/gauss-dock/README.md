@@ -20,7 +20,7 @@ All colors, radius, blur and motion come from the shared UIWhiz token contract (
 
 ## Structure
 
-Single self-contained `index.html`: header comment (slug / category / tier / series / source / license + parameter table), the canonical token block, component CSS, demo markup with the standard theme toolbar, the `uiw-params` JSON block and one script implementing the postMessage contract (`uiw-theme` / `uiw-contrast` / `uiw-vars`) plus the Gaussian magnification handler.
+Single self-contained `index.html`: header comment (slug / category / series / source / license + parameter table), the canonical token block, component CSS, demo markup with the standard theme toolbar, the `uiw-params` JSON block and one script implementing the postMessage contract (`uiw-theme` / `uiw-contrast` / `uiw-vars`) plus the Gaussian magnification handler.
 
 ## Constraints
 

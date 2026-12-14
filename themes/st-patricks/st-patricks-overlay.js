@@ -1,4 +1,4 @@
-/* UIWhiz St Patrick’s Day overlay — Deep emerald skin with shamrocks drifting down — March 17, parades from Dublin to Chicago. (Pro asset of the St Patrick’s Day pack).
+/* UIWhiz St Patrick’s Day overlay — Deep emerald skin with shamrocks drifting down — March 17, parades from Dublin to Chicago..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

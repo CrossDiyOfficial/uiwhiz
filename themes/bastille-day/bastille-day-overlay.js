@@ -1,4 +1,4 @@
-/* UIWhiz Bastille Day overlay — Tricolore bunting over a deep-blue skin, blue-white-red fireworks — le 14 juillet, bals des pompiers and the Champs-Élysées parade. (Pro asset of the Bastille Day pack).
+/* UIWhiz Bastille Day overlay — Tricolore bunting over a deep-blue skin, blue-white-red fireworks — le 14 juillet, bals des pompiers and the Champs-Élysées parade..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

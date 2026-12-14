@@ -1,4 +1,4 @@
-# Christmas theme pack (Pro asset)
+# Christmas theme pack
 
 A seasonal skin for the whole UIWhiz library plus a decorative overlay. The skin is a
 theme asset, not a component, and is not counted in the component total.
@@ -54,5 +54,4 @@ hidden.
 
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` for the season, drop in the overlay script — no component changes.
-- The skin is a Pro asset of the Christmas pack, like the five Pro components;
   the pack's one Free component is the discount badge.

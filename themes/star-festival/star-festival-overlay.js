@@ -1,4 +1,4 @@
-/* UIWhiz Star Festival (Qixi / Tanabata) overlay — Milky-Way indigo: twinkling stars and the odd meteor — the one night a year the Weaver and the Cowherd cross the star bridge. (Pro asset of the Star Festival (Qixi / Tanabata) pack).
+/* UIWhiz Star Festival (Qixi / Tanabata) overlay — Milky-Way indigo: twinkling stars and the odd meteor — the one night a year the Weaver and the Cowherd cross the star bridge..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

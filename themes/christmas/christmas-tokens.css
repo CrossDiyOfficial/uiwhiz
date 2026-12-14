@@ -1,4 +1,4 @@
-/* UIWhiz Christmas skin — theme tokens (Pro asset of the Christmas pack).
+/* UIWhiz Christmas skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="christmas" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once. Components #66-#71 of the Christmas pack

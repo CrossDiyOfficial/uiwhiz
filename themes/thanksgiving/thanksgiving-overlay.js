@@ -1,4 +1,4 @@
-/* UIWhiz Thanksgiving (US) overlay — Harvest-brown skin with autumn leaves tumbling down — the fourth Thursday of November, and the shopping weekend that follows it. (Pro asset of the Thanksgiving (US) pack).
+/* UIWhiz Thanksgiving (US) overlay — Harvest-brown skin with autumn leaves tumbling down — the fourth Thursday of November, and the shopping weekend that follows it..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

@@ -1,4 +1,4 @@
-# Star Festival (Qixi / Tanabata) theme pack (Pro asset)
+# Star Festival (Qixi / Tanabata) theme pack
 
 Milky-Way indigo: twinkling stars and the odd meteor — the one night a year the Weaver and the Cowherd cross the star bridge.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Star Festival (Qixi / Tanabata) pack.

@@ -14,7 +14,7 @@ Defaults are the native-auto values; theme changes can change color defaults. Ra
 
 ## Component
 
-**Liquid segmented pill** — Four accessible tabs with a spring-like sliding indicator. Category: `liquid-glass`. Original implementation, MIT.
+**Liquid segmented pill** — Four accessible tabs with a spring-like sliding indicator. Category: `liquid-glass`. Original implementation, GPL-3.0.
 
 ## Design tokens
 

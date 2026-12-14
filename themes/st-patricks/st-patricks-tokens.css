@@ -1,4 +1,4 @@
-/* UIWhiz St Patrick’s Day skin — theme tokens (Pro asset of the St Patrick’s Day pack).
+/* UIWhiz St Patrick’s Day skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="st-patricks" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

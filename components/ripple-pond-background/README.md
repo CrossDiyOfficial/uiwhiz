@@ -14,7 +14,7 @@ A WebGL2 rain-ripple pond background: expanding rings and drifting water noise b
 
 ## Component
 
-ripple-pond-background: A WebGL2 rain-ripple pond background: expanding rings and drifting water noise behind opaque hero copy. Category: `backgrounds-lighting`. Series: `glsl-backgrounds` (#101). Original MIT implementation written in-house; the effect direction was inspired by the MIT-licensed glsl-studies collection, no shader code was copied.
+ripple-pond-background: A WebGL2 rain-ripple pond background: expanding rings and drifting water noise behind opaque hero copy. Category: `backgrounds-lighting`. Series: `glsl-backgrounds` (#101). Original implementation written in-house, GPL-3.0; the effect direction was inspired by the MIT-licensed glsl-studies collection, no shader code was copied.
 
 ## Design tokens
 

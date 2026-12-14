@@ -1,4 +1,4 @@
-# Halloween theme pack (Pro asset)
+# Halloween theme pack
 
 Near-black purple skin: bats flap through drifting fog while pumpkin light glows in the corners — October 31.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Halloween pack.

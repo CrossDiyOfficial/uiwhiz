@@ -7,7 +7,6 @@
       "slug": "new-year",
       "name": "New Year",
       "native": "New Year’s Day · 元旦",
-      "tier": "pro",
       "api": "UIWNewYear",
       "cultures": [
         "en",
@@ -49,7 +48,6 @@
       "slug": "three-kings",
       "name": "Three Kings Day",
       "native": "Día de los Reyes Magos · Epifanía",
-      "tier": "pro",
       "api": "UIWThreeKings",
       "cultures": [
         "es"
@@ -84,7 +82,6 @@
       "slug": "lunar-new-year",
       "name": "Lunar New Year",
       "native": "春节 · 설날 (Seollal)",
-      "tier": "pro",
       "api": "UIWLunarNewYear",
       "cultures": [
         "zh",
@@ -120,7 +117,6 @@
       "slug": "valentines",
       "name": "Valentine’s Day",
       "native": "Valentine’s Day · 情人节",
-      "tier": "pro",
       "api": "UIWValentines",
       "cultures": [
         "en",
@@ -162,7 +158,6 @@
       "slug": "carnival",
       "name": "Carnival",
       "native": "Carnaval · Karneval · Carnaval",
-      "tier": "pro",
       "api": "UIWCarnival",
       "cultures": [
         "pt",
@@ -201,7 +196,6 @@
       "slug": "st-patricks",
       "name": "St Patrick’s Day",
       "native": "St Patrick’s Day",
-      "tier": "pro",
       "api": "UIWStPatricks",
       "cultures": [
         "en"
@@ -236,7 +230,6 @@
       "slug": "hanami",
       "name": "Hanami (Cherry Blossom)",
       "native": "花見 (Hanami)",
-      "tier": "pro",
       "api": "UIWHanami",
       "cultures": [
         "ja"
@@ -271,7 +264,6 @@
       "slug": "easter",
       "name": "Easter",
       "native": "Ostern · Páscoa · Pâques · Pascua",
-      "tier": "pro",
       "api": "UIWEaster",
       "cultures": [
         "de",
@@ -310,7 +302,6 @@
       "slug": "dragon-boat",
       "name": "Dragon Boat Festival",
       "native": "端午节 (Duānwǔ)",
-      "tier": "pro",
       "api": "UIWDragonBoat",
       "cultures": [
         "zh"
@@ -345,7 +336,6 @@
       "slug": "sao-joao",
       "name": "São João / Festas Juninas",
       "native": "São João · Festa Junina",
-      "tier": "pro",
       "api": "UIWSaoJoao",
       "cultures": [
         "pt"
@@ -380,7 +370,6 @@
       "slug": "independence-day",
       "name": "Independence Day (US)",
       "native": "Fourth of July",
-      "tier": "pro",
       "api": "UIWIndependenceDay",
       "cultures": [
         "en"
@@ -415,7 +404,6 @@
       "slug": "bastille-day",
       "name": "Bastille Day",
       "native": "Fête nationale du 14 juillet",
-      "tier": "pro",
       "api": "UIWBastilleDay",
       "cultures": [
         "fr"
@@ -450,7 +438,6 @@
       "slug": "star-festival",
       "name": "Star Festival (Qixi / Tanabata)",
       "native": "七夕 · 七夕 (Tanabata)",
-      "tier": "pro",
       "api": "UIWStarFestival",
       "cultures": [
         "zh",
@@ -486,7 +473,6 @@
       "slug": "obon",
       "name": "Obon",
       "native": "お盆 (Obon)",
-      "tier": "pro",
       "api": "UIWObon",
       "cultures": [
         "ja"
@@ -521,7 +507,6 @@
       "slug": "mid-autumn",
       "name": "Mid-Autumn Festival",
       "native": "中秋节 · 추석 (Chuseok)",
-      "tier": "pro",
       "api": "UIWMidAutumn",
       "cultures": [
         "zh",
@@ -557,7 +542,6 @@
       "slug": "oktoberfest",
       "name": "Oktoberfest",
       "native": "Oktoberfest (Wiesn)",
-      "tier": "pro",
       "api": "UIWOktoberfest",
       "cultures": [
         "de"
@@ -592,7 +576,6 @@
       "slug": "china-national-day",
       "name": "China National Day",
       "native": "国庆节 (Guóqìng)",
-      "tier": "pro",
       "api": "UIWChinaNationalDay",
       "cultures": [
         "zh"
@@ -627,7 +610,6 @@
       "slug": "halloween",
       "name": "Halloween",
       "native": "Halloween",
-      "tier": "pro",
       "api": "UIWHalloween",
       "cultures": [
         "en",
@@ -669,7 +651,6 @@
       "slug": "dia-de-muertos",
       "name": "Día de Muertos",
       "native": "Día de los Muertos",
-      "tier": "pro",
       "api": "UIWDiaDeMuertos",
       "cultures": [
         "es"
@@ -704,7 +685,6 @@
       "slug": "thanksgiving",
       "name": "Thanksgiving (US)",
       "native": "Thanksgiving",
-      "tier": "pro",
       "api": "UIWThanksgiving",
       "cultures": [
         "en"
@@ -739,7 +719,6 @@
       "slug": "christmas",
       "name": "Christmas",
       "native": "Christmas · Weihnachten · Natal · Noël · Navidad · 성탄절 · クリスマス",
-      "tier": "pro",
       "api": "UIWXmas",
       "cultures": [
         "en",

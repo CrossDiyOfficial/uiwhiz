@@ -1,4 +1,4 @@
-# Valentine’s Day theme pack (Pro asset)
+# Valentine’s Day theme pack
 
 Deep wine skin with hearts floating up — February 14, and the white-day / rose-day echoes that follow it in East Asia.
 
@@ -61,4 +61,3 @@ animation loop pauses while the tab is hidden.
 - gamewebhub / ToolWhiz (and any UIWhiz-based site): add the tokens file, flip
   `data-theme` inside the season window above, drop in the overlay script — no
   component changes. The promotion components (#66–#71) pair with every pack.
-- The skin is a Pro asset of the Valentine’s Day pack.

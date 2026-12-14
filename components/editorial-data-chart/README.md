@@ -13,7 +13,7 @@ A compact editorial chart that switches one dataset between bars and lines.
 
 ## Component
 
-`editorial-data-chart` renders a Cartesian bar/line chart with an optional line-area form. Category: `charts-diagrams`; tier: free. This is an original in-house implementation (形态为我方原创实现) built to `COMPONENTS-CHARTS-SPEC`.
+`editorial-data-chart` renders a Cartesian bar/line chart with an optional line-area form. Category: `charts-diagrams`. This is an original in-house implementation (形态为我方原创实现) built to `COMPONENTS-CHARTS-SPEC`.
 
 ## Design tokens
 

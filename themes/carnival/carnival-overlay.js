@@ -1,4 +1,4 @@
-/* UIWhiz Carnival overlay — Royal-purple skin under a rain of purple-green-gold confetti — Rio and Salvador, Cologne and Mainz, Nice and New Orleans. (Pro asset of the Carnival pack).
+/* UIWhiz Carnival overlay — Royal-purple skin under a rain of purple-green-gold confetti — Rio and Salvador, Cologne and Mainz, Nice and New Orleans..
    Decorative only: aria-hidden, pointer-events none, no network requests.
    Auto-start rules (ALL must hold): no prefers-reduced-motion, no data-saver,
    hardwareConcurrency > 2, deviceMemory (when reported) > 2, viewport >= 1024px.

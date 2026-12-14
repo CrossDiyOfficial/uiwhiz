@@ -1,6 +1,6 @@
 # citation-source
 
-Numbered citations with hover/focus source cards and a stacked source list. Free tier.
+Numbered citations with hover/focus source cards and a stacked source list.
 
 ## Parameters
 
@@ -50,4 +50,4 @@ real data layer.
 
 ## Porting notes
 
-Citations are buttons (hover, focus, and click all open the card); keep the stack and popover in sync. Free tier — the lead-in piece for the agent set.
+Citations are buttons (hover, focus, and click all open the card); keep the stack and popover in sync.

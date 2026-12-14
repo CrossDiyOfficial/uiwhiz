@@ -14,7 +14,7 @@ Defaults are the native-auto values; theme changes can change color defaults. Ra
 
 ## Component
 
-**Spring glass toggle** — A glass switch with a springing, squashable knob. Category: `buttons-toggles`. Original implementation, MIT.
+**Spring glass toggle** — A glass switch with a springing, squashable knob. Category: `buttons-toggles`. Original implementation, GPL-3.0.
 
 ## Design tokens
 

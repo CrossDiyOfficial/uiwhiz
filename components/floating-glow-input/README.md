@@ -14,7 +14,7 @@ Defaults are the native-auto values; theme changes can change color defaults. Ra
 
 ## Component
 
-**Floating glow input** — A floating label and focus glow with an accessible error demo. Category: `inputs-feedback`. Original implementation, MIT.
+**Floating glow input** — A floating label and focus glow with an accessible error demo. Category: `inputs-feedback`. Original implementation, GPL-3.0.
 
 ## Design tokens
 

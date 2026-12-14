@@ -1,4 +1,4 @@
-/* UIWhiz Bastille Day skin — theme tokens (Pro asset of the Bastille Day pack).
+/* UIWhiz Bastille Day skin — theme tokens.
    Integration: include this file AFTER the canonical UIWhiz tokens, then set
    data-theme="bastille-day" on <html>. Every component that reads the shared
    --uiw-* tokens re-skins at once.

@@ -11,7 +11,7 @@ A pagination control with ellipsis ranges, page-size select, and jump-to-page.
 
 ## Component
 
-Prev/Next plus numbered pages with an ellipsis range that always keeps first, last, and the current neighbourhood visible; the current page carries `aria-current="page"` and ends disable at the boundaries. Page-size changes reset to page 1, jump-to-page clamps out-of-range input, and a demo result list plus range text follow every change. Free tier — the lead-in piece for the enterprise set.
+Prev/Next plus numbered pages with an ellipsis range that always keeps first, last, and the current neighbourhood visible; the current page carries `aria-current="page"` and ends disable at the boundaries. Page-size changes reset to page 1, jump-to-page clamps out-of-range input, and a demo result list plus range text follow every change.
 
 This README is the Rebuild Pack for `pagination`: parameters, tokens, structure, constraints,
 and porting notes are sufficient to rebuild the component without the source file.

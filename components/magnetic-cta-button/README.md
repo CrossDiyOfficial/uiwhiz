@@ -14,7 +14,7 @@ Defaults describe native-auto. Range defaults are numeric; append the listed uni
 
 ## Component
 
-**Magnetic Cta Button** — A call to action gently follows nearby pointers, with opposing label parallax. Category: `buttons-toggles`. Tier: pro. Original implementation, MIT. The following sections are the AI Rebuild Pack.
+**Magnetic Cta Button** — A call to action gently follows nearby pointers, with opposing label parallax. Category: `buttons-toggles`. Original implementation, GPL-3.0. The following sections are the AI Rebuild Pack.
 
 ## Design tokens
 
